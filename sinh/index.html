@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1" />
+<meta name="theme-color" content="#f7f6f3" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>Ôn tập Sinh 12 — GK1</title>
+<style>
+  :root{
+    --bg:#f7f6f3;
+    --card:#fff;
+    --ink:#1d242b;
+    --ink2:#616c78;
+    --ink3:#98a2ac;
+    --line:#e4e7e9;
+    --teal:#0e7a6f;
+    --teal-bg:#e8f3f1;
+    --amber:#7d5a10;
+    --amber-bg:#fdf5e6;
+    --violet:#463c88;
+    --violet-bg:#f2f1fb;
+    --rose:#9c4436;
+    --rose-bg:#fdf1ee;
+    --green:#2f7d4f;
+    --safe-b:env(safe-area-inset-bottom, 0px);
+    --ease:cubic-bezier(.32,.72,0,1);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg);color:var(--ink);
+    font-size:17px;line-height:1.68;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(74px + var(--safe-b));
+    overscroll-behavior-y:none;
+  }
+
+  /* ================= Top bar ================= */
+  .top{
+    position:sticky;top:0;z-index:30;
+    background:rgba(247,246,243,.95);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+    padding:10px 16px 0;
+    transition:box-shadow .25s;
+  }
+  .top.stuck{box-shadow:0 6px 18px -12px rgba(29,36,43,.35)}
+
+  .top-row{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+  .top-row h1{font-size:16px;font-weight:700;letter-spacing:-.2px;flex:1;line-height:1.3}
+  .top-row h1 small{display:block;font-size:11.5px;font-weight:500;color:var(--ink2);margin-top:1px}
+
+  .ico{
+    width:40px;height:40px;flex:0 0 auto;border:1px solid var(--line);
+    background:#fff;border-radius:11px;display:flex;align-items:center;
+    justify-content:center;font-size:16px;cursor:pointer;color:var(--ink2);
+    transition:transform .18s var(--ease),background .2s,border-color .2s;
+  }
+  .ico:active{transform:scale(.88)}
+  .ico.on{background:var(--teal-bg);border-color:#a9d6cf;color:var(--teal)}
+
+  .pbar{position:relative;height:4px;background:#e6e6e2;border-radius:99px;overflow:hidden}
+  .pbar > i{
+    display:block;height:100%;width:0;background:var(--teal);border-radius:99px;
+    transition:width .55s var(--ease);position:relative;overflow:hidden;
+  }
+  .pbar > i::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);
+    transform:translateX(-100%);animation:shimmer 2.6s ease-in-out infinite;
+  }
+  @keyframes shimmer{0%{transform:translateX(-100%)}55%,100%{transform:translateX(200%)}}
+
+  .chips{
+    display:flex;gap:7px;overflow-x:auto;padding:11px 16px;
+    scrollbar-width:none;margin:0 -16px;scroll-snap-type:x proximity;
+  }
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;font-size:14px;font-weight:600;
+    padding:9px 15px;border-radius:20px;white-space:nowrap;
+    border:1px solid var(--line);background:#fff;color:var(--ink2);
+    transition:transform .18s var(--ease),background .22s,color .22s,border-color .22s;
+    scroll-snap-align:start;
+  }
+  .chip:active{transform:scale(.93)}
+  .chip.on{background:var(--teal);border-color:var(--teal);color:#fff;transform:scale(1.03)}
+  .chip.star{background:#fff8e8;border-color:#e8d3a3;color:#8a6212}
+  .chip.star.on{background:#8a6212;border-color:#8a6212;color:#fff}
+
+  /* ================= List ================= */
+  main{padding:14px 16px 8px}
+
+  .sec-label{
+    font-size:12px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;
+    color:var(--ink3);margin:20px 2px 9px;animation:riseIn .4s var(--ease) both;
+  }
+  .sec-label:first-child{margin-top:2px}
+
+  .item{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    margin-bottom:9px;overflow:hidden;position:relative;
+    transition:border-color .25s,background .3s,transform .25s var(--ease),box-shadow .3s;
+    animation:riseIn .42s var(--ease) both;
+    animation-delay:calc(var(--i,0) * 42ms);
+  }
+  .item.open{border-color:#d3d8db;box-shadow:0 10px 24px -18px rgba(29,36,43,.5)}
+  .item.done{border-color:#b9dcc9;background:#fcfdfc}
+
+  @keyframes riseIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  .item-head{
+    display:flex;align-items:center;gap:11px;
+    padding:15px 15px;cursor:pointer;min-height:56px;
+    position:relative;overflow:hidden;transition:background .2s;
+  }
+  .item-head:active{background:#f7f8f7}
+  .item-head h3{flex:1;font-size:16px;font-weight:600;line-height:1.4;transition:color .3s}
+  .item.done .item-head h3{color:var(--green)}
+
+  .chev{
+    width:22px;height:22px;flex:0 0 auto;color:var(--ink3);
+    transition:transform .35s var(--ease),color .3s;
+    display:flex;align-items:center;justify-content:center;font-size:12px;
+  }
+  .item.open .chev{transform:rotate(90deg);color:var(--teal)}
+
+  .item-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .36s var(--ease)}
+  .item.open .item-body{grid-template-rows:1fr}
+  .item-body > .inner{overflow:hidden}
+  .item-body .pad{padding:0 15px 15px}
+  .item.open .pad{animation:fadeUp .38s var(--ease) both;animation-delay:.04s}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+
+  ul{list-style:none;display:flex;flex-direction:column;gap:9px;font-size:16px}
+  li{padding-left:17px;position:relative}
+  li::before{
+    content:"";position:absolute;left:2px;top:.72em;
+    width:5px;height:5px;border-radius:50%;background:#c6ccd1;transition:background .3s;
+  }
+  .item.done li::before{background:#a9d8bd}
+
+  .k{
+    color:#0a5e55;background:var(--teal-bg);padding:0 4px;border-radius:4px;
+    font-weight:600;transition:color .3s,background .3s,box-shadow .3s,transform .25s var(--ease);
+  }
+  body.cloze .k:not(.show){
+    color:transparent;background:#eceeef;
+    box-shadow:inset 0 -2px 0 #ccd2d6;user-select:none;
+  }
+  body.cloze .k:not(.show):active{transform:scale(.96)}
+  body.cloze .k.show{color:var(--green);background:#eaf6ef;animation:pop .32s var(--ease)}
+  @keyframes pop{0%{transform:scale(.86)}55%{transform:scale(1.06)}100%{transform:scale(1)}}
+
+  /* ---- Bắt buộc nhớ ---- */
+  .must{
+    margin-top:13px;padding:11px 13px;border-radius:10px;
+    background:var(--rose-bg);border-left:3px solid #d18b7e;
+    font-size:14.5px;color:#7a3a2f;line-height:1.62;
+    animation:slideIn .45s var(--ease) both;animation-delay:.06s;
+  }
+  .must b.lab{
+    display:block;font-size:11px;font-weight:700;letter-spacing:.6px;
+    text-transform:uppercase;color:var(--rose);margin-bottom:3px;
+  }
+  .must strong{color:#6d2f24;font-weight:700}
+  .must .k{background:#f8e2dd;color:#7a3a2f}
+  body.cloze .must .k:not(.show){background:#f0e3e0}
+
+  .tip{
+    margin-top:11px;padding:11px 13px;border-radius:10px;
+    background:var(--amber-bg);border-left:3px solid #e0b467;
+    font-size:14.5px;color:#6b4f13;line-height:1.6;
+    animation:slideIn .45s var(--ease) both;animation-delay:.1s;
+  }
+  .tip b.lab{
+    display:block;font-size:11px;font-weight:700;letter-spacing:.6px;
+    text-transform:uppercase;color:var(--amber);margin-bottom:3px;
+  }
+
+  .fx{
+    margin-top:11px;padding:12px 13px;border-radius:10px;
+    background:var(--violet-bg);border:1px solid #cac4ec;
+    font-size:14.5px;color:#3b3272;line-height:1.66;
+    animation:slideIn .45s var(--ease) both;animation-delay:.14s;
+  }
+  .fx b.lab{
+    display:block;font-size:11px;font-weight:700;letter-spacing:.6px;
+    text-transform:uppercase;color:var(--violet);margin-bottom:3px;
+  }
+  @keyframes slideIn{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+
+  code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;
+    background:#eae7f6;color:#3b3272;padding:1px 5px;border-radius:4px;
+  }
+  .tip code{background:#f6e8c9;color:#6b4f13}
+
+  .note{
+    margin-top:12px;padding-top:10px;border-top:1px dashed #e6e8ea;
+    font-size:13.5px;color:var(--ink2);
+  }
+
+  .mark{
+    margin-top:14px;width:100%;padding:13px;border-radius:11px;
+    border:1px solid var(--line);background:#fff;color:var(--ink2);
+    font-size:15px;font-weight:600;font-family:inherit;
+    position:relative;overflow:hidden;
+    transition:transform .2s var(--ease),background .3s,border-color .3s,color .3s;
+  }
+  .mark:active{transform:scale(.975)}
+  .item.done .mark{background:#eaf6ef;border-color:#a9d8bd;color:var(--green)}
+  .mark.burst{animation:burst .5s var(--ease)}
+  @keyframes burst{0%{transform:scale(1)}35%{transform:scale(1.055)}100%{transform:scale(1)}}
+
+  .item.pulse::after{
+    content:"";position:absolute;inset:0;border-radius:14px;
+    border:2px solid rgba(47,125,79,.55);
+    animation:ring .65s var(--ease) forwards;pointer-events:none;
+  }
+  @keyframes ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.035)}}
+
+  .empty{text-align:center;color:var(--ink3);font-size:15px;padding:50px 20px}
+
+  .ripple{
+    position:absolute;border-radius:50%;pointer-events:none;
+    background:rgba(14,122,111,.16);
+    transform:scale(0);opacity:1;animation:rip .58s ease-out forwards;
+  }
+  @keyframes rip{to{transform:scale(1);opacity:0}}
+
+  /* ================= Bottom bar ================= */
+  .bottom{
+    position:fixed;left:0;right:0;bottom:0;z-index:40;
+    background:rgba(255,255,255,.96);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-top:1px solid var(--line);
+    padding:9px 16px calc(9px + var(--safe-b));
+    display:flex;gap:9px;animation:barUp .5s var(--ease) both;
+  }
+  @keyframes barUp{from{transform:translateY(100%)}to{transform:none}}
+
+  .bbtn{
+    flex:1;height:52px;border-radius:13px;border:1px solid var(--line);
+    background:#fff;color:var(--ink);font-size:15px;font-weight:650;
+    font-family:inherit;display:flex;align-items:center;justify-content:center;gap:7px;
+    position:relative;overflow:hidden;
+    transition:transform .18s var(--ease),background .25s;
+  }
+  .bbtn:active{transform:scale(.96)}
+  .bbtn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+  .bbtn.pri::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);
+    transform:translateX(-100%);animation:shimmer 3.4s ease-in-out infinite;
+  }
+
+  /* ================= Flashcard ================= */
+  .flash{
+    position:fixed;inset:0;z-index:60;background:var(--bg);
+    display:none;flex-direction:column;
+    padding:0 16px calc(14px + var(--safe-b));
+  }
+  .flash.on{display:flex;animation:sheetUp .38s var(--ease)}
+  .flash.closing{animation:sheetDown .28s var(--ease) forwards}
+  @keyframes sheetUp{from{transform:translateY(4%);opacity:0}to{transform:none;opacity:1}}
+  @keyframes sheetDown{from{transform:none;opacity:1}to{transform:translateY(5%);opacity:0}}
+
+  .f-top{
+    padding:12px 0 10px;display:flex;align-items:center;gap:10px;
+    border-bottom:1px solid var(--line);
+  }
+  .f-top .cnt{flex:1;font-size:13.5px;font-weight:600;color:var(--ink2)}
+  .f-track{height:3px;background:#e6e6e2;border-radius:99px;overflow:hidden;margin-top:10px}
+  .f-track > i{display:block;height:100%;background:var(--teal);transition:width .4s var(--ease)}
+
+  .f-body{flex:1;overflow-y:auto;padding:20px 2px 10px;-webkit-overflow-scrolling:touch}
+  .f-body h2{font-size:21px;font-weight:700;line-height:1.35;margin-bottom:16px;letter-spacing:-.3px}
+  .f-body ul{font-size:17px;gap:11px}
+  .f-body .tip,.f-body .fx,.f-body .must{margin-top:15px}
+
+  .f-body.in-next{animation:inNext .34s var(--ease)}
+  .f-body.in-prev{animation:inPrev .34s var(--ease)}
+  @keyframes inNext{from{opacity:0;transform:translateX(38px)}to{opacity:1;transform:none}}
+  @keyframes inPrev{from{opacity:0;transform:translateX(-38px)}to{opacity:1;transform:none}}
+
+  .f-nav{display:flex;gap:9px;padding-top:12px}
+  .f-nav button{
+    height:54px;border-radius:14px;border:1px solid var(--line);background:#fff;
+    color:var(--ink);font-size:15px;font-weight:650;font-family:inherit;flex:1;
+    display:flex;align-items:center;justify-content:center;
+    position:relative;overflow:hidden;
+    transition:transform .18s var(--ease),background .28s,color .28s,border-color .28s,opacity .2s;
+  }
+  .f-nav button:active:not(:disabled){transform:scale(.955)}
+  .f-nav button:disabled{opacity:.32}
+  .f-nav button.ok{flex:1.4;background:var(--teal);border-color:var(--teal);color:#fff}
+  .f-nav button.ok.done{background:#eaf6ef;border-color:#a9d8bd;color:var(--green)}
+
+  .swipe-hint{
+    text-align:center;font-size:12px;color:var(--ink3);
+    padding:8px 0 0;animation:fadeIn .8s ease .3s both;
+  }
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+  .spark{
+    position:fixed;pointer-events:none;z-index:99;
+    width:7px;height:7px;border-radius:50%;background:var(--teal);
+    animation:sparkOut .68s ease-out forwards;
+  }
+  @keyframes sparkOut{
+    0%{opacity:1;transform:translate(0,0) scale(1)}
+    100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{
+      animation-duration:.01ms!important;animation-iteration-count:1!important;
+      transition-duration:.01ms!important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="top" id="top">
+  <div class="top-row">
+    <h1>Ôn tập Giữa kì 1 <small id="sub">Sinh học 12 · 21 mục</small></h1>
+    <div class="ico" id="clozeBtn" title="Ẩn từ khóa">👁</div>
+    <div class="ico" id="resetBtn" title="Xóa tiến độ">↺</div>
+  </div>
+  <div class="pbar"><i id="pfill"></i></div>
+  <div class="chips" id="chips"></div>
+</div>
+
+<main id="list"></main>
+
+<div class="bottom">
+  <button class="bbtn" id="openFlash">🃏 Chế độ thẻ</button>
+  <button class="bbtn pri" id="openRandom">🎲 Thẻ ngẫu nhiên</button>
+</div>
+
+<div class="flash" id="flash">
+  <div class="f-top">
+    <div class="cnt" id="fcnt">1 / 21</div>
+    <div class="ico" id="closeFlash">✕</div>
+  </div>
+  <div class="f-track"><i id="ftrack"></i></div>
+  <div class="f-body" id="fbody"></div>
+  <div class="swipe-hint">Vuốt trái / phải để chuyển thẻ</div>
+  <div class="f-nav">
+    <button id="fprev">‹ Trước</button>
+    <button class="ok" id="fok">Đã thuộc</button>
+    <button id="fnext">Sau ›</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var DATA = [
+
+    /* ========== CHEAT SHEET ========== */
+    { b:'star', short:'⭐ Bắt buộc nhớ', label:'⭐ Bắt buộc nhớ — học thuộc lòng', cards:[
+
+      { id:'s-1', t:'Con số phải nhớ', li:[
+        '**A = T: 2** liên kết H · **G ≡ C: 3** liên kết H.',
+        'Một đơn vị tái bản: **2 chạc chữ Y** · tối đa **8 loại nucleotide**.',
+        'Tái bản luôn tổng hợp theo chiều **5\' → 3\'**.',
+        'Codon mở đầu **AUG** (Met) · **3** codon kết thúc: UAA, UAG, UGA.',
+        'Operon lac: **3** gene cấu trúc (Z, Y, A) → **1** mRNA chung → **3** enzyme.',
+        'Đột biến điểm có **3** loại: thay thế, mất, thêm.',
+        'Mất 1 cặp nu: giảm **2 hoặc 3** liên kết H.',
+        'NST: **10 → 30 → 300 → 700 nm**.',
+        'Kì giữa: **2 chromatid** dính ở tâm động.',
+        'Thể một **2n−1** · thể ba **2n+1** · tam bội **3n** · tứ bội **4n**.',
+        'Cà độc dược 2n = 24 → **12** loại thể lệch bội.'
+      ], tip:'Nhóm số dễ nhầm: 2-3 (liên kết H) · 8 (loại nu tái bản) · 3 (codon kết thúc) · 10-30-300-700 (bậc xoắn).' },
+
+      { id:'s-2', t:'Từ khóa → đáp án (chọn 1 giây)', li:[
+        '"Không có liên kết hydrogen" → **mRNA**.',
+        '"Mang anticodon" → **tRNA** · "cấu tạo ribosome" → **rRNA**.',
+        '"Khuôn cho dịch mã" → **mRNA**.',
+        '"Cắt DNA tại vị trí đặc hiệu" → **restrictase**.',
+        '"Nối các đoạn DNA" → **ligase**.',
+        '"Vector chuyển gene" → **plasmid**.',
+        '"Chuyển gene vào thực vật" → **Agrobacterium tumefaciens**.',
+        '"Tạo động vật biến đổi gene" → **vi tiêm**.',
+        '"Hậu quả nghiêm trọng nhất" → **mất đoạn**.',
+        '"Tăng hoạt tính amylase ở đại mạch" → **lặp đoạn**.',
+        '"Đổi nhóm gene liên kết" → **chuyển đoạn giữa các NST**.',
+        '"Không dùng nguyên tắc bổ sung" → **hoàn thiện mRNA**.',
+        '"Codon không thoái hóa" → **AUG, UGG**.'
+      ], tip:'Đọc câu hỏi, chỉ cần bắt được 1 trong các cụm từ trên là khoanh được ngay, không cần đọc hết 4 đáp án.' },
+
+      { id:'s-3', t:'Bẫy thường gặp trong đề', li:[
+        'Đề ghi **3\'UAA5\'** — đọc đúng chiều là **5\'AAU3\'** → **không phải** mã kết thúc.',
+        '**lacI nằm ngoài operon** và **luôn phiên mã**, dù có hay không có lactose.',
+        '**Đột biến gene không làm đổi vị trí** gene trên NST (đó là đột biến cấu trúc NST).',
+        'DNA **mạch đơn** vẫn có thể tình cờ có %A = %T → đừng vội kết luận là mạch kép.',
+        '**Chuyển đoạn trên cùng một NST** không đổi nhóm gene liên kết.',
+        'Tế bào **sinh dưỡng** đa bội hóa chỉ tạo **thể khảm**, không tạo thể tứ bội.',
+        '**Thể đột biến** phải đã biểu hiện kiểu hình — kiểu gene có allele lặn đồng hợp mới tính.',
+        'Có **U** thì không bao giờ là DNA.'
+      ], tip:'Trước khi khoanh, tự hỏi: "Đề có đang lật chiều 5\'–3\' không? Có đang trộn đột biến gene với đột biến NST không?"' }
+    ]},
+
+    /* ========== BÀI 1 ========== */
+    { b:'b1', short:'Bài 1', label:'Bài 1 · DNA và tái bản', cards:[
+
+      { id:'b1-1', t:'Cấu tạo phân tử DNA', li:[
+        'Cấu trúc **đa phân**; nguyên tố **C, H, O, N, P**.',
+        'Đơn phân là **nucleotide** gồm gốc phosphate + đường **deoxyribose** + **nitrogenous base**.',
+        'Các nucleotide chỉ khác nhau ở **base**; DNA có A, T, G, C — **không có U**.',
+        'Trong một mạch: liên kết **phosphodiester**. Giữa hai mạch: liên kết **hydrogen** theo NTBS **A = T (2)**, **G ≡ C (3)**.',
+        'Hai mạch **ngược chiều**: đầu 5\' mạch này đối diện đầu 3\' mạch kia.',
+        'Chức năng: **mang, bảo quản và truyền đạt** thông tin di truyền.'
+      ],
+        must:'DNA = **đa phân**, 4 loại nu **A-T-G-C**, **không có U**. Giữa 2 mạch: **A=T (2 lk)**, **G≡C (3 lk)**.',
+        tip:'Base là thành phần bắt cặp bổ sung — câu hỏi "thành phần nào bắt cặp" luôn chọn base.' },
+
+      { id:'b1-2', t:'DNA mạch đơn hay mạch kép?', li:[
+        'Có **U** → là RNA. Không có U → là DNA.',
+        'DNA **kép**: bắt buộc **%A = %T** và **%G = %C**.',
+        'DNA **đơn**: các tỉ lệ này có thể lệch nhau.',
+        'Ví dụ: A 22% ≠ T 28% → **không phải DNA tế bào người**.'
+      ],
+        must:'**%A = %T** và **%G = %C** → mạch kép. Có **U** → RNA.',
+        tip:'Hỏi "có thể là mạch đơn" → chọn tất cả phân tử không có U, kể cả phân tử tình cờ có A = T.' },
+
+      { id:'b1-3', t:'Liên kết hydrogen và nhiệt độ nóng chảy', li:[
+        '**G ≡ C có 3** liên kết H, **A = T chỉ có 2**.',
+        'Cùng số nucleotide: càng **nhiều G-C** → càng nhiều liên kết H → **T<sub>m</sub> càng cao**.',
+        'So sánh họ hàng: tỉ lệ DNA khác nhau **càng nhỏ** thì quan hệ **càng gần**.'
+      ],
+        must:'Nhiều **G-C** → nhiều liên kết H → **T<sub>m</sub> cao**. Họ hàng gần = % DNA khác nhau nhỏ.',
+        fx:'A = 600, G = 900 → tổng 1500 cặp → G-C = 900/1500 = <strong>60%</strong> → T<sub>m</sub> = <strong>94°C</strong>.',
+        tip:'"Nhiệt độ nóng chảy cao nhất" hoặc "nhiều liên kết H nhất" → nhìn cột %G-C lớn nhất.' },
+
+      { id:'b1-4', t:'Cơ chế tái bản DNA', li:[
+        'Diễn ra ở **nhân tế bào**, vào **pha S**; truyền tin từ **tế bào mẹ sang tế bào con**.',
+        'Một đơn vị tái bản có **2 chạc chữ Y**; tối đa **8 loại nucleotide** (4 của DNA + 4 của mồi).',
+        'Cả hai mạch mới đều tổng hợp theo chiều **5\' → 3\'**.',
+        'Khuôn **3\' → 5\'** → mạch mới **liên tục**. Khuôn **5\' → 3\'** → mạch mới **gián đoạn** (Okazaki).'
+      ],
+        must:'Tái bản ở **pha S**, **2 chạc Y**, **8 loại nu**, luôn tổng hợp **5\'→3\'**.',
+        tip:'Mũi tên mạch mới đâm cùng chiều tháo xoắn = liên tục. Trong một đơn vị tái bản, hai đoạn gián đoạn luôn nằm chéo nhau.' },
+
+      { id:'b1-5', t:'Bốn enzyme của tái bản', li:[
+        '**Helicase**: cắt liên kết hydrogen, tách hai mạch đơn.',
+        '**RNA polymerase**: tổng hợp đoạn mồi, tạo đầu **3\'-OH**.',
+        '**DNA polymerase**: kéo dài mạch 5\'→3\'; **loại bỏ đoạn mồi** và tổng hợp DNA thay thế.',
+        '**Ligase**: nối các đoạn **Okazaki** thành mạch hoàn chỉnh.'
+      ],
+        must:'**Helicase** tách mạch · **RNA pol** làm mồi · **DNA pol** kéo dài · **Ligase** nối.',
+        tip:'Điện di tìm bố: vạch của con mà mẹ không có → phải nhận từ bố. Giáng ngang sang dàn bố, trùng khít cả hai gene.' }
+    ]},
+
+    /* ========== BÀI 2 ========== */
+    { b:'b2', short:'Bài 2', label:'Bài 2 · Gene và truyền đạt thông tin', cards:[
+
+      { id:'b2-1', t:'Gene và ba loại RNA', li:[
+        '**Gene** là một đoạn DNA mã hóa cho một RNA hoặc polypeptide; đơn phân là **nucleotide**.',
+        '**mRNA**: mạch đơn, làm **khuôn cho dịch mã**, **không có** liên kết hydrogen.',
+        '**tRNA**: mang bộ ba đối mã **anticodon**, vận chuyển amino acid, có liên kết hydrogen.',
+        '**rRNA**: cùng protein tạo nên **ribosome**, có liên kết hydrogen.',
+        'Ở vi khuẩn, vật chất di truyền ở vùng nhân là **DNA**.'
+      ],
+        must:'**mRNA** khuôn + không có lk H · **tRNA** mang anticodon · **rRNA** tạo ribosome.',
+        tip:'"Phân tử nào không có liên kết hydrogen?" → chọn ngay mRNA.' },
+
+      { id:'b2-2', t:'Mã di truyền', li:[
+        'Codon mở đầu **5\'AUG3\'** mã hóa **methionine**.',
+        'Ba codon kết thúc: **5\'UAA3\', 5\'UAG3\', 5\'UGA3\'** — không mã hóa amino acid.',
+        '**Thoái hóa**: nhiều codon cùng mã hóa một amino acid.',
+        'Hai codon **không thoái hóa**: **AUG** (Met) và **UGG** (Trp).'
+      ],
+        must:'**AUG** = Met (mở đầu, không thoái hóa). Kết thúc: **UAA, UAG, UGA** (đọc đúng chiều 5\'→3\').',
+        tip:'Đề ghi <code>3\'UAA5\'</code> chính là <code>5\'AAU3\'</code> → không phải mã kết thúc. Anticodon đọc 3\'→5\' giống hệt triplet mạch gốc, chỉ thay T bằng U.' },
+
+      { id:'b2-3', t:'Phiên mã, phiên mã ngược, dịch mã', li:[
+        '**Phiên mã**: do **RNA polymerase**, chỉ trên **mạch mã gốc**; T gốc liên kết **A**, A gốc liên kết **U**.',
+        '**Hoàn thiện mRNA** (cắt intron, nối exon) **không dùng** nguyên tắc bổ sung.',
+        '**Phiên mã ngược**: RNA → DNA.',
+        '**Dịch mã**: chỉ ở **tế bào chất**; hai giai đoạn là hoạt hóa amino acid và tổng hợp chuỗi polypeptide.',
+        'Protein cấu tạo từ đơn phân **amino acid**.',
+        'Nguyên tắc bổ sung **A-U** chỉ có ở **tRNA** và **dịch mã**.'
+      ],
+        must:'Phiên mã: **RNA pol**, chỉ **mạch gốc**. Dịch mã: **tế bào chất**, mRNA làm khuôn. Hoàn thiện mRNA **không** dùng NTBS.',
+        tip:'Đi từ polypeptide về mạch gốc: đổi codon → bắt cặp bổ sung và đảo chiều (U→A, A→T, G↔C).' },
+
+      { id:'b2-4', t:'Công thức tính nhanh', li:[
+        '(A+T)/(G+C) = 2/3 → %A = **20%**, %G = 30%.',
+        'L = 323 nm → N = 1900; %T = 18% → %G = 32% → G = **608**.',
+        'RNA 900 nu, A:U:G:C = 1:2:3:4 → G = 270, C = 360 → DNA có C = **630**.',
+        'Mạch 1 có A:T:G:C = 3:2:1:4 và mRNA có A = 2C (tức T<sub>gốc</sub> = 2G<sub>gốc</sub>) → **mạch 1 là mạch gốc**.'
+      ],
+        must:'**%A + %G = 50%** · **N = 2L/0,34** (L tính bằng Å).',
+        fx:'<code>%A + %G = 50%</code> · <code>N = 2L / 0,34</code> (1 nm = 10 Å) · <code>(A+T)/(G+C) = %A/%G</code> · DNA kép tạo từ RNA: <code>C = G<sub>RNA</sub> + C<sub>RNA</sub></code>',
+        tip:'Nhớ 1 nm = 10 Å. Đề cho L theo nm thì đổi ra Å trước khi chia 0,34 — đây là chỗ mất điểm nhiều nhất.' }
+    ]},
+
+    /* ========== BÀI 3 ========== */
+    { b:'b3', short:'Bài 3', label:'Bài 3 · Điều hòa hoạt động gene', cards:[
+
+      { id:'b3-1', t:'Cấu trúc operon Lac', li:[
+        'Điều hòa biểu hiện gene chủ yếu ở khâu **phiên mã**. Phát hiện bởi **Monod và Jacob** ở **E. coli**.',
+        'Operon gồm vùng điều hòa **P** (promoter), **O** (operator) và ba gene cấu trúc **lacZ, lacY, lacA**.',
+        'Gene điều hòa **lacI nằm ngoài operon**, luôn phiên mã dù có hay không có lactose.',
+        '**lacZ** → β-galactosidase (phân giải lactose); **lacY** → permease (vận chuyển lactose vào tế bào); **lacA** → transacetylase (khử độc).'
+      ],
+        must:'Operon = **P + O + Z, Y, A**. **lacI nằm ngoài** operon.',
+        tip:'Z – Y – A: <b>Z</b> = <b>Z</b>ải (phân giải) · <b>Y</b> = Ch<b>y</b>ển (vận chuyển) · <b>A</b> = <b>A</b>n toàn (khử độc).' },
+
+      { id:'b3-2', t:'Cơ chế bật – tắt', li:[
+        '**P** là nơi RNA polymerase bám vào khởi đầu phiên mã; **O** là nơi protein ức chế bám vào.',
+        '**Không có lactose**: protein ức chế bám O → ba gene cấu trúc **không phiên mã**.',
+        '**Có lactose**: lactose bất hoạt protein ức chế → RNA polymerase bám P → tạo **một mRNA chung** → dịch mã ra **ba loại enzyme**.',
+        'Ý nghĩa: **tiết kiệm năng lượng** và **thích nghi**; ở cơ thể đa bào còn tạo **biệt hóa tế bào**.'
+      ],
+        must:'Không lactose → ức chế bám **O** → **tắt**. Có lactose → bất hoạt ức chế → **bật**.',
+        tip:'Mọi gene trong cùng tế bào luôn nhân đôi bằng nhau; riêng Z, Y, A dùng chung P–O nên luôn phiên mã bằng nhau.' },
+
+      { id:'b3-3', t:'Đột biến operon và ứng dụng', li:[
+        '**Luôn bật** (phiên mã dù không có lactose): hỏng **lacI**, hỏng vùng **P của lacI**, hoặc hỏng vùng **O**.',
+        '**Luôn tắt** (không phiên mã dù có lactose): hỏng vùng **P của operon**.',
+        'Thuốc **tamoxifen** chữa ung thư vú do gene ERα biểu hiện quá mức, bằng cách ức chế thụ thể **estrogen alpha (ERα)**.'
+      ],
+        must:'Hỏng **O** hoặc **lacI** → **luôn bật**. Hỏng **P** → **luôn tắt**.',
+        tip:'"Không có lactose mà vẫn phiên mã" → chỉ đếm các ý làm mất khả năng ức chế: hỏng lacI, hỏng P của lacI, hỏng O (ba ý).' }
+    ]},
+
+    /* ========== BÀI 4 ========== */
+    { b:'b4', short:'Bài 4', label:'Bài 4 · Đột biến gene', cards:[
+
+      { id:'b4-1', t:'Khái niệm và phân loại', li:[
+        'Đột biến gene là thay đổi cấu trúc gene, liên quan **một hoặc một số cặp nucleotide**; **không làm đổi vị trí** gene trên NST.',
+        'Đột biến điểm: chỉ một cặp nucleotide, gồm **3 loại** — thay thế, mất, thêm.',
+        '**Thể đột biến**: đã biểu hiện ra kiểu hình khác thường. Ví dụ A→a, B→b thì **aaBb** là thể đột biến.',
+        '**Thể khảm**: đột biến chỉ biểu hiện ở **một phần cơ thể**.'
+      ],
+        must:'Đột biến điểm = **1 cặp nu**, **3 loại**: thay thế · mất · thêm. **Không đổi vị trí** gene.',
+        tip:'Kiểu gene là thể đột biến khi có ít nhất một cặp đồng hợp lặn đã biểu hiện.' },
+
+      { id:'b4-2', t:'Tác nhân và cơ chế phát sinh', li:[
+        'Thường do rối loạn quá trình **tái bản DNA**; xảy ra ở cả nguyên phân và giảm phân.',
+        '**Base dạng hiếm** bắt cặp nhầm → **thay thế một cặp** nucleotide.',
+        '**5-BU** → thay cặp **A-T bằng G-C**.',
+        'Vật lí: tia UV, phóng xạ, sốc nhiệt. Hóa học: **EMS**, 5-BU. Sinh học: **virus HPV**.',
+        'Không phụ thuộc trực tiếp vào **loại tế bào** của cơ thể.'
+      ],
+        must:'**5-BU**: A-T → **G-C**. **Base hiếm**: **thay thế 1 cặp**. Rối loạn **tái bản** DNA.',
+        tip:'5-BU luôn đi với chiều A-T → G-C; base dạng hiếm luôn đi với thay thế một cặp.' },
+
+      { id:'b4-3', t:'Hậu quả, vai trò và bài tập', li:[
+        '**Thay thế** một cặp: không đổi chiều dài gene; có thể không đổi amino acid nhờ **tính thoái hóa**.',
+        '**Mất** một cặp: giảm **2 hoặc 3** liên kết hydrogen; mất cặp ngay sau mã mở đầu gây hậu quả **nghiêm trọng nhất**.',
+        'Vai trò: cung cấp **nguyên liệu sơ cấp** cho tiến hóa và chọn giống; tạo **tính trạng tốt** đáp ứng sản xuất.',
+        'Mức độ có lợi hay hại phụ thuộc **tổ hợp gene** và **điều kiện môi trường**.'
+      ],
+        must:'Thay thế **không đổi chiều dài**. Mất 1 cặp giảm **2 hoặc 3** lk H. Mất ngay **sau mã mở đầu** = nặng nhất.',
+        fx:'Ba bộ ba kết thúc trên mạch gốc là <code>3\'ATT, 3\'ATC, 3\'ACT</code> → triplet <code>3\'GGA</code> không thể thành mã kết thúc bằng một lần thay thế.<br>Mất 1 amino acid (3 cặp) và giảm 7 liên kết H → mất 2 cặp A-T và 1 cặp G-C. Nhân đôi 3 lần: A = T = <strong>14</strong>, G = C = <strong>7</strong>.',
+        tip:'Mất 1 aa = mất 3 cặp nu. Giải hệ: 2A + 3G = 7 → A = 2, G = 1. Nhân đôi k lần thì nhân với (2<sup>k</sup> − 1).' }
+    ]},
+
+    /* ========== BÀI 5 ========== */
+    { b:'b5', short:'Bài 5', label:'Bài 5 · Công nghệ gene', cards:[
+
+      { id:'b5-1', t:'Kỹ thuật DNA tái tổ hợp', li:[
+        'DNA tái tổ hợp được tạo từ các đoạn DNA có **nguồn gốc khác nhau**.',
+        'Bước đầu tiên: **tách plasmid** và **phân lập đoạn DNA** mong muốn.',
+        'Vector: **plasmid**, phage lambda, BAC. **mRNA không phải vector**.',
+        '**Restrictase** cắt DNA tại vị trí đặc hiệu; **ligase** nối các đoạn; **DNA polymerase** sao chép tạo bản sao.',
+        '**Biến nạp** là đưa DNA tái tổ hợp vào tế bào chủ; **electroporation** dùng xung điện.'
+      ],
+        must:'**Restrictase** cắt · **Ligase** nối · **Plasmid** chở. mRNA **không** phải vector.',
+        tip:'Kéo cắt = restrictase · Keo dán = ligase · Xe chở = plasmid · Xung điện = electroporation.' },
+
+      { id:'b5-2', t:'Sinh vật biến đổi gene', li:[
+        '**GMO**: sinh vật có DNA được thay đổi bằng kỹ thuật di truyền. Công cụ chỉnh sửa chính xác: **CRISPR-Cas9**.',
+        'Thực vật: chuyển gene nhờ **Agrobacterium tumefaciens** hoặc súng bắn gene **gene gun**.',
+        'Động vật: **vi tiêm** vào nhân tế bào trứng.',
+        'Ví dụ: **ngô Bt** chống sâu đục thân; **Golden Rice** cung cấp **vitamin A**; **cá hồi AquAdvantage** lớn nhanh.',
+        'Sản phẩm phải được **đánh giá an toàn** bởi cơ quan quản lý.'
+      ],
+        must:'**Thực vật** → Agrobacterium · **Động vật** → vi tiêm · **Golden Rice** = vitamin A.',
+        tip:'Thực vật → Agrobacterium hoặc gene gun · Động vật → vi tiêm. "Cây phát sáng trong bóng tối" không phải mục đích chính.' }
+    ]},
+
+    /* ========== BÀI 7 ========== */
+    { b:'b7', short:'Bài 7', label:'Bài 7 · Cấu trúc nhiễm sắc thể', cards:[
+
+      { id:'b7-1', t:'Thành phần và các vùng của NST', li:[
+        'NST là vật chất di truyền ở **cấp độ tế bào**, gồm **DNA và protein histone**, chỉ có ở **sinh vật nhân thực**.',
+        'Vi khuẩn: DNA **mạch kép, dạng vòng**, không liên kết histone. Virus: DNA hoặc RNA, đơn hoặc kép.',
+        'Theo vị trí tâm động: **tâm mút, tâm lệch, tâm giữa**.',
+        '**Tâm động** liên kết thoi phân bào; **đầu mút** bảo vệ NST, không dính vào nhau.',
+        '**Nguyên nhiễm sắc** chứa gene đang hoạt động; **dị nhiễm sắc** gồm gene bất hoạt, tâm động, đầu mút.',
+        'Vị trí gene trên NST gọi là **locus**.'
+      ],
+        must:'NST = **DNA + histone**, chỉ ở **nhân thực**. **Nguyên** nhiễm sắc = gene **hoạt động**.',
+        tip:'"Nguyên" = nguyên vẹn, đang hoạt động. "Dị" = đã đóng lại, bất hoạt. Vi khuẩn không có NST thật vì thiếu histone.' },
+
+      { id:'b7-2', t:'Các bậc xoắn và bộ NST', li:[
+        'Đơn vị nhỏ nhất gồm đủ DNA và histone: **nucleosome**.',
+        'Thứ tự: nucleosome/sợi cơ bản **10 nm** → sợi nhiễm sắc **30 nm** → siêu xoắn **300 nm** → chromatid **700 nm**.',
+        'Co xoắn giúp xếp gọn và thuận lợi cho **phân li, tổ hợp** trong phân bào.',
+        'Ở **kì giữa**, NST rõ nhất: gồm **2 chromatid dính ở tâm động**.',
+        'Bộ NST đặc trưng bởi **số lượng, hình dạng, cấu trúc**; bộ đơn bội n gặp ở **giao tử**.',
+        'Cặp tương đồng giống nhau về **hình thái, kích thước, trình tự gene**; một từ bố, một từ mẹ.',
+        'Gene trên vùng không tương đồng của **NST Y** truyền **100% cho giới đực**.',
+        'Chỉ **NST thường** mới có: gene trong tế bào soma **luôn tồn tại thành cặp allele**.'
+      ],
+        must:'Bậc xoắn: **10 → 30 → 300 → 700 nm**. Kì giữa có **2 chromatid** dính tâm động.',
+        tip:'Dãy số: 10 (cơ bản) → 30 (nhiễm sắc) → 300 (siêu xoắn) → 700 (chromatid).' }
+    ]},
+
+    /* ========== BÀI 12 ========== */
+    { b:'b12', short:'Bài 12', label:'Bài 12 · Đột biến nhiễm sắc thể', cards:[
+
+      { id:'b12-1', t:'Đột biến cấu trúc NST', li:[
+        '**Mất đoạn**: giảm số gene, hậu quả **nghiêm trọng nhất**; dùng loại bỏ gene không mong muốn.',
+        '**Lặp đoạn**: tăng số gene, đưa **hai allele cùng gene lên một NST**; làm tăng hoạt tính **amylase ở đại mạch**.',
+        '**Đảo đoạn**: đổi **trình tự phân bố** gene. Đảo đoạn và chuyển đoạn trên cùng một NST **không đổi** số lượng và thành phần gene.',
+        '**Chuyển đoạn giữa các NST**: đổi **nhóm gene liên kết**.',
+        'Trao đổi chéo **không cân** ở kì đầu giảm phân I → **mất đoạn và lặp đoạn**.',
+        '**Dung hợp tế bào trần** tạo cơ thể mang bộ NST hai loài mà **không qua sinh sản hữu tính**.'
+      ],
+        must:'**Mất** đoạn nặng nhất · **Lặp** đoạn tăng gene · **Đảo** đoạn đổi trình tự · **Chuyển đoạn giữa NST** đổi nhóm liên kết.',
+        tip:'"Nghiêm trọng nhất / loại gene xấu" → mất đoạn · "Amylase đại mạch / hai allele trên một NST" → lặp đoạn · "Đổi nhóm liên kết" → chuyển đoạn giữa các NST.' },
+
+      { id:'b12-2', t:'Đột biến số lượng NST', li:[
+        '**Thể một (2n − 1)**: từ giao tử (n − 1) × (n); ruồi giấm thể một NST giới tính có bộ **AaBbDdX<sup>E</sup>**.',
+        '**Thể ba (2n + 1)**: thừa một NST, ví dụ hội chứng **Down**; karyotype nam thừa một NST là **nam (2n + 1)**.',
+        'Loài 2n = 24 (cà độc dược) có **12 loại thể lệch bội** ở các cặp tương đồng.',
+        '**Thể tam bội (3n)**: đa bội lẻ, từ giao tử **(n) × (2n)**; ví dụ chuối nhà.',
+        '**Thể tứ bội (4n)**: tế bào Aa đa bội hóa thành **AAaa**.',
+        'Đa bội làm tăng **số lượng** allele nhưng không tăng **số loại** allele.',
+        'Tế bào sinh dưỡng nhân đôi nhưng không phân li → chỉ tạo **thể khảm**, không tạo thể tứ bội.'
+      ],
+        must:'**2n−1** thể một · **2n+1** thể ba · **3n** tam bội · **4n** tứ bội. Tam bội = **(n) × (2n)**.',
+        fx:'8 nhóm gene liên kết → n = 8, 2n = 16. Thể ba ở kì giữa nguyên phân: <strong>17 NST kép</strong>, <strong>34 chromatid</strong>.<br>Song nhị bội 2n = 22 và 2n = 24 → giao tử 11 + 12 = <strong>23</strong>.<br>Dung hợp tế bào trần Bb × Dd → tế bào lai <strong>BbDd</strong>.',
+        tip:'Thể ba kì giữa: NST kép = 2n+1, chromatid = 2 × (2n+1). Cứ gấp đôi số NST kép là ra số chromatid.',
+        note:'Câu "cơ thể thừa 1 NST so với 2n" — theo SGK đáp án là <strong>thể ba (2n + 1)</strong>.' }
+    ]}
+  ];
+
+  /* ---------- flatten ---------- */
+  var ALL = [];
+  DATA.forEach(function (g) {
+    g.cards.forEach(function (c) { c.b = g.b; c.grp = g.label; ALL.push(c); });
+  });
+
+  var KEY = 'sinh12_gk1_m';
+  var done = [];
+  try { done = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { done = []; }
+
+  var filter = 'all';
+  var fIndex = 0;
+  var deck = [];
+  var openSet = {};
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function rich(s) {
+    return s.replace(/\*\*(.+?)\*\*/g, '<b class="k">$1</b>');
+  }
+
+  /* ---------- ripple ---------- */
+  function ripple(el, e) {
+    if (reduce) return;
+    var r = el.getBoundingClientRect();
+    var size = Math.max(r.width, r.height) * 1.7;
+    var cx = (e && e.clientX) ? e.clientX : r.left + r.width / 2;
+    var cy = (e && e.clientY) ? e.clientY : r.top + r.height / 2;
+    var s = document.createElement('span');
+    s.className = 'ripple';
+    s.style.width = s.style.height = size + 'px';
+    s.style.left = (cx - r.left - size / 2) + 'px';
+    s.style.top = (cy - r.top - size / 2) + 'px';
+    el.appendChild(s);
+    setTimeout(function () { s.remove(); }, 600);
+  }
+
+  /* ---------- sparkle ---------- */
+  function sparkle(el) {
+    if (reduce) return;
+    var r = el.getBoundingClientRect();
+    var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    for (var i = 0; i < 7; i++) {
+      var s = document.createElement('div');
+      s.className = 'spark';
+      var ang = (Math.PI * 2 / 7) * i + Math.random() * .5;
+      var dist = 26 + Math.random() * 22;
+      s.style.left = cx + 'px';
+      s.style.top = cy + 'px';
+      s.style.setProperty('--dx', Math.cos(ang) * dist + 'px');
+      s.style.setProperty('--dy', Math.sin(ang) * dist + 'px');
+      s.style.background = i % 2 ? '#0e7a6f' : '#2f7d4f';
+      document.body.appendChild(s);
+      (function (node) { setTimeout(function () { node.remove(); }, 700); })(s);
+    }
+  }
+
+  /* ---------- top bar shadow ---------- */
+  var topEl = document.getElementById('top');
+  window.addEventListener('scroll', function () {
+    topEl.classList.toggle('stuck', window.scrollY > 6);
+  }, { passive: true });
+
+  /* ---------- chips ---------- */
+  var chipsEl = document.getElementById('chips');
+  var chipDefs = [{ k: 'all', t: 'Tất cả', cls: '' }];
+  DATA.forEach(function (g) {
+    chipDefs.push({
+      k: g.b,
+      t: g.short,
+      cls: g.b === 'star' ? ' star' : ''
+    });
+  });
+  chipsEl.innerHTML = chipDefs.map(function (c) {
+    return '<div class="chip' + (c.k === 'all' ? ' on' : '') + c.cls + '" data-k="' + c.k + '">' + c.t + '</div>';
+  }).join('');
+
+  chipsEl.addEventListener('click', function (e) {
+    var chip = e.target.closest('.chip');
+    if (!chip) return;
+    ripple(chip, e);
+    filter = chip.dataset.k;
+    Array.prototype.forEach.call(chipsEl.children, function (c) {
+      c.classList.toggle('on', c.dataset.k === filter);
+    });
+    render();
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+
+  /* ---------- render ---------- */
+  var listEl = document.getElementById('list');
+
+  function render() {
+    var html = '';
+    var groups = filter === 'all' ? DATA : DATA.filter(function (g) { return g.b === filter; });
+    var idx = 0;
+
+    groups.forEach(function (g) {
+      html += '<div class="sec-label">' + g.label + '</div>';
+      g.cards.forEach(function (c) {
+        var isDone = done.indexOf(c.id) !== -1;
+        var isOpen = !!openSet[c.id];
+        var delay = Math.min(idx, 8);
+        idx++;
+
+        html += '<div class="item' + (isOpen ? ' open' : '') + (isDone ? ' done' : '') +
+                '" data-id="' + c.id + '" style="--i:' + delay + '">';
+        html += '<div class="item-head"><h3>' + c.t + '</h3><div class="chev">▸</div></div>';
+        html += '<div class="item-body"><div class="inner"><div class="pad"><ul>';
+        c.li.forEach(function (x) { html += '<li>' + rich(x) + '</li>'; });
+        html += '</ul>';
+        if (c.must) html += '<div class="must"><b class="lab">Bắt buộc nhớ</b>' + rich(c.must) + '</div>';
+        if (c.fx) html += '<div class="fx"><b class="lab">Công thức / bài mẫu</b>' + c.fx + '</div>';
+        if (c.tip) html += '<div class="tip"><b class="lab">Mẹo nhớ</b>' + rich(c.tip) + '</div>';
+        if (c.note) html += '<div class="note">' + rich(c.note) + '</div>';
+        html += '<button class="mark">' + (isDone ? '✓ Đã thuộc' : 'Đánh dấu đã thuộc') + '</button>';
+        html += '</div></div></div></div>';
+      });
+    });
+
+    listEl.innerHTML = html || '<div class="empty">Không tìm thấy mục nào.</div>';
+    paintProgress();
+  }
+
+  listEl.addEventListener('click', function (e) {
+    var item = e.target.closest('.item');
+    if (!item) return;
+    var id = item.dataset.id;
+    var mark = e.target.closest('.mark');
+
+    if (mark) {
+      ripple(mark, e);
+      var i = done.indexOf(id);
+      var turningOn = i === -1;
+
+      if (turningOn) done.push(id); else done.splice(i, 1);
+      save();
+
+      item.classList.toggle('done', turningOn);
+      mark.textContent = turningOn ? '✓ Đã thuộc' : 'Đánh dấu đã thuộc';
+      mark.classList.remove('burst');
+      void mark.offsetWidth;
+      mark.classList.add('burst');
+
+      if (turningOn) {
+        item.classList.remove('pulse');
+        void item.offsetWidth;
+        item.classList.add('pulse');
+        sparkle(mark);
+        if (navigator.vibrate) navigator.vibrate(12);
+      }
+
+      paintProgress();
+      return;
+    }
+
+    if (e.target.closest('.item-head')) {
+      ripple(e.target.closest('.item-head'), e);
+      openSet[id] = !openSet[id];
+      item.classList.toggle('open', !!openSet[id]);
+      if (openSet[id] && navigator.vibrate) navigator.vibrate(6);
+    }
+  });
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {}
+  }
+
+  function paintProgress() {
+    var n = done.length;
+    document.getElementById('pfill').style.width = (n / ALL.length * 100) + '%';
+    document.getElementById('sub').textContent = 'Sinh học 12 · đã thuộc ' + n + '/' + ALL.length;
+  }
+
+  /* ---------- cloze ---------- */
+  var clozeBtn = document.getElementById('clozeBtn');
+  clozeBtn.addEventListener('click', function () {
+    var on = document.body.classList.toggle('cloze');
+    clozeBtn.classList.toggle('on', on);
+    clozeBtn.textContent = on ? '🙈' : '👁';
+    if (!on) {
+      Array.prototype.forEach.call(document.querySelectorAll('.k.show'), function (k) {
+        k.classList.remove('show');
+      });
+    }
+  });
+
+  document.addEventListener('click', function (e) {
+    if (document.body.classList.contains('cloze') && e.target.classList.contains('k')) {
+      e.target.classList.toggle('show');
+    }
+  });
+
+  /* ---------- reset ---------- */
+  document.getElementById('resetBtn').addEventListener('click', function () {
+    if (confirm('Xóa toàn bộ tiến độ đã thuộc?')) {
+      done = [];
+      save();
+      render();
+      if (flash.classList.contains('on')) paintFlash();
+    }
+  });
+
+  /* ---------- flashcard ---------- */
+  var flash = document.getElementById('flash');
+  var fbody = document.getElementById('fbody');
+  var fcnt = document.getElementById('fcnt');
+  var ftrack = document.getElementById('ftrack');
+  var fok = document.getElementById('fok');
+
+  function openDeck(random) {
+    deck = filter === 'all' ? ALL.slice() : ALL.filter(function (c) { return c.b === filter; });
+    if (random) {
+      for (var i = deck.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = deck[i]; deck[i] = deck[j]; deck[j] = t;
+      }
+    }
+    fIndex = 0;
+    flash.classList.remove('closing');
+    flash.classList.add('on');
+    document.body.style.overflow = 'hidden';
+    paintFlash(0);
+    if (navigator.vibrate) navigator.vibrate(10);
+  }
+
+  function closeDeck() {
+    flash.classList.add('closing');
+    setTimeout(function () {
+      flash.classList.remove('on', 'closing');
+      document.body.style.overflow = '';
+      render();
+    }, reduce ? 0 : 260);
+  }
+
+  function paintFlash(dir) {
+    if (!deck.length) return;
+    var c = deck[fIndex];
+
+    fbody.innerHTML = '<h2>' + c.t + '</h2><ul>' +
+      c.li.map(function (x) { return '<li>' + rich(x) + '</li>'; }).join('') + '</ul>' +
+      (c.must ? '<div class="must"><b class="lab">Bắt buộc nhớ</b>' + rich(c.must) + '</div>' : '') +
+      (c.fx ? '<div class="fx"><b class="lab">Công thức / bài mẫu</b>' + c.fx + '</div>' : '') +
+      (c.tip ? '<div class="tip"><b class="lab">Mẹo nhớ</b>' + rich(c.tip) + '</div>' : '') +
+      (c.note ? '<div class="note">' + rich(c.note) + '</div>' : '');
+
+    if (dir && !reduce) {
+      fbody.classList.remove('in-next', 'in-prev');
+      void fbody.offsetWidth;
+      fbody.classList.add(dir > 0 ? 'in-next' : 'in-prev');
+    }
+
+    fbody.scrollTop = 0;
+    fcnt.textContent = (fIndex + 1) + ' / ' + deck.length + ' · ' + c.grp.split(' · ')[0];
+    ftrack.style.width = ((fIndex + 1) / deck.length * 100) + '%';
+
+    var isDone = done.indexOf(c.id) !== -1;
+    fok.classList.toggle('done', isDone);
+    fok.textContent = isDone ? '✓ Đã thuộc' : 'Đã thuộc';
+
+    document.getElementById('fprev').disabled = fIndex === 0;
+    document.getElementById('fnext').disabled = fIndex === deck.length - 1;
+  }
+
+  document.getElementById('openFlash').addEventListener('click', function (e) {
+    ripple(e.currentTarget, e); openDeck(false);
+  });
+  document.getElementById('openRandom').addEventListener('click', function (e) {
+    ripple(e.currentTarget, e); openDeck(true);
+  });
+  document.getElementById('closeFlash').addEventListener('click', closeDeck);
+
+  document.getElementById('fprev').addEventListener('click', function (e) {
+    if (fIndex > 0) {
+      ripple(e.currentTarget, e);
+      fIndex--; paintFlash(-1);
+      if (navigator.vibrate) navigator.vibrate(6);
+    }
+  });
+
+  document.getElementById('fnext').addEventListener('click', function (e) {
+    if (fIndex < deck.length - 1) {
+      ripple(e.currentTarget, e);
+      fIndex++; paintFlash(1);
+      if (navigator.vibrate) navigator.vibrate(6);
+    }
+  });
+
+  fok.addEventListener('click', function (e) {
+    ripple(fok, e);
+    var c = deck[fIndex];
+    var i = done.indexOf(c.id);
+    var turningOn = i === -1;
+
+    if (turningOn) done.push(c.id); else done.splice(i, 1);
+    save();
+    paintProgress();
+    paintFlash(0);
+
+    if (turningOn) {
+      sparkle(fok);
+      if (navigator.vibrate) navigator.vibrate(14);
+      setTimeout(function () {
+        if (fIndex < deck.length - 1) { fIndex++; paintFlash(1); }
+      }, reduce ? 0 : 320);
+    }
+  });
+
+  /* swipe */
+  var sx = 0, sy = 0, tracking = false;
+  fbody.addEventListener('touchstart', function (e) {
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; tracking = true;
+  }, { passive: true });
+
+  fbody.addEventListener('touchend', function (e) {
+    if (!tracking) return;
+    tracking = false;
+    var dx = e.changedTouches[0].clientX - sx;
+    var dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+      if (dx < 0 && fIndex < deck.length - 1) { fIndex++; paintFlash(1); }
+      else if (dx > 0 && fIndex > 0) { fIndex--; paintFlash(-1); }
+      if (navigator.vibrate) navigator.vibrate(6);
+    }
+  }, { passive: true });
+
+  render();
+})();
+</script>
+</body>
+</html>

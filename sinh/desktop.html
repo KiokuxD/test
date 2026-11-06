@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ôn tập Giữa kì 1 — Sinh học 12 (KNTT)</title>
+<style>
+  :root{
+    --bg:#f7f6f3;
+    --card:#ffffff;
+    --ink:#20272e;
+    --ink2:#5b6673;
+    --line:#e3e6e8;
+    --teal:#0e7a6f;
+    --teal-soft:#e8f3f1;
+    --amber:#8a6212;
+    --amber-bg:#fdf5e6;
+    --amber-line:#e0b467;
+    --violet:#4d4291;
+    --violet-bg:#f2f1fb;
+    --violet-line:#c9c4ec;
+    --green:#2f7d4f;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  html{scroll-behavior:smooth}
+
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    font-size:16.5px;
+    line-height:1.72;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:80px;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .head{
+    max-width:1000px;margin:0 auto;padding:14px 22px;
+    display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
+  }
+  h1{font-size:1.16rem;font-weight:700;letter-spacing:-.2px}
+  .sub{font-size:.82rem;color:var(--ink2);margin-top:2px}
+  .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  input[type=search]{
+    font:inherit;font-size:.87rem;
+    padding:8px 13px;width:200px;
+    border:1px solid var(--line);border-radius:9px;
+    background:#fff;color:var(--ink);outline:none;
+  }
+  input[type=search]:focus{border-color:var(--teal)}
+  button{
+    font:inherit;font-size:.85rem;font-weight:600;
+    padding:8px 13px;border-radius:9px;cursor:pointer;
+    border:1px solid var(--line);background:#fff;color:var(--ink2);
+    transition:.15s;
+  }
+  button:hover{color:var(--ink);border-color:#c9ced3}
+  button.on{background:var(--teal-soft);border-color:#a8d5cf;color:var(--teal)}
+
+  /* ---------- Tabs ---------- */
+  .tabs{
+    max-width:1000px;margin:0 auto;padding:12px 22px 0;
+    display:flex;gap:7px;overflow-x:auto;
+  }
+  .tabs::-webkit-scrollbar{height:0}
+  .tab{
+    white-space:nowrap;font-size:.85rem;font-weight:600;
+    padding:7px 14px;border-radius:20px;cursor:pointer;
+    border:1px solid var(--line);background:#fff;color:var(--ink2);
+    transition:.15s;
+  }
+  .tab:hover{color:var(--ink)}
+  .tab.active{background:var(--teal);border-color:var(--teal);color:#fff}
+
+  /* ---------- Progress ---------- */
+  .prog{
+    max-width:1000px;margin:0 auto;padding:12px 22px 0;
+    display:flex;align-items:center;gap:12px;
+    font-size:.8rem;color:var(--ink2);
+  }
+  .bar{flex:1;height:5px;background:#e8e8e4;border-radius:99px;overflow:hidden}
+  .bar > i{display:block;height:100%;width:0;background:var(--teal);border-radius:99px;transition:width .3s}
+
+  /* ---------- Main ---------- */
+  main{max-width:1000px;margin:0 auto;padding:22px}
+
+  /* Chain */
+  .chain{
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:16px 20px;margin-bottom:30px;
+  }
+  .chain h3{
+    font-size:.74rem;letter-spacing:.9px;text-transform:uppercase;
+    color:var(--teal);font-weight:700;margin-bottom:12px;
+  }
+  .flow{display:flex;flex-wrap:wrap;gap:7px;align-items:center;font-size:.87rem}
+  .flow span.n{
+    background:var(--teal-soft);color:#0a5e55;
+    padding:5px 11px;border-radius:7px;font-weight:600;
+  }
+  .flow span.a{color:#b9a67c;font-weight:700}
+
+  /* Section */
+  section{margin-bottom:38px}
+  .sec-head{
+    display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+    padding-bottom:9px;margin-bottom:16px;
+    border-bottom:2px solid #e9eae6;
+  }
+  .sec-head h2{font-size:1.1rem;font-weight:700;letter-spacing:-.2px}
+  .sec-head .cnt{font-size:.78rem;color:var(--ink2)}
+
+  /* Cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:16px}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:18px 20px;display:flex;flex-direction:column;
+    transition:.18s;
+  }
+  .card:hover{border-color:#cfd4d8}
+  .card.done{border-color:#b6dcc9;background:#fcfdfc}
+
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:11px}
+  .card h4{font-size:.98rem;font-weight:700;line-height:1.45}
+  .mark{
+    flex:0 0 auto;font-size:.72rem;font-weight:600;
+    padding:4px 9px;border-radius:7px;cursor:pointer;
+    border:1px solid var(--line);background:#fff;color:#98a2ab;
+    transition:.15s;
+  }
+  .mark:hover{color:var(--ink2)}
+  .card.done .mark{background:#eaf6ef;border-color:#a8d8bd;color:var(--green)}
+
+  ul{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:.94rem}
+  li{padding-left:16px;position:relative}
+  li::before{
+    content:"";position:absolute;left:2px;top:.68em;
+    width:5px;height:5px;border-radius:50%;background:#c3c9ce;
+  }
+
+  b,strong{font-weight:650}
+
+  /* Keyword */
+  .k{
+    color:#0a5e55;background:var(--teal-soft);
+    padding:0 4px;border-radius:4px;font-weight:600;
+  }
+
+  /* Cloze */
+  body.cloze .k:not(.show){
+    color:transparent;background:#eef0f1;
+    box-shadow:inset 0 -2px 0 #cfd4d8;cursor:pointer;user-select:none;
+  }
+  body.cloze .k.show{color:#2f7d4f;background:#eaf6ef;cursor:pointer}
+
+  /* Tip */
+  .tip{
+    margin-top:14px;padding:11px 14px;border-radius:9px;
+    background:var(--amber-bg);border-left:3px solid var(--amber-line);
+    font-size:.875rem;color:#6b4f13;line-height:1.65;
+  }
+  .tip .lab{
+    display:block;font-size:.72rem;font-weight:700;
+    letter-spacing:.6px;text-transform:uppercase;color:var(--amber);
+    margin-bottom:4px;
+  }
+
+  /* Formula */
+  .fx{
+    margin-top:12px;padding:11px 14px;border-radius:9px;
+    background:var(--violet-bg);border:1px solid var(--violet-line);
+    font-size:.875rem;color:#3d3475;line-height:1.68;
+  }
+  .fx .lab{
+    display:block;font-size:.72rem;font-weight:700;
+    letter-spacing:.6px;text-transform:uppercase;color:var(--violet);
+    margin-bottom:4px;
+  }
+  code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:.86em;background:#eceaf7;color:#3d3475;
+    padding:1px 5px;border-radius:4px;
+  }
+  .tip code{background:#f6e8c9;color:#6b4f13}
+
+  .note{
+    margin-top:12px;font-size:.82rem;color:var(--ink2);
+    padding-top:10px;border-top:1px dashed #e5e7e9;
+  }
+
+  .hide{display:none!important}
+
+  @media(max-width:720px){
+    body{font-size:16px}
+    .grid{grid-template-columns:1fr}
+    .head{padding:12px 16px}
+    input[type=search]{width:100%}
+    .tools{width:100%}
+    main,.tabs,.prog{padding-left:16px;padding-right:16px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head">
+    <div>
+      <h1>Ôn tập Giữa kì 1 — Sinh học 12</h1>
+      <div class="sub">6 bài trọng tâm · chỉ giữ kiến thức đúng · kèm mẹo nhớ</div>
+    </div>
+    <div class="tools">
+      <input type="search" id="q" placeholder="Tìm từ khóa…" />
+      <button id="cloze">Ẩn từ khóa</button>
+      <button id="reset">Xóa tiến độ</button>
+    </div>
+  </div>
+</header>
+
+<div class="tabs" id="tabs">
+  <div class="tab active" data-go="all">Tất cả</div>
+  <div class="tab" data-go="b1">Bài 1 · DNA</div>
+  <div class="tab" data-go="b2">Bài 2 · Gene</div>
+  <div class="tab" data-go="b3">Bài 3 · Operon</div>
+  <div class="tab" data-go="b4">Bài 4 · ĐB gene</div>
+  <div class="tab" data-go="b5">Bài 5 · Công nghệ gene</div>
+  <div class="tab" data-go="b7">Bài 7 · NST</div>
+  <div class="tab" data-go="b12">Bài 12 · ĐB NST</div>
+</div>
+
+<div class="prog">
+  <span id="ptxt">0 / 21 mục</span>
+  <div class="bar"><i id="pbar"></i></div>
+</div>
+
+<main>
+
+  <div class="chain">
+    <h3>Mạch kiến thức</h3>
+    <div class="flow">
+      <span class="n">DNA &amp; tái bản</span><span class="a">→</span>
+      <span class="n">Phiên mã → Dịch mã</span><span class="a">→</span>
+      <span class="n">Điều hòa gene</span><span class="a">→</span>
+      <span class="n">Đột biến gene</span><span class="a">→</span>
+      <span class="n">Công nghệ gene</span><span class="a">→</span>
+      <span class="n">NST &amp; đột biến NST</span>
+    </div>
+  </div>
+
+  <!-- ============ BÀI 1 ============ -->
+  <section data-b="b1">
+    <div class="sec-head">
+      <h2>Bài 1 — DNA và cơ chế tái bản</h2>
+      <span class="cnt">35 câu</span>
+    </div>
+
+    <div class="grid">
+
+      <div class="card" data-id="b1-1">
+        <div class="card-top">
+          <h4>Cấu tạo phân tử DNA</h4>
+          <div class="mark">Đã thuộc</div>
+        </div>
+        <ul>
+          <li>Cấu trúc <span class="k">đa phân</span>; nguyên tố <span class="k">C, H, O, N, P</span>.</li>
+          <li>Đơn phân là <span class="k">nucleotide</span> gồm: gốc phosphate + đường <span class="k">deoxyribose</span> + <span class="k">nitrogenous base</span>.</li>
+          <li>Các nucleotide chỉ khác nhau ở <span class="k">base</span>; DNA có A, T, G, C — <span class="k">không có U</span>.</li>
+          <li>Trong một mạch: liên kết <span class="k">phosphodiester</span>. Giữa hai mạch: liên kết <span class="k">hydrogen</span> theo nguyên tắc bổ sung <span class="k">A = T (2)</span>, <span class="k">G ≡ C (3)</span>.</li>
+          <li>Hai mạch <span class="k">ngược chiều</span> (song song đối đầu): đầu 5' mạch này đối diện đầu 3' mạch kia.</li>
+          <li>Chức năng: <span class="k">mang, bảo quản và truyền đạt</span> thông tin di truyền.</li>
+        </ul>
+        <div class="tip">
+          <span class="lab">Mẹo</span>
+          Base là thành phần tham gia bắt cặp bổ sung — câu hỏi "thành phần nào bắt cặp" luôn chọn base.
+        </div>
+      </div>
+
+      <div class="card" data-id="b1-2">
+        <div class="card-top">
+          <h4>DNA mạch đơn hay mạch kép?</h4>
+          <div class="mark">Đã thuộc</div>
+        </div>
+        <ul>
+          <li>Có <span class="k">U</span> → là RNA.</li>
+          <li>Không có U → là DNA.</li>
+          <li>DNA <span class="k">kép</span>: bắt buộc <span class="k">%A = %T</span> và <span class="k">%G = %C</span>.</li>
+          <li>DNA <span class="k">đơn</span>: các tỉ lệ này có thể lệch nhau.</li>
+          <li>Ví dụ: mẫu A 22% ≠ T 28% → <span class="k">không phải DNA tế bào người</span> (người có DNA kép).</li>
+        </ul>
+        <div class="tip">
+          <span class="lab">Mẹo</span>
+          Hỏi "có thể là mạch đơn" → chọn tất cả phân tử <strong>không có U</strong>, kể cả phân tử tình cờ có A = T.
+        </div>
+      </div>
+
+      <div class="card" data-id="b1-3">
+        <div class="card-top">
+          <h4>Liên kết hydrogen và nhiệt độ nóng chảy</h4>
+          <div class="mark">Đã thuộc</div>
+        </div>
+        <ul>
+          <li><span class="k">G ≡ C có 3</span> liên kết H, <span class="k">A = T chỉ có 2</span>.</li>
+          <li>Cùng số nucleotide: càng <span class="k">nhiều G-C</span> → càng nhiều liên kết H → <span class="k">T<sub>m</sub> càng cao</span>.</li>
+          <li>So sánh họ hàng: tỉ lệ DNA khác nhau <span class="k">càng nhỏ</span> thì quan hệ <span class="k">càng gần</span>.</li>
+        </ul>
+        <div class="fx">
+          <span class="lab">Bài tập mẫu</span>
+          A = 600, G = 900 → tổng 1500 cặp → G-C = 900/1500 = <strong>60%</strong> → T<sub>m</sub> = <strong>94°C</strong>.
+        </div>
+        <div class="tip">
+          <span class="lab">Mẹo</span>
+          Câu hỏi "nhiệt độ nóng chảy cao nhất" hoặc "nhiều liên kết H nhất" → nhìn cột <strong>%G-C lớn nhất</strong> là xong.
+        </div>
+      </div>
+
+      <div class="card" data-id="b1-4">
+        <div class="card-top">
+          <h4>Cơ chế tái bản DNA</h4>
+          <div class="mark">Đã thuộc</div>
+        </div>
+        <ul>
+          <li>Diễn ra ở <span class="k">nhân tế bào</span>, vào <span class="k">pha S</span>; truyền thông tin từ <span class="k">tế bào mẹ sang tế bào con</span>.</li>
+          <li>Một đơn vị tái bản có <span class="k">2 chạc chữ Y</span>; tối đa <span class="k">8 loại nucleotide</span> tham gia (4 của DNA + 4 của đoạn mồi).</li>
+          <li>Cả hai mạch mới đều tổng hợp theo chiều <span class="k">5' → 3'</span>.</li>
+          <li>Khuôn <span class="k">3' → 5'</span> → mạch mới <span class="k">liên tục</span>. Khuôn <span class="k">5' → 3'</span> → mạch mới <span class="k">gián đoạn</span> (Okazaki).</li>
+        </ul>
+        <div class="tip">
+          <span class="lab">Mẹo nhìn hình</span>
+          Mũi tên mạch mới đâm <strong>cùng chiều tháo xoắn</strong> = liên tục. Trong một đơn vị tái bản, hai đoạn gián đoạn luôn nằm <strong>chéo nhau</strong>.
+        </div>
+      </div>
+
+      <div class="card" data-id="b1-5">
+        <div class="card-top">
+          <h4>Bốn enzyme của tái bản</h4>
+          <div class="mark">Đã thuộc</div>
+        </div>
+        <ul>
+          <li><span class="k">Helicase</span>: cắt liên kết hydrogen, tách hai mạch đơn.</li>
+          <li><span class="k">RNA polymerase</span>: tổng hợp đoạn mồi, tạo đầu <span class="k">3'-OH</span>.</li>
+          <li><span class="k">DNA polymerase</span>: kéo dài mạch 5'→3'; <span class="k">loại bỏ đoạn mồi</span> và tổng hợp DNA thay thế.</li>
+          <li><span class="k">Ligase</span>: nối các đoạn <span class="k">Okazaki</span> thành mạch hoàn chỉnh.</li>
+        </ul>
+        <div class="tip">
+          <span class="lab">Mẹo điện di tìm bố</span>
+          Vạch của con mà mẹ không có → phải nhận từ bố. Giáng ngang sang dàn bố, trùng khít cả hai gene là bố thật.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ BÀI 2 ============ -->
+  <section data-b="b2">
+    <div class="sec-head">
+      <h2>Bài 2 — Gene và quá trình truyền đạt thông tin di truyền</h2>
+      <span class="cnt">35 câu</span>
+    </div>
+
+    <div class="grid">
+
+      <div class="card" data-id="b2-1">
+        <div class="card-top">
+          <h4>Gene và ba loại RNA</h4>
+          <div class="mark">Đã thuộc</div>
+        </div>
+        <ul>
+          <li><span class="k">Gene</span> là một đoạn DNA mang thông tin mã hóa cho một phân tử RNA hoặc polypeptide. Đơn phân là <span class="k">nucleotide</span>.</li>
+          <li><span class="k">mRNA</span>: mạch đơn, làm <span class="k">khuôn cho dịch mã</span>, <span class="k">không có</span> liên kết hydrogen.</li>
+          <li><span class="k">tRNA</span>: mang bộ ba đối mã <span class="k">anticodon</span>, vận chuyển amino acid, có liên kết hydrogen.</li>
+          <li><span class="k">rRNA</span>: cùng protein tạo nên <span class="k">ribosome</span>, có liên kết hydrogen.</li>
+          <li>Ở vi khuẩn, vật chất di truyền ở vùng nhân là <span class="k">DNA</span>.</li>
+        </ul>
+        <div class="tip">
+          <span class="lab">Mẹo</span>
+          "Phân tử nào không có liên kết hydrogen?" → chọn ngay <strong>mRNA</strong>.
+        </div>
+      </div>
+
+      <div class="card" data-id="b2-2">
+        <div class="card-top">
+          <h4>Mã di truyền</h4>
+          <div class="mark">Đã thuộc</div>
+        </div>
+        <ul>
+          <li>Codon mở đầu <span class="k">5'AUG3'</span> mã hóa <span class="k">methionine</span>.</li>
+          <li>Ba codon kết thúc: <span class="k">5'UAA3', 5'UAG3', 5'UGA3'</span> — không mã hóa amino acid.</li>
+          <li><span class="k">Thoái hóa</span>: nhiều codon cùng mã hóa một amino acid.</li>
+          <li>Hai codon <span class="k">không thoái hóa</span>: <span class="k">AUG</span> (Met) và <span class="k">UGG</span> (Trp).</li>
+        </ul>
+        <div class="tip">
+          <span class="lab">Mẹo tránh bẫy chiều</span>
+          Đề ghi <code>3'UAA5'</code> chính là <code>5'AAU3'</code> → <strong>không phải</strong> mã kết thúc.<br>
+          Anticodon đọc theo chiều 3'→5' giống hệt triplet mạch gốc, chỉ thay <strong>T bằng U</strong>.
+        </div>
+      </div>
+
+      <div class="card" data-id="b2-3">
+        <div class="card-top">
+          <h4>Phiên mã, phiên mã ngược, dịch mã</h4>
+          <div class="mark">Đã thuộc</div>
+        </div>
+        <ul>
+          <li><span class="k">Phiên mã</span>: do <span class="k">RNA polymerase</span>, chỉ trên <span class="k">mạch mã gốc</span>; T gốc liên kết với <span class="k">A</span>, A gốc với <span class="k">U</span>.</li>
+          <li><span class="k">Hoàn thiện mRNA</span> (cắt intron, nối exon) là bước <span class="k">không dùng</span> nguyên tắc bổ sung.</li>
+          <li><span class="k">Phiên mã ngược</span>: RNA → DNA.</li>
+          <li><span class="k">Dịch mã</span>: chỉ ở <span class="k">tế bào chất</span>; hai giai đoạn là hoạt hóa amino acid và tổng hợp chuỗi polypeptide.</li>
+          <li>Protein cấu tạo từ đơn phân <span class="k">amino acid</span>.</li>
+          <li>Nguyên tắc bổ sung <span class="k">A-U</span> chỉ xuất hiện ở <span class="k">tRNA</span> và quá trình <span class="k">dịch mã</span> (DNA kép chỉ có A-T).</li>
+        </ul>
+        <div class="tip">
+          <span class="lab">Mẹo</span>
+          Đi từ polypeptide về mạch gốc: đổi codon → bắt cặp bổ sung và <strong>đảo chiều</strong> (U→A, A→T, G↔C).
+        </div>
+      </div>
+
+      <div class="card" data-id="b2-4">
+        <div class="card-top">
+          <h4>Công thức tính nhanh</h4>
+          <div class="mark">Đã thuộc</div>
+        </div>
+        <div class="fx">
+          <span class="lab">Cần nhớ</span>
+          <code>%A + %G = 50%</code><br>
+          <code>N = 2L / 0,34</code> (L tính bằng Å; 1 nm = 10 Å)<br>
+          <code>(A+T)/(G+C) = %A/%G</code><br>
+          DNA kép tạo từ RNA: <code>C = G<sub>RNA</sub> + C<sub>RNA</sub></code>
+        </div>
+        <ul>
+          <li>(A+T)/(G+C) = 2/3 → %A = <span class="k">20%</span>, %G = 30%.</li>
+          <li>L = 323 nm → N = 1900; %T = 18% → %G = 32% → G = <span class="k">608</span>.</li>
+          <li>RNA 900 nu, A:U:G:C = 1:2:3:4 → G = 270, C = 360 → DNA có C = <span class="k">630</span>.</li>
+          <li>Tìm mạch gốc: so tỉ lệ. Mạch 1 có A:T:G:C = 3:2:1:4 và mRNA có A = 2C (tức T<sub>gốc</sub> = 2G<sub>gốc</sub>) → <span class="k">mạch 1 là mạch gốc</span>.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ BÀI 3 ============ -->
+  <section data-b="b3">
+    <div class="sec-head">
+      <h2>Bài 3 — Điều hòa hoạt động gene (operon Lac)</h2>
+      <span class="cnt">35 câu</span>
+    </div>
+
+    <div class="grid">
+
+      <div class="card" data-id="b3-1">
+        <div class="card-top">
+          <h4>Cấu trúc operon Lac</h4>
+          <div class="mark">Đã thuộc</div>
+        </div>
+        <ul>
+          <li>Điều hòa biểu hiện gene chủ yếu ở khâu <span class="k">phiên mã</span>. Phát hiện bởi <span class="k">Monod và Jacob</span> ở <span class="k">E. coli</span>.</li>
+          <li>Operon gồm vùng điều hòa <span class="k">P</span> (promoter) và <span class="k">O</span> (operator), cùng ba gene cấu trúc <span class="k">lacZ, lacY, lacA</span>.</li>
+          <li>Gene điều hòa <span class="k">lacI nằm ngoài operon</span> và luôn được phiên mã, dù có hay không có lactose.</li>
+          <li><span class="k">lacZ</span> → β-galactosidase (phân giải lactose); <span class="k">lacY</span> → permease (vận chuyển lactose vào tế bào); <span class="k">lacA</span> → transacetylase (khử độc).</li>
+        </ul>
+        <div class="tip">
+          <span class="lab">Mẹo Z – Y – A</span>
+          <strong>Z</strong> = <strong>Z</strong>ải (phân giải) · <strong>Y</strong> = Ch<strong>y</strong>ển (vận chuyển) · <strong>A</strong> = <strong>A</strong>n toàn (khử độc).
+        </div>
+      </div>
+
+      <div class="card" data-id="b3-2">
+        <div class="card-top">
+          <h4>Cơ chế bật – tắt</h4>
+          <div class="mark">Đã thuộc</div>
+        </div>
+        <ul>
+          <li><span class="k">P</span> là nơi RNA polymerase bám vào để khởi đầu phiên mã; <span class="k">O</span> là nơi protein ức chế bám vào.</li>
+          <li><span class="k">Không có lactose</span>: protein ức chế bám O → ba gene cấu trúc <span class="k">không phiên mã</span>.</li>
+          <li><span class="k">Có lactose</span>: lactose bất hoạt protein ức chế → RNA polymerase bám P → tạo <span class="k">một mRNA chung</span> → dịch mã ra <span class="k">ba loại enzyme</span>.</li>
+          <li>Ý nghĩa: <span class="k">tiết kiệm năng lượng</span> và <span class="k">thích nghi</span> với môi trường; ở cơ thể đa bào còn tạo ra sự <span class="k">biệt hóa tế bào</span>.</li>
+        </ul>
+        <div class="tip">
+          <span class="lab">Mẹo "chung mâm"</span>
+          Mọi gene trong cùng một tế bào luôn <strong>nhân đôi bằng nhau</strong>; riêng Z, Y, A dùng chung P–O nên luôn <strong>phiên mã bằng nhau</strong>.
+        </div>
+      </div>
+
+      <div class="card" data-id="b3-3">
+        <div class="card-top">
+          <h4>Đột biến operon và ứng dụng</h4>
+          <div class="mark">Đã thuộc</div>
+        </div>
+        <ul>
+          <li><span class="k">Luôn bật</span> (phiên mã dù không có lactose): hỏng <span class="k">lacI</span>, hỏng vùng <span class="k">P của lacI</span>, hoặc hỏng vùng <span class="k">O</span>.</li>
+          <li><span class="k">Luôn tắt</span> (không phiên mã dù có lactose): hỏng vùng <span class="k">P của operon</span>.</li>
+          <li>Thuốc <span class="k">tamoxifen</span> chữa ung thư vú do gene ERα biểu hiện quá mức, bằng cách ức chế thụ thể <span class="k">estrogen alpha (ERα)</span>.</li>
+        </ul>
+        <div class="tip">
+          <span class="lab">Mẹo xử lý câu đếm</span>
+          "Không có lactose mà vẫn phiên mã" → chỉ đếm các ý làm mất khả năng ức chế: hỏng lacI, hỏng P của lacI, hỏng O (ba ý).<br>
+          Chủng nào vẫn tạo được permease mà mất β-galactosidase và transacetylase → đột biến ở <strong>lacZ và lacA</strong>.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ BÀI 4 ============ -->
+  <section data-b="b4">
+    <div class="sec-head">
+      <h2>Bài 4 — Đột biến gene</h2>
+      <span class="cnt">35 câu</span>
+    </div>
+
+    <div class="grid">
+
+      <div class="card" data-id="b4-1">
+        <div class="card-top">
+          <h4>Khái niệm và phân loại</h4>
+          <div class="mark">Đã thuộc</div>
+        </div>
+        <ul>
+          <li>Đột biến gene là thay đổi cấu trúc gene, liên quan đến <span class="k">một hoặc một số cặp nucleotide</span>; <span class="k">không làm đổi vị trí</span> gene trên NST.</li>
+          <li>Đột biến điểm: chỉ một cặp nucleotide, gồm <span class="k">3 loại</span> — thay thế, mất, thêm.</li>
+          <li><span class="k">Thể đột biến</span>: đã biểu hiện ra kiểu hình khác thường. Ví dụ A→a, B→b thì <span class="k">aaBb</span> là thể đột biến.</li>
+          <li><span class="k">Thể khảm</span>: đột biến chỉ biểu hiện ở <span class="k">một phần cơ thể</span>.</li>
+        </ul>
+        <div class="tip">
+          <span class="lab">Mẹo</span>
+          Kiểu gene là thể đột biến khi có ít nhất một cặp <strong>đồng hợp lặn</strong> đã biểu hiện.
+        </div>
+      </div>
+
+      <div class="card" data-id="b4-2">
+        <div class="card-top">
+          <h4>Tác nhân và cơ chế phát sinh</h4>
+          <div class="mark">Đã thuộc</div>
+        </div>
+        <ul>
+          <li>Thường do rối loạn quá trình <span class="k">tái bản DNA</span>; xảy ra ở cả nguyên phân và giảm phân.</li>
+          <li><span class="k">Base dạng hiếm</span> bắt cặp nhầm → <span class="k">thay thế một cặp</span> nucleotide.</li>
+          <li><span class="k">5-BU</span> → thay cặp <span class="k">A-T bằng G-C</span>.</li>
+          <li>Vật lí: tia UV, phóng xạ, sốc nhiệt. Hóa học: <span class="k">EMS</span>, 5-BU. Sinh học: <span class="k">virus HPV</span>.</li>
+          <li>Không phụ thuộc trực tiếp vào <span class="k">loại tế bào</span> của cơ thể.</li>
+        </ul>
+        <div class="tip">
+          <span class="lab">Mẹo</span>
+          <strong>5-BU</strong> luôn đi với chiều <strong>A-T → G-C</strong>; base dạng hiếm luôn đi với <strong>thay thế một cặp</strong>.
+        </div>
+      </div>
+
+      <div class="card" data-id="b4-3">
+        <div class="card-top">
+          <h4>Hậu quả, vai trò và bài tập</h4>
+          <div class="mark">Đã thuộc</div>
+        </div>
+        <ul>
+          <li><span class="k">Thay thế</span> một cặp: không đổi chiều dài gene; có thể không đổi amino acid nhờ <span class="k">tính thoái hóa</span>.</li>
+          <li><span class="k">Mất</span> một cặp: giảm <span class="k">2 hoặc 3</span> liên kết hydrogen; mất cặp ngay sau mã mở đầu gây hậu quả <span class="k">nghiêm trọng nhất</span>.</li>
+          <li>Vai trò: cung cấp <span class="k">nguyên liệu sơ cấp</span> cho tiến hóa và chọn giống; tạo <span class="k">tính trạng tốt</span> đáp ứng sản xuất.</li>
+          <li>Mức độ có lợi hay hại phụ thuộc <span class="k">tổ hợp gene</span> và <span class="k">điều kiện môi trường</span>.</li>
+        </ul>
+        <div class="fx">
+          <span class="lab">Bài tập mẫu</span>
+          Ba bộ ba kết thúc trên mạch gốc là <code>3'ATT, 3'ATC, 3'ACT</code> → triplet <code>3'GGA</code> không thể biến thành mã kết thúc bằng một lần thay thế.<br>
+          Mất 1 amino acid (3 cặp) và giảm 7 liên kết H → mất 2 cặp A-T và 1 cặp G-C. Nhân đôi 3 lần: hệ số 7 → A = T = <strong>14</strong>, G = C = <strong>7</strong>.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ BÀI 5 ============ -->
+  <section data-b="b5">
+    <div class="sec-head">
+      <h2>Bài 5 — Công nghệ gene</h2>
+      <span class="cnt">31 câu</span>
+    </div>
+
+    <div class="grid">
+
+      <div class="card" data-id="b5-1">
+        <div class="card-top">
+          <h4>Kỹ thuật DNA tái tổ hợp</h4>
+          <div class="mark">Đã thuộc</div>
+        </div>
+        <ul>
+          <li>DNA tái tổ hợp được tạo từ các đoạn DNA có <span class="k">nguồn gốc khác nhau</span>.</li>
+          <li>Bước đầu tiên: <span class="k">tách plasmid</span> và <span class="k">phân lập đoạn DNA</span> mong muốn.</li>
+          <li>Vector: <span class="k">plasmid</span>, phage lambda, BAC. <span class="k">mRNA không phải vector</span>.</li>
+          <li><span class="k">Restrictase</span> cắt DNA tại vị trí đặc hiệu; <span class="k">ligase</span> nối các đoạn; <span class="k">DNA polymerase</span> sao chép tạo bản sao.</li>
+          <li><span class="k">Biến nạp</span> là đưa DNA tái tổ hợp vào tế bào chủ; <span class="k">electroporation</span> dùng xung điện.</li>
+        </ul>
+        <div class="tip">
+          <span class="lab">Mẹo</span>
+          Kéo cắt = restrictase · Keo dán = ligase · Xe chở = plasmid · Xung điện = electroporation.
+        </div>
+      </div>
+
+      <div class="card" data-id="b5-2">
+        <div class="card-top">
+          <h4>Sinh vật biến đổi gene</h4>
+          <div class="mark">Đã thuộc</div>
+        </div>
+        <ul>
+          <li><span class="k">GMO</span>: sinh vật có DNA được thay đổi bằng kỹ thuật di truyền. Công cụ chỉnh sửa chính xác: <span class="k">CRISPR-Cas9</span>.</li>
+          <li>Thực vật: chuyển gene nhờ <span class="k">Agrobacterium tumefaciens</span> hoặc súng bắn gene <span class="k">gene gun</span>.</li>
+          <li>Động vật: <span class="k">vi tiêm</span> vào nhân tế bào trứng.</li>
+          <li>Ví dụ: <span class="k">ngô Bt</span> chống sâu đục thân; <span class="k">Golden Rice</span> cung cấp <span class="k">vitamin A</span>; <span class="k">cá hồi AquAdvantage</span> lớn nhanh.</li>
+          <li>Sản phẩm phải được <span class="k">đánh giá an toàn</span> bởi cơ quan quản lý.</li>
+        </ul>
+        <div class="tip">
+          <span class="lab">Mẹo</span>
+          Thực vật → Agrobacterium hoặc gene gun · Động vật → vi tiêm.<br>
+          "Cây phát sáng trong bóng tối" <strong>không phải</strong> mục đích chính của thực vật biến đổi gene.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ BÀI 7 ============ -->
+  <section data-b="b7">
+    <div class="sec-head">
+      <h2>Bài 7 — Cấu trúc và chức năng nhiễm sắc thể</h2>
+      <span class="cnt">30 câu</span>
+    </div>
+
+    <div class="grid">
+
+      <div class="card" data-id="b7-1">
+        <div class="card-top">
+          <h4>Thành phần và các vùng của NST</h4>
+          <div class="mark">Đã thuộc</div>
+        </div>
+        <ul>
+          <li>NST là vật chất di truyền ở <span class="k">cấp độ tế bào</span>, gồm <span class="k">DNA và protein histone</span>, chỉ có ở <span class="k">sinh vật nhân thực</span>.</li>
+          <li>Vi khuẩn: DNA <span class="k">mạch kép, dạng vòng</span>, không liên kết histone. Virus: DNA hoặc RNA, đơn hoặc kép.</li>
+          <li>Theo vị trí tâm động: <span class="k">tâm mút, tâm lệch, tâm giữa</span>.</li>
+          <li><span class="k">Tâm động</span> liên kết thoi phân bào; <span class="k">đầu mút</span> bảo vệ NST, không dính vào nhau.</li>
+          <li><span class="k">Nguyên nhiễm sắc</span> chứa gene đang hoạt động; <span class="k">dị nhiễm sắc</span> gồm gene bất hoạt, tâm động, đầu mút.</li>
+          <li>Vị trí gene trên NST gọi là <span class="k">locus</span>.</li>
+        </ul>
+      </div>
+
+      <div class="card" data-id="b7-2">
+        <div class="card-top">
+          <h4>Các bậc xoắn và bộ NST</h4>
+          <div class="mark">Đã thuộc</div>
+        </div>
+        <ul>
+          <li>Đơn vị nhỏ nhất gồm đủ DNA và histone: <span class="k">nucleosome</span>.</li>
+          <li>Thứ tự: nucleosome/sợi cơ bản <span class="k">10 nm</span> → sợi nhiễm sắc <span class="k">30 nm</span> → siêu xoắn <span class="k">300 nm</span> → chromatid <span class="k">700 nm</span>.</li>
+          <li>Co xoắn giúp NST xếp gọn và thuận lợi cho <span class="k">phân li, tổ hợp</span> trong phân bào.</li>
+          <li>Ở <span class="k">kì giữa</span>, NST rõ nhất: gồm <span class="k">2 chromatid dính ở tâm động</span>.</li>
+          <li>Bộ NST đặc trưng bởi <span class="k">số lượng, hình dạng, cấu trúc</span>. Bộ đơn bội n gặp ở <span class="k">giao tử</span>.</li>
+          <li>Cặp tương đồng giống nhau về <span class="k">hình thái, kích thước, trình tự gene</span>; một từ bố, một từ mẹ.</li>
+          <li>Gene trên vùng không tương đồng của <span class="k">NST Y</span> truyền <span class="k">100% cho giới đực</span>.</li>
+          <li>Chỉ <span class="k">NST thường</span> mới có đặc điểm: gene trong tế bào soma <span class="k">luôn tồn tại thành cặp allele</span>.</li>
+        </ul>
+        <div class="tip">
+          <span class="lab">Mẹo dãy số</span>
+          <strong>10</strong> (cơ bản) → <strong>30</strong> (nhiễm sắc) → <strong>300</strong> (siêu xoắn) → <strong>700</strong> (chromatid).
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ BÀI 12 ============ -->
+  <section data-b="b12">
+    <div class="sec-head">
+      <h2>Bài 12 — Đột biến nhiễm sắc thể</h2>
+      <span class="cnt">35 câu</span>
+    </div>
+
+    <div class="grid">
+
+      <div class="card" data-id="b12-1">
+        <div class="card-top">
+          <h4>Đột biến cấu trúc NST</h4>
+          <div class="mark">Đã thuộc</div>
+        </div>
+        <ul>
+          <li><span class="k">Mất đoạn</span>: giảm số gene, hậu quả <span class="k">nghiêm trọng nhất</span>; dùng để loại bỏ gene không mong muốn.</li>
+          <li><span class="k">Lặp đoạn</span>: tăng số gene, đưa <span class="k">hai allele cùng gene lên một NST</span>; làm tăng hoạt tính <span class="k">amylase ở đại mạch</span>.</li>
+          <li><span class="k">Đảo đoạn</span>: đổi <span class="k">trình tự phân bố</span> gene. Đảo đoạn và chuyển đoạn trên cùng một NST <span class="k">không đổi</span> số lượng và thành phần gene.</li>
+          <li><span class="k">Chuyển đoạn giữa các NST</span>: đổi <span class="k">nhóm gene liên kết</span>.</li>
+          <li>Trao đổi chéo <span class="k">không cân</span> ở kì đầu giảm phân I → <span class="k">mất đoạn và lặp đoạn</span>.</li>
+          <li><span class="k">Dung hợp tế bào trần</span> tạo cơ thể mang bộ NST của hai loài mà <span class="k">không qua sinh sản hữu tính</span>.</li>
+        </ul>
+        <div class="tip">
+          <span class="lab">Mẹo từ khóa</span>
+          "Nghiêm trọng nhất / loại gene xấu" → mất đoạn · "Amylase đại mạch / hai allele trên một NST" → lặp đoạn · "Đổi nhóm liên kết" → chuyển đoạn giữa các NST.
+        </div>
+      </div>
+
+      <div class="card" data-id="b12-2">
+        <div class="card-top">
+          <h4>Đột biến số lượng NST</h4>
+          <div class="mark">Đã thuộc</div>
+        </div>
+        <ul>
+          <li><span class="k">Thể một (2n − 1)</span>: từ giao tử (n − 1) × (n); ví dụ ruồi giấm thể một NST giới tính có bộ <span class="k">AaBbDdX<sup>E</sup></span>.</li>
+          <li><span class="k">Thể ba (2n + 1)</span>: thừa một NST, ví dụ hội chứng <span class="k">Down</span>; karyotype nam thừa một NST là <span class="k">nam (2n + 1)</span>.</li>
+          <li>Loài 2n = 24 (cà độc dược) có <span class="k">12 loại thể lệch bội</span> ở các cặp tương đồng.</li>
+          <li><span class="k">Thể tam bội (3n)</span>: đa bội lẻ, từ giao tử <span class="k">(n) × (2n)</span>; ví dụ chuối nhà.</li>
+          <li><span class="k">Thể tứ bội (4n)</span>: tế bào Aa đa bội hóa thành <span class="k">AAaa</span>.</li>
+          <li>Đa bội làm tăng <span class="k">số lượng</span> allele nhưng không tăng <span class="k">số loại</span> allele.</li>
+          <li>Tế bào sinh dưỡng nhân đôi nhưng không phân li → chỉ tạo <span class="k">thể khảm</span>, không tạo thể tứ bội.</li>
+        </ul>
+        <div class="fx">
+          <span class="lab">Bài tập mẫu</span>
+          8 nhóm gene liên kết → n = 8, 2n = 16. Thể ba ở kì giữa nguyên phân: <strong>17 NST kép</strong>, <strong>34 chromatid</strong>.<br>
+          Song nhị bội 2n = 22 và 2n = 24 → giao tử 11 + 12 = <strong>23</strong>.<br>
+          Dung hợp tế bào trần Bb × Dd → tế bào lai <strong>BbDd</strong>.
+        </div>
+        <div class="note">
+          Lưu ý: câu "cơ thể thừa 1 NST so với 2n" — theo SGK đáp án đúng là <strong>thể ba (2n + 1)</strong>.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  var KEY = 'sinh12_gk1_v2';
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var done = JSON.parse(localStorage.getItem(KEY) || '[]');
+
+  /* Tabs */
+  var tabs = document.querySelectorAll('.tab');
+  var sections = document.querySelectorAll('section[data-b]');
+
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x) { x.classList.remove('active'); });
+      t.classList.add('active');
+      var go = t.dataset.go;
+      sections.forEach(function (s) {
+        s.classList.toggle('hide', go !== 'all' && s.dataset.b !== go);
+      });
+    });
+  });
+
+  /* Search */
+  document.getElementById('q').addEventListener('input', function (e) {
+    var v = e.target.value.trim().toLowerCase();
+    cards.forEach(function (c) {
+      c.classList.toggle('hide', v !== '' && c.innerText.toLowerCase().indexOf(v) === -1);
+    });
+  });
+
+  /* Cloze */
+  var btn = document.getElementById('cloze');
+  btn.addEventListener('click', function () {
+    var on = document.body.classList.toggle('cloze');
+    btn.classList.toggle('on', on);
+    btn.textContent = on ? 'Hiện từ khóa' : 'Ẩn từ khóa';
+    if (!on) document.querySelectorAll('.k.show').forEach(function (k) { k.classList.remove('show'); });
+  });
+
+  document.querySelectorAll('.k').forEach(function (k) {
+    k.addEventListener('click', function () {
+      if (document.body.classList.contains('cloze')) k.classList.toggle('show');
+    });
+  });
+
+  /* Progress */
+  function paint() {
+    var n = 0;
+    cards.forEach(function (c) {
+      var on = done.indexOf(c.dataset.id) !== -1;
+      c.classList.toggle('done', on);
+      if (on) n++;
+    });
+    document.getElementById('ptxt').textContent = n + ' / ' + cards.length + ' mục';
+    document.getElementById('pbar').style.width = (n / cards.length * 100) + '%';
+  }
+
+  cards.forEach(function (c) {
+    c.querySelector('.mark').addEventListener('click', function () {
+      var i = done.indexOf(c.dataset.id);
+      if (i === -1) done.push(c.dataset.id); else done.splice(i, 1);
+      localStorage.setItem(KEY, JSON.stringify(done));
+      paint();
+    });
+  });
+
+  document.getElementById('reset').addEventListener('click', function () {
+    done = [];
+    localStorage.removeItem(KEY);
+    paint();
+  });
+
+  paint();
+})();
+</script>
+
+</body>
+</html>

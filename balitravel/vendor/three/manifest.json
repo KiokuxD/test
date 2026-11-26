@@ -1,0 +1,220 @@
+{
+  "name": "three",
+  "version": "0.187.0",
+  "revision": "187",
+  "registryTag": "latest",
+  "verifiedAt": "2026-11-26T06:23:19.479Z",
+  "registryURL": "https://registry.npmjs.org/three/latest",
+  "tarballURL": "https://registry.npmjs.org/three/-/three-0.187.0.tgz",
+  "integrity": "sha512-Qiu7R+Cmh8CstZsY1uJOSWnVlfo7ZtNLV7mF8Jltk3LB3AtDu9cRZlcnRKkAk8Y4z6KKw35z7Y7Urd7jWY8etA==",
+  "gitHead": "7e89746a687bb88271253698fa108b1dd59825d0",
+  "repository": {
+    "url": "git+https://github.com/mrdoob/three.js.git",
+    "type": "git"
+  },
+  "license": "MIT",
+  "meshoptimizerVersion": "1.1",
+  "meshoptWasm": "Embedded in meshopt_decoder.module.js; no external WASM fetch.",
+  "entrypoints": {
+    "runtime": "./runtime.js"
+  },
+  "runtimeBytes": 647607,
+  "runtimeGzipBytes": 163949,
+  "compressionNote": "runtime.js is the single browser ESM; gzip level 9 measured with node:zlib. Raw bytes apply when localhost serves without compression. Source modules retained for rebuild only.",
+  "graph": {
+    "three.module.js": [
+      "./three.core.js"
+    ],
+    "three.core.js": [],
+    "addons/loaders/GLTFLoader.js": [
+      "../../three.module.js",
+      "../utils/BufferGeometryUtils.js",
+      "../utils/SkeletonUtils.js"
+    ],
+    "addons/utils/BufferGeometryUtils.js": [
+      "../../three.module.js"
+    ],
+    "addons/utils/SkeletonUtils.js": [
+      "../../three.module.js"
+    ],
+    "addons/libs/meshopt_decoder.module.js": []
+  },
+  "excluded": [
+    "WebGPU build",
+    "DRACOLoader and decoder",
+    "KTX2Loader and Basis transcoder",
+    "controls",
+    "source maps",
+    "npm package.json",
+    "node_modules"
+  ],
+  "files": [
+    {
+      "path": "three.module.js",
+      "sourcePath": "build/three.module.js",
+      "bytes": 658900,
+      "gzipBytes": 129714,
+      "sha256": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341",
+      "upstreamSha256": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341",
+      "changes": []
+    },
+    {
+      "path": "three.core.js",
+      "sourcePath": "build/three.core.js",
+      "bytes": 1474799,
+      "gzipBytes": 290444,
+      "sha256": "613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578",
+      "upstreamSha256": "613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578",
+      "changes": []
+    },
+    {
+      "path": "addons/loaders/GLTFLoader.js",
+      "sourcePath": "examples/jsm/loaders/GLTFLoader.js",
+      "bytes": 119877,
+      "gzipBytes": 26286,
+      "sha256": "eedeafc3e90a360570045e72005333a2abde65f96bc332be1b05a19d0241460d",
+      "upstreamSha256": "532ac726e120039acbcd6cf54328c57acbf7b438176afaa6951257126d11bff1",
+      "changes": [
+        "Replaced bare from 'three' with from '../../three.module.js'; no other changes."
+      ]
+    },
+    {
+      "path": "addons/utils/BufferGeometryUtils.js",
+      "sourcePath": "examples/jsm/utils/BufferGeometryUtils.js",
+      "bytes": 39169,
+      "gzipBytes": 9069,
+      "sha256": "dba1b5dccc418f494eae6f1e731ec82734b2eaf3321b1db04c4321b16c1ea549",
+      "upstreamSha256": "7bda2a8ba836b2bcf67cb938d4b9e1bb5d1b1bc616817103ed858c0b58296ce7",
+      "changes": [
+        "Replaced bare from 'three' with from '../../three.module.js'; no other changes."
+      ]
+    },
+    {
+      "path": "addons/utils/SkeletonUtils.js",
+      "sourcePath": "examples/jsm/utils/SkeletonUtils.js",
+      "bytes": 11551,
+      "gzipBytes": 3207,
+      "sha256": "28017bf37d0ecb0c4be6048db759ff14df729a562464830b064d4cc239c5af17",
+      "upstreamSha256": "b1632a703206c3d830de9fcbe515696770d04b71a15ee6b50afa6d2c3298c86f",
+      "changes": [
+        "Replaced bare from 'three' with from '../../three.module.js'; no other changes."
+      ]
+    },
+    {
+      "path": "addons/libs/meshopt_decoder.module.js",
+      "sourcePath": "examples/jsm/libs/meshopt_decoder.module.js",
+      "bytes": 29256,
+      "gzipBytes": 7804,
+      "sha256": "d428e73a000057c6c94bfcedc3412d0c2dc14ca8800e88553aab05113ad2bf19",
+      "upstreamSha256": "d428e73a000057c6c94bfcedc3412d0c2dc14ca8800e88553aab05113ad2bf19",
+      "changes": []
+    },
+    {
+      "path": "LICENSE",
+      "sourcePath": "LICENSE",
+      "bytes": 1081,
+      "gzipBytes": 667,
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+      "upstreamSha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+      "changes": []
+    },
+    {
+      "path": "LICENSE.meshoptimizer",
+      "sourceURL": "https://raw.githubusercontent.com/zeux/meshoptimizer/v1.1/LICENSE.md",
+      "bytes": 1079,
+      "gzipBytes": 666,
+      "sha256": "f03037ca7bad1e3eb7f4a63fa6084a8baabd5ba30d3c239a9a7f35705d873e26",
+      "changes": []
+    }
+  ],
+  "sourceEntrypoints": {
+    "THREE": "./three.module.js",
+    "GLTFLoader": "./addons/loaders/GLTFLoader.js",
+    "MeshoptDecoder": "./addons/libs/meshopt_decoder.module.js"
+  },
+  "sourceRuntimeBytes": 2333552,
+  "sourceRuntimeGzipBytes": 466524,
+  "bundle": {
+    "path": "runtime.js",
+    "entry": "runtime-entry.js",
+    "format": "esm",
+    "target": "es2020",
+    "bytes": 647607,
+    "gzipBytes": 163949,
+    "sha256": "894ae42650e15dc7b5e93ef5b8a10f5d68a8628146688734f873368e0a340448",
+    "entrySha256": "8845baae4f1950ed8063bbcbb89ee6bf469c1a5b60764e905df35693b1b27d00",
+    "sourceVersion": "0.187.0",
+    "exports": [
+      "AmbientLight",
+      "Camera",
+      "DirectionalLight",
+      "GLTFLoader",
+      "Matrix4",
+      "MeshoptDecoder",
+      "Scene",
+      "Vector3",
+      "WebGLRenderer"
+    ],
+    "imports": [],
+    "reductionPercent": 72.25,
+    "esbuild": {
+      "version": "0.28.2",
+      "repository": "git+https://github.com/evanw/esbuild.git",
+      "registryURL": "https://registry.npmjs.org/esbuild/latest",
+      "tarballURL": "https://registry.npmjs.org/esbuild/-/esbuild-0.28.2.tgz",
+      "integrity": "sha512-HKVLS8dvII+xoKW9kmqxbRKrnWEXfJJr/FZhhJmiqIB0e053QNYFqOBouTMO/k5sID4MvCiUCvv8b9M4h32wIA==",
+      "nativePackage": {
+        "name": "@esbuild/win32-x64",
+        "version": "0.28.2",
+        "tarballURL": "https://registry.npmjs.org/@esbuild/win32-x64/-/win32-x64-0.28.2.tgz",
+        "integrity": "sha512-5ebpxr3nWMzrL/rnUI755Jkuee0bHL/Gq0WTF9lvcpv73wAp5eu8MfBUgWK9bhWvZjj7yX8etf/8tI8Ney695g=="
+      },
+      "lockfileSha256": "390373533107fa115546fa516669bb1287a84df6823b875f7a83d61ea470d6c8",
+      "installCommand": "npm.cmd install --prefix \"D:/cache/temp/opencode/balitravel-real3d/vendor-tools/esbuild-0.28.2\" --save-exact --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org esbuild@0.28.2"
+    },
+    "rebuildWorkingDirectory": "D:/OpenCode/Balitravel/vendor/three",
+    "rebuildCommand": "& \"D:/cache/temp/opencode/balitravel-real3d/vendor-tools/esbuild-0.28.2/node_modules/.bin/esbuild.cmd\" runtime-entry.js --bundle --minify --tree-shaking=true --format=esm --platform=browser --target=es2020 --legal-comments=inline --outfile=runtime.js",
+    "options": {
+      "bundle": true,
+      "minify": true,
+      "treeShaking": true,
+      "splitting": false,
+      "format": "esm",
+      "platform": "browser",
+      "target": "es2020",
+      "legalComments": "inline",
+      "note": "Standard JS minification only; no shader-string transform, property mangling, unsafe define, or custom pure annotation."
+    },
+    "inputs": [
+      {
+        "path": "three.core.js",
+        "bytesInOutput": 219343
+      },
+      {
+        "path": "three.module.js",
+        "bytesInOutput": 355418
+      },
+      {
+        "path": "runtime-entry.js",
+        "bytesInOutput": 0
+      },
+      {
+        "path": "addons/utils/BufferGeometryUtils.js",
+        "bytesInOutput": 975
+      },
+      {
+        "path": "addons/utils/SkeletonUtils.js",
+        "bytesInOutput": 438
+      },
+      {
+        "path": "addons/loaders/GLTFLoader.js",
+        "bytesInOutput": 44809
+      },
+      {
+        "path": "addons/libs/meshopt_decoder.module.js",
+        "bytesInOutput": 26463
+      }
+    ],
+    "generatedAt": "2026-11-26T06:31:14.845Z"
+  }
+}

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="balitravel-build" content="20261126-house-3d" />
+<title>Bạc Liêu — Where music meets the sea</title>
+<meta name="description" content="Explore Vietnam’s 34 provinces on a journey south, from Hà Giang to Cà Mau. Discover the landscapes and musical heritage of Bạc Liêu, now part of Cà Mau." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23134E5E'/%3E%3Cpath d='M16 7l6 9-6 9-6-9z' fill='%23E2B86B'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css?v=20261126-house-anchor" />
+</head>
+<body>
+<a class="skip-link" href="#narrative">Skip to the story</a>
+
+<div id="scroll-stage">
+  <div class="sticky-viewport">
+
+    <aside class="narrative-column" id="narrative">
+      <div class="heading-stage">
+
+        <div class="heading-group" id="heading-intro">
+          <h1 class="heading-title">
+            <span class="line-mask calligraphy-mask calligraphy-line"><span class="line-inner hero-accent calligraphy-accent">Where music</span></span>
+            <span class="line-mask calligraphy-mask calligraphy-line calligraphy-line--offset"><span class="line-inner hero-accent calligraphy-accent">meets the sea.</span></span>
+            <span class="eyebrow destination-signature">BAC LIEU,<br />VIETNAM</span>
+          </h1>
+          <p class="heading-lede">
+            <span class="line-mask"><span class="line-inner">Follow Vietnam’s coast south</span></span>
+            <span class="line-mask"><span class="line-inner">to Bạc Liêu, home of Dạ cổ hoài lang.</span></span>
+          </p>
+        </div>
+
+        <div class="heading-group heading-question" id="heading-question" aria-hidden="true">
+          <h2 class="heading-title heading-title--question">
+            <span class="line-mask calligraphy-mask calligraphy-line"><span class="line-inner hero-accent calligraphy-accent">Bac Lieu</span></span>
+          </h2>
+          <p class="heading-lede">
+            <span class="line-mask"><span class="line-inner">Discover the home of Dạ cổ hoài lang,</span></span>
+            <span class="line-mask"><span class="line-inner">now part of Cà Mau.</span></span>
+          </p>
+        </div>
+
+      </div>
+
+      <div class="hud-row">
+        <span id="scroll-progress-pill" class="hud-pill" hidden aria-hidden="true">00%</span>
+        <span id="interaction-mode-badge" class="hud-pill">Scroll to explore</span>
+        <span id="phase-status-banner" class="hud-pill" hidden aria-hidden="true">Vietnam · 34 provinces</span>
+      </div>
+
+    </aside>
+
+    <section class="map-stage" aria-label="Vietnam’s 34 provinces after the 2025 merger">
+      <svg id="vietnam-map" viewBox="0 0 1000 1600" role="img"
+           aria-label="Vietnam’s 34 provinces after the 2025 merger, with Hoàng Sa and Trường Sa. Scroll to explore Bạc Liêu, now part of Cà Mau."
+           preserveAspectRatio="xMidYMid meet">
+        <!-- Không dùng <title>/<desc> trong SVG: trình duyệt sẽ hiện tooltip tên đối
+             tượng khi rê chuột (yêu cầu 2026-11-15 là không hiện tên). -->
+
+        <defs>
+          <filter id="cast-shadow-blur" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur id="cast-blur" stdDeviation="8" />
+          </filter>
+          <filter id="cap-soft-glow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="6" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- LOP 1: 34 tinh thanh + mang Bac Lieu (append sau cung) -->
+        <g id="base-map-layer"></g>
+
+        <!-- LOP 2: bong do mat dat -->
+        <g id="cast-shadow-layer" pointer-events="none">
+          <use id="active-province-shadow" href="#VN-55" fill="rgba(15, 23, 42, 0.22)"
+               filter="url(#cast-shadow-blur)" opacity="0" />
+        </g>
+
+        <!-- LOP 3: vach day 2.5D -->
+        <g id="extrusion-wall-layer" pointer-events="none">
+          <use class="extrusion-wall" data-depth="1" href="#VN-55" fill="#0D2B3E" opacity="0" />
+          <use class="extrusion-wall" data-depth="2" href="#VN-55" fill="#0D2B3E" opacity="0" />
+          <use class="extrusion-wall" data-depth="3" href="#VN-55" fill="#0D2B3E" opacity="0" />
+        </g>
+
+        <!-- LOP 4: mat tren noi khoi -->
+        <g id="elevated-cap-layer">
+          <use id="elevated-province" href="#VN-55" opacity="0" />
+        </g>
+
+        <!-- LOP 5: overlay ky thuat (radar + callout), nam tren cung -->
+        <g id="overlay-layer" pointer-events="none">
+          <g id="radar-callout-group" opacity="0">
+            <circle class="radar-ring" id="radar-ring-1" r="12" cx="0" cy="0" opacity="0" />
+            <circle class="radar-ring" id="radar-ring-2" r="12" cx="0" cy="0" opacity="0" />
+            <polyline id="callout-polyline" points="" pathLength="1" />
+            <g id="callout-label-group" opacity="0">
+              <rect id="callout-label-bg" x="0" y="0" rx="4" ry="4" height="30" width="252" />
+              <text id="callout-label-text" x="0" y="0">Bạc Liêu · Now part of Cà Mau</text>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </section>
+
+    </div>
+</div>
+
+<!-- Không có tooltip tên đối tượng: rê/chọn vào bản đồ chỉ phản hồi bằng hình khối. -->
+
+<script src="./vendor/gsap.min.js?v=20261116-scroll5"></script>
+<script src="./vendor/ScrollTrigger.min.js?v=20261116-scroll5"></script>
+<script src="./vendor/lenis.min.js?v=20261116-scroll5"></script>
+  <script type="module" src="./src/main.js?v=20261126-house-3d"></script>
+  <script type="module" src="./src/debug-panel.js?v=20261116-scroll5"></script>
+  <script type="module" src="./src/layout-editor.js?v=20261116-editor12"></script>
+</body>
+</html>

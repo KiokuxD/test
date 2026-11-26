@@ -86,3 +86,7 @@ Truy cập: `https://kiokuxd.github.io/test/tin12-bai456/`
 ## Ghi chú
 
 Dữ liệu câu hỏi được trích xuất và tổng hợp từ ngân hàng đề trực tuyến, phục vụ mục đích học tập.
+
+## Balitravel — Bạc Liêu
+
+Bản ổn định của trải nghiệm bản đồ và Nhà Công tử 3D nằm tại [`balitravel/`](balitravel/). Xem hướng dẫn chạy, kiểm thử và giới hạn của bản phát hành trong [`balitravel/README.md`](balitravel/README.md).

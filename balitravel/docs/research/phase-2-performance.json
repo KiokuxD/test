@@ -1,0 +1,1350 @@
+{
+  "started": "2026-11-18T10:02:36.358Z",
+  "sourceHashStart": {
+    "src/detail-controller.js": "b8ca01db34947953c4b168203b754364813240905bff8dc5234d63bfd11d5d9c",
+    "src/detail-map.js": "686c6dfa74a52fc3f7ac3191281fecd2c617df5998b375b84ab241163c639a9e",
+    "src/main.js": "f6682c7a3688d5a6170cf7c3d0187a053bceb2b6a896e514d4c255f5e90adafd",
+    "src/effects.js": "e5061c7d0fc56b2f8220999a8d14b4bfc8d616050d6e5c4a00e1cb390194d3fe",
+    "styles.css": "0735c71adbff8a32a1611e2859bf02e46f94fe8a6fc9776866bc59449a661bc7"
+  },
+  "environment": {
+    "os": "win32 10.0.26300",
+    "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+    "logicalCpuCount": 12,
+    "memoryGiB": 23.708660125732422
+  },
+  "runs": [
+    {
+      "requestedViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "actualViewport": {
+        "width": 1440,
+        "height": 900,
+        "dpr": 1
+      },
+      "normalRouteEditor": 0,
+      "initial": {
+        "progress": 0,
+        "phase": {
+          "phase": "PHASE_1_OVERVIEW",
+          "progress": 0,
+          "reducedMotion": false,
+          "generation": 0,
+          "registrationMaxError": null,
+          "layoutProgress": 0
+        },
+        "floating": false,
+        "solid": {
+          "lift": 0,
+          "bob": 0,
+          "label": false
+        },
+        "scrollTriggers": 2,
+        "activeGsapTweens": 0,
+        "solidTweens": [],
+        "viewBox": "0 0 1000 1600",
+        "panelHidden": true,
+        "overflow": false
+      },
+      "hover": {
+        "progress": 0,
+        "phase": {
+          "phase": "PHASE_1_OVERVIEW",
+          "progress": 0,
+          "reducedMotion": false,
+          "generation": 0,
+          "registrationMaxError": null,
+          "layoutProgress": 0
+        },
+        "floating": false,
+        "solid": {
+          "lift": 10,
+          "bob": 0,
+          "label": true
+        },
+        "scrollTriggers": 2,
+        "activeGsapTweens": 0,
+        "solidTweens": [],
+        "viewBox": "0 0 1000 1600",
+        "panelHidden": true,
+        "overflow": false,
+        "tag": "Hà Nội"
+      },
+      "hoverLeave": {
+        "progress": 0,
+        "phase": {
+          "phase": "PHASE_1_OVERVIEW",
+          "progress": 0,
+          "reducedMotion": false,
+          "generation": 0,
+          "registrationMaxError": null,
+          "layoutProgress": 0
+        },
+        "floating": false,
+        "solid": {
+          "lift": 0,
+          "bob": 0,
+          "label": false
+        },
+        "scrollTriggers": 2,
+        "activeGsapTweens": 0,
+        "solidTweens": [],
+        "viewBox": "0 0 1000 1600",
+        "panelHidden": true,
+        "overflow": false
+      },
+      "checkpoints": [
+        {
+          "requestedProgress": 0.82,
+          "progress": 0.819753,
+          "phase": {
+            "phase": "PHASE_1_OVERVIEW",
+            "progress": 0.819753,
+            "reducedMotion": false,
+            "generation": 0,
+            "registrationMaxError": null,
+            "layoutProgress": 0
+          },
+          "floating": true,
+          "solid": {
+            "selectedId": "VN-55",
+            "lift": 16,
+            "bob": 1.021218,
+            "label": true
+          },
+          "scrollTriggers": 2,
+          "activeGsapTweens": 3,
+          "solidTweens": [
+            {
+              "active": true,
+              "repeat": -1,
+              "bob": 1.5
+            }
+          ],
+          "viewBox": "401.2224732055664 1329.80160390625 127.66683654785152 204.26693847656247",
+          "panelHidden": true,
+          "overflow": false
+        },
+        {
+          "requestedProgress": 0.85,
+          "progress": 0.85,
+          "phase": {
+            "phase": "PHASE_1_OVERVIEW",
+            "progress": 0.85,
+            "reducedMotion": false,
+            "generation": 0,
+            "registrationMaxError": null,
+            "layoutProgress": 0
+          },
+          "floating": true,
+          "solid": {
+            "selectedId": "VN-55",
+            "lift": 16,
+            "bob": 0.604324,
+            "label": true
+          },
+          "scrollTriggers": 2,
+          "activeGsapTweens": 2,
+          "solidTweens": [
+            {
+              "active": true,
+              "repeat": -1,
+              "bob": 1.5
+            }
+          ],
+          "viewBox": "401.2224732055664 1329.80160390625 127.66683654785152 204.26693847656247",
+          "panelHidden": true,
+          "overflow": false
+        },
+        {
+          "requestedProgress": 0.87,
+          "progress": 0.869753,
+          "phase": {
+            "phase": "P2_TRANSITION_IN",
+            "progress": 0.869753,
+            "reducedMotion": false,
+            "generation": 1,
+            "registrationMaxError": 1.4779288903810084e-12,
+            "layoutProgress": 0,
+            "districtId": null,
+            "lift": 0,
+            "bob": 0,
+            "scale": 1,
+            "capPathLength": 0,
+            "wallPathLength": 0,
+            "wallVisible": false,
+            "activeTweenCount": 0,
+            "baseCapContact": true
+          },
+          "floating": false,
+          "solid": {
+            "selectedId": "VN-55",
+            "lift": 16,
+            "bob": 0.447341,
+            "label": true
+          },
+          "scrollTriggers": 2,
+          "activeGsapTweens": 0,
+          "solidTweens": [
+            {
+              "active": false,
+              "repeat": 0,
+              "bob": 0
+            }
+          ],
+          "viewBox": "401.2224732055664 1329.80160390625 127.66683654785152 204.26693847656247",
+          "panelHidden": false,
+          "overflow": false
+        },
+        {
+          "requestedProgress": 1,
+          "progress": 1,
+          "phase": {
+            "phase": "P2_OVERVIEW_IDLE",
+            "progress": 1,
+            "reducedMotion": false,
+            "generation": 1,
+            "registrationMaxError": 1.4779288903810084e-12,
+            "layoutProgress": 1,
+            "districtId": null,
+            "lift": 0,
+            "bob": 0,
+            "scale": 1,
+            "capPathLength": 0,
+            "wallPathLength": 0,
+            "wallVisible": false,
+            "activeTweenCount": 0,
+            "baseCapContact": true
+          },
+          "floating": false,
+          "solid": {
+            "selectedId": "VN-55",
+            "lift": 16,
+            "bob": 0.447341,
+            "label": true
+          },
+          "scrollTriggers": 2,
+          "activeGsapTweens": 0,
+          "solidTweens": [
+            {
+              "active": false,
+              "repeat": 0,
+              "bob": 0
+            }
+          ],
+          "viewBox": "401.2224732055664 1329.80160390625 127.66683654785152 204.26693847656247",
+          "panelHidden": false,
+          "overflow": false
+        },
+        {
+          "requestedProgress": 0.84,
+          "progress": 0.840123,
+          "phase": {
+            "phase": "PHASE_1_OVERVIEW",
+            "progress": 0.840123,
+            "reducedMotion": false,
+            "generation": 1,
+            "registrationMaxError": 1.4779288903810084e-12,
+            "layoutProgress": 0,
+            "districtId": null,
+            "lift": 0,
+            "bob": 0,
+            "scale": 1,
+            "capPathLength": 0,
+            "wallPathLength": 0,
+            "wallVisible": false,
+            "activeTweenCount": 0,
+            "baseCapContact": true
+          },
+          "floating": true,
+          "solid": {
+            "selectedId": "VN-55",
+            "lift": 16,
+            "bob": 1.343888,
+            "label": true
+          },
+          "scrollTriggers": 2,
+          "activeGsapTweens": 3,
+          "solidTweens": [
+            {
+              "active": true,
+              "repeat": -1,
+              "bob": 1.5
+            }
+          ],
+          "viewBox": "401.2224732055664 1329.80160390625 127.66683654785152 204.26693847656247",
+          "panelHidden": true,
+          "overflow": false
+        },
+        {
+          "requestedProgress": 0,
+          "progress": 0,
+          "phase": {
+            "phase": "PHASE_1_OVERVIEW",
+            "progress": 0,
+            "reducedMotion": false,
+            "generation": 1,
+            "registrationMaxError": 1.4779288903810084e-12,
+            "layoutProgress": 0,
+            "districtId": null,
+            "lift": 0,
+            "bob": 0,
+            "scale": 1,
+            "capPathLength": 0,
+            "wallPathLength": 0,
+            "wallVisible": false,
+            "activeTweenCount": 0,
+            "baseCapContact": true
+          },
+          "floating": false,
+          "solid": {
+            "selectedId": null,
+            "lift": 0,
+            "bob": 0,
+            "label": false
+          },
+          "scrollTriggers": 2,
+          "activeGsapTweens": 0,
+          "solidTweens": [],
+          "viewBox": "0 0 1000 1600",
+          "panelHidden": true,
+          "overflow": false
+        }
+      ],
+      "performance": {
+        "rafDelta": {
+          "count": 1265,
+          "medianMs": 7,
+          "p95Ms": 20.899999999997817,
+          "maxMs": 83.5,
+          "over25ms": 7,
+          "over16_7msContextOnly": 131
+        },
+        "controllerUpdate": {
+          "count": 1205,
+          "medianMs": 0.5999999940395355,
+          "p95Ms": 1,
+          "maxMs": 2.5,
+          "over25ms": 0,
+          "over16_7msContextOnly": 0
+        },
+        "cycles": [
+          {
+            "cycle": 1,
+            "scrollTriggers": 2,
+            "activeGsapTweens": 2,
+            "diagnostics": {
+              "phase": "PHASE_1_OVERVIEW",
+              "progress": 0.8,
+              "reducedMotion": false,
+              "generation": 2,
+              "registrationMaxError": 1.1211274638365022e-12,
+              "layoutProgress": 0,
+              "districtId": null,
+              "lift": 0,
+              "bob": 0,
+              "scale": 1,
+              "capPathLength": 0,
+              "wallPathLength": 0,
+              "wallVisible": false,
+              "activeTweenCount": 0,
+              "baseCapContact": true
+            }
+          },
+          {
+            "cycle": 2,
+            "scrollTriggers": 2,
+            "activeGsapTweens": 2,
+            "diagnostics": {
+              "phase": "PHASE_1_OVERVIEW",
+              "progress": 0.8,
+              "reducedMotion": false,
+              "generation": 3,
+              "registrationMaxError": 1.0247593068766006e-12,
+              "layoutProgress": 0,
+              "districtId": null,
+              "lift": 0,
+              "bob": 0,
+              "scale": 1,
+              "capPathLength": 0,
+              "wallPathLength": 0,
+              "wallVisible": false,
+              "activeTweenCount": 0,
+              "baseCapContact": true
+            }
+          },
+          {
+            "cycle": 3,
+            "scrollTriggers": 2,
+            "activeGsapTweens": 3,
+            "diagnostics": {
+              "phase": "PHASE_1_OVERVIEW",
+              "progress": 0.8,
+              "reducedMotion": false,
+              "generation": 4,
+              "registrationMaxError": 1.58347441779189e-12,
+              "layoutProgress": 0,
+              "districtId": null,
+              "lift": 0,
+              "bob": 0,
+              "scale": 1,
+              "capPathLength": 0,
+              "wallPathLength": 0,
+              "wallVisible": false,
+              "activeTweenCount": 0,
+              "baseCapContact": true
+            }
+          }
+        ],
+        "progressMin": 0.8,
+        "progressMax": 0.999327,
+        "instrumentationRestored": true
+      },
+      "postBenchmark": {
+        "progress": 1,
+        "phase": {
+          "phase": "P2_OVERVIEW_IDLE",
+          "progress": 1,
+          "reducedMotion": false,
+          "generation": 5,
+          "registrationMaxError": 1.5305558938321453e-12,
+          "layoutProgress": 1,
+          "districtId": null,
+          "lift": 0,
+          "bob": 0,
+          "scale": 1,
+          "capPathLength": 0,
+          "wallPathLength": 0,
+          "wallVisible": false,
+          "activeTweenCount": 0,
+          "baseCapContact": true
+        },
+        "floating": false,
+        "solid": {
+          "selectedId": "VN-55",
+          "lift": 16,
+          "bob": 1.499995,
+          "label": true
+        },
+        "scrollTriggers": 2,
+        "activeGsapTweens": 0,
+        "solidTweens": [
+          {
+            "active": false,
+            "repeat": 0,
+            "bob": 0
+          }
+        ],
+        "viewBox": "401.2224732055664 1329.80160390625 127.66683654785152 204.26693847656247",
+        "panelHidden": false,
+        "overflow": false
+      },
+      "detailFocused": {
+        "progress": 1,
+        "phase": {
+          "phase": "P2_OVERVIEW_IDLE",
+          "progress": 1,
+          "reducedMotion": false,
+          "generation": 5,
+          "registrationMaxError": 1.5305558938321453e-12,
+          "layoutProgress": 1,
+          "districtId": "bac-lieu",
+          "lift": 2.5,
+          "bob": 0,
+          "scale": 1,
+          "capPathLength": 1109,
+          "wallPathLength": 4545,
+          "wallVisible": true,
+          "activeTweenCount": 0,
+          "baseCapContact": true
+        },
+        "floating": false,
+        "solid": {
+          "selectedId": "VN-55",
+          "lift": 16,
+          "bob": 1.499995,
+          "label": true
+        },
+        "scrollTriggers": 2,
+        "activeGsapTweens": 0,
+        "solidTweens": [
+          {
+            "active": false,
+            "repeat": 0,
+            "bob": 0
+          }
+        ],
+        "viewBox": "401.2224732055664 1329.80160390625 127.66683654785152 204.26693847656247",
+        "panelHidden": false,
+        "overflow": false
+      },
+      "reducedToggle": {
+        "progress": 1,
+        "phase": {
+          "phase": "P2_OVERVIEW_IDLE",
+          "progress": 1,
+          "reducedMotion": true,
+          "generation": 6,
+          "registrationMaxError": 1.5305558938321453e-12,
+          "layoutProgress": 1,
+          "districtId": "bac-lieu",
+          "lift": 2.5,
+          "bob": 0,
+          "scale": 1,
+          "capPathLength": 1109,
+          "wallPathLength": 4545,
+          "wallVisible": true,
+          "activeTweenCount": 0,
+          "baseCapContact": true
+        },
+        "floating": false,
+        "solid": {
+          "selectedId": "VN-55",
+          "lift": 16,
+          "bob": 1.499995,
+          "label": true
+        },
+        "scrollTriggers": 2,
+        "activeGsapTweens": 0,
+        "solidTweens": [
+          {
+            "active": false,
+            "repeat": 0,
+            "bob": 0
+          }
+        ],
+        "viewBox": "401.2224732055664 1329.80160390625 127.66683654785152 204.26693847656247",
+        "panelHidden": false,
+        "overflow": false
+      },
+      "motionRestored": {
+        "progress": 1,
+        "phase": {
+          "phase": "P2_OVERVIEW_IDLE",
+          "progress": 1,
+          "reducedMotion": false,
+          "generation": 7,
+          "registrationMaxError": 1.5305558938321453e-12,
+          "layoutProgress": 1,
+          "districtId": null,
+          "lift": 0,
+          "bob": 0,
+          "scale": 1,
+          "capPathLength": 0,
+          "wallPathLength": 0,
+          "wallVisible": false,
+          "activeTweenCount": 0,
+          "baseCapContact": true
+        },
+        "floating": false,
+        "solid": {
+          "selectedId": "VN-55",
+          "lift": 16,
+          "bob": 1.499995,
+          "label": true
+        },
+        "scrollTriggers": 2,
+        "activeGsapTweens": 0,
+        "solidTweens": [
+          {
+            "active": false,
+            "repeat": 0,
+            "bob": 0
+          }
+        ],
+        "viewBox": "401.2224732055664 1329.80160390625 127.66683654785152 204.26693847656247",
+        "panelHidden": false,
+        "overflow": false
+      },
+      "finalReverse": {
+        "progress": 0,
+        "phase": {
+          "phase": "PHASE_1_OVERVIEW",
+          "progress": 0,
+          "reducedMotion": false,
+          "generation": 7,
+          "registrationMaxError": 1.5305558938321453e-12,
+          "layoutProgress": 0,
+          "districtId": null,
+          "lift": 0,
+          "bob": 0,
+          "scale": 1,
+          "capPathLength": 0,
+          "wallPathLength": 0,
+          "wallVisible": false,
+          "activeTweenCount": 0,
+          "baseCapContact": true
+        },
+        "floating": false,
+        "solid": {
+          "selectedId": null,
+          "lift": 0,
+          "bob": 0,
+          "label": false
+        },
+        "scrollTriggers": 2,
+        "activeGsapTweens": 0,
+        "solidTweens": [],
+        "viewBox": "0 0 1000 1600",
+        "panelHidden": true,
+        "overflow": false
+      },
+      "reducedInitial": {
+        "progress": 1,
+        "phase": {
+          "phase": "P2_OVERVIEW_IDLE",
+          "progress": 1,
+          "reducedMotion": true,
+          "generation": 1,
+          "registrationMaxError": 1.6900763452347867e-12,
+          "layoutProgress": 1,
+          "districtId": "bac-lieu",
+          "lift": 2.5,
+          "bob": 0,
+          "scale": 1,
+          "capPathLength": 1109,
+          "wallPathLength": 4545,
+          "wallVisible": true,
+          "activeTweenCount": 0,
+          "baseCapContact": true
+        },
+        "floating": false,
+        "solid": {
+          "selectedId": "VN-55",
+          "lift": 16,
+          "bob": 0.003206,
+          "label": true
+        },
+        "scrollTriggers": 2,
+        "activeGsapTweens": 0,
+        "solidTweens": [
+          {
+            "active": false,
+            "repeat": 0,
+            "bob": 0
+          }
+        ],
+        "viewBox": "401.2224732055664 1329.80160390625 127.66683654785152 204.26693847656247",
+        "panelHidden": false,
+        "overflow": false
+      },
+      "editor": {
+        "initial": {
+          "translate": "0px",
+          "scale": "1"
+        },
+        "drag": {
+          "translate": "35px 20px",
+          "scale": "1"
+        },
+        "undoDrag": {
+          "translate": "0px",
+          "scale": "1"
+        },
+        "resize": {
+          "translate": "-0.655805px 1.64079px",
+          "scale": "1.05104"
+        },
+        "saved": {
+          "version": 1,
+          "buckets": {
+            "desktop": {
+              "#heading-intro .calligraphy-line:not(.calligraphy-line--offset)": {
+                "x": -0.6558053708486028,
+                "y": 1.6407893130570104,
+                "scale": 1.0510354374201247
+              }
+            }
+          }
+        },
+        "reload": {
+          "translate": "-0.655805px 1.64079px",
+          "scale": "1.05104"
+        },
+        "detailHeadingVisible": "false",
+        "normalAfterSave": {
+          "panelCount": 0,
+          "transform": {
+            "translate": "",
+            "scale": ""
+          }
+        }
+      },
+      "errors": [],
+      "networkFailures": []
+    },
+    {
+      "requestedViewport": {
+        "width": 390,
+        "height": 844
+      },
+      "actualViewport": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1
+      },
+      "normalRouteEditor": 0,
+      "initial": {
+        "progress": 0,
+        "phase": {
+          "phase": "PHASE_1_OVERVIEW",
+          "progress": 0,
+          "reducedMotion": false,
+          "generation": 0,
+          "registrationMaxError": null,
+          "layoutProgress": 0
+        },
+        "floating": false,
+        "solid": {
+          "lift": 0,
+          "bob": 0,
+          "label": false
+        },
+        "scrollTriggers": 2,
+        "activeGsapTweens": 0,
+        "solidTweens": [],
+        "viewBox": "0 0 1000 1600",
+        "panelHidden": true,
+        "overflow": false
+      },
+      "hover": {
+        "progress": 0,
+        "phase": {
+          "phase": "PHASE_1_OVERVIEW",
+          "progress": 0,
+          "reducedMotion": false,
+          "generation": 0,
+          "registrationMaxError": null,
+          "layoutProgress": 0
+        },
+        "floating": false,
+        "solid": {
+          "lift": 10,
+          "bob": 0,
+          "label": true
+        },
+        "scrollTriggers": 2,
+        "activeGsapTweens": 0,
+        "solidTweens": [],
+        "viewBox": "0 0 1000 1600",
+        "panelHidden": true,
+        "overflow": false,
+        "tag": "Hà Nội"
+      },
+      "hoverLeave": {
+        "progress": 0,
+        "phase": {
+          "phase": "PHASE_1_OVERVIEW",
+          "progress": 0,
+          "reducedMotion": false,
+          "generation": 0,
+          "registrationMaxError": null,
+          "layoutProgress": 0
+        },
+        "floating": false,
+        "solid": {
+          "lift": 0,
+          "bob": 0,
+          "label": false
+        },
+        "scrollTriggers": 2,
+        "activeGsapTweens": 0,
+        "solidTweens": [],
+        "viewBox": "0 0 1000 1600",
+        "panelHidden": true,
+        "overflow": false
+      },
+      "checkpoints": [
+        {
+          "requestedProgress": 0.82,
+          "progress": 0.820276,
+          "phase": {
+            "phase": "PHASE_1_OVERVIEW",
+            "progress": 0.820276,
+            "reducedMotion": false,
+            "generation": 0,
+            "registrationMaxError": null,
+            "layoutProgress": 0
+          },
+          "floating": true,
+          "solid": {
+            "selectedId": "VN-55",
+            "lift": 16,
+            "bob": 1.030955,
+            "label": true
+          },
+          "scrollTriggers": 2,
+          "activeGsapTweens": 3,
+          "solidTweens": [
+            {
+              "active": true,
+              "repeat": -1,
+              "bob": 1.5
+            }
+          ],
+          "viewBox": "401.2224732055664 1329.80160390625 127.66683654785152 204.26693847656247",
+          "panelHidden": true,
+          "overflow": false
+        },
+        {
+          "requestedProgress": 0.85,
+          "progress": 0.849901,
+          "phase": {
+            "phase": "PHASE_1_OVERVIEW",
+            "progress": 0.849901,
+            "reducedMotion": false,
+            "generation": 0,
+            "registrationMaxError": null,
+            "layoutProgress": 0
+          },
+          "floating": true,
+          "solid": {
+            "selectedId": "VN-55",
+            "lift": 16,
+            "bob": 0.583839,
+            "label": true
+          },
+          "scrollTriggers": 2,
+          "activeGsapTweens": 2,
+          "solidTweens": [
+            {
+              "active": true,
+              "repeat": -1,
+              "bob": 1.5
+            }
+          ],
+          "viewBox": "401.2224732055664 1329.80160390625 127.66683654785152 204.26693847656247",
+          "panelHidden": true,
+          "overflow": false
+        },
+        {
+          "requestedProgress": 0.87,
+          "progress": 0.870309,
+          "phase": {
+            "phase": "P2_TRANSITION_IN",
+            "progress": 0.870309,
+            "reducedMotion": false,
+            "generation": 1,
+            "registrationMaxError": 6.382240250356295e-13,
+            "layoutProgress": 0,
+            "districtId": null,
+            "lift": 0,
+            "bob": 0,
+            "scale": 1,
+            "capPathLength": 0,
+            "wallPathLength": 0,
+            "wallVisible": false,
+            "activeTweenCount": 0,
+            "baseCapContact": true
+          },
+          "floating": false,
+          "solid": {
+            "selectedId": "VN-55",
+            "lift": 16,
+            "bob": 0.429482,
+            "label": true
+          },
+          "scrollTriggers": 2,
+          "activeGsapTweens": 0,
+          "solidTweens": [
+            {
+              "active": false,
+              "repeat": 0,
+              "bob": 0
+            }
+          ],
+          "viewBox": "401.2224732055664 1329.80160390625 127.66683654785152 204.26693847656247",
+          "panelHidden": false,
+          "overflow": false
+        },
+        {
+          "requestedProgress": 1,
+          "progress": 1,
+          "phase": {
+            "phase": "P2_OVERVIEW_IDLE",
+            "progress": 1,
+            "reducedMotion": false,
+            "generation": 1,
+            "registrationMaxError": 6.382240250356295e-13,
+            "layoutProgress": 1,
+            "districtId": null,
+            "lift": 0,
+            "bob": 0,
+            "scale": 1,
+            "capPathLength": 0,
+            "wallPathLength": 0,
+            "wallVisible": false,
+            "activeTweenCount": 0,
+            "baseCapContact": true
+          },
+          "floating": false,
+          "solid": {
+            "selectedId": "VN-55",
+            "lift": 16,
+            "bob": 0.429482,
+            "label": true
+          },
+          "scrollTriggers": 2,
+          "activeGsapTweens": 0,
+          "solidTweens": [
+            {
+              "active": false,
+              "repeat": 0,
+              "bob": 0
+            }
+          ],
+          "viewBox": "401.2224732055664 1329.80160390625 127.66683654785152 204.26693847656247",
+          "panelHidden": false,
+          "overflow": false
+        },
+        {
+          "requestedProgress": 0.84,
+          "progress": 0.840026,
+          "phase": {
+            "phase": "PHASE_1_OVERVIEW",
+            "progress": 0.840026,
+            "reducedMotion": false,
+            "generation": 1,
+            "registrationMaxError": 6.382240250356295e-13,
+            "layoutProgress": 0,
+            "districtId": null,
+            "lift": 0,
+            "bob": 0,
+            "scale": 1,
+            "capPathLength": 0,
+            "wallPathLength": 0,
+            "wallVisible": false,
+            "activeTweenCount": 0,
+            "baseCapContact": true
+          },
+          "floating": true,
+          "solid": {
+            "selectedId": "VN-55",
+            "lift": 16,
+            "bob": 1.341239,
+            "label": true
+          },
+          "scrollTriggers": 2,
+          "activeGsapTweens": 3,
+          "solidTweens": [
+            {
+              "active": true,
+              "repeat": -1,
+              "bob": 1.5
+            }
+          ],
+          "viewBox": "401.2224732055664 1329.80160390625 127.66683654785152 204.26693847656247",
+          "panelHidden": true,
+          "overflow": false
+        },
+        {
+          "requestedProgress": 0,
+          "progress": 0,
+          "phase": {
+            "phase": "PHASE_1_OVERVIEW",
+            "progress": 0,
+            "reducedMotion": false,
+            "generation": 1,
+            "registrationMaxError": 6.382240250356295e-13,
+            "layoutProgress": 0,
+            "districtId": null,
+            "lift": 0,
+            "bob": 0,
+            "scale": 1,
+            "capPathLength": 0,
+            "wallPathLength": 0,
+            "wallVisible": false,
+            "activeTweenCount": 0,
+            "baseCapContact": true
+          },
+          "floating": false,
+          "solid": {
+            "selectedId": null,
+            "lift": 0,
+            "bob": 0,
+            "label": false
+          },
+          "scrollTriggers": 2,
+          "activeGsapTweens": 0,
+          "solidTweens": [],
+          "viewBox": "0 0 1000 1600",
+          "panelHidden": true,
+          "overflow": false
+        }
+      ],
+      "performance": {
+        "rafDelta": {
+          "count": 1265,
+          "medianMs": 6.900000000001455,
+          "p95Ms": 7.099999999998545,
+          "maxMs": 62.60000000000218,
+          "over25ms": 2,
+          "over16_7msContextOnly": 2
+        },
+        "controllerUpdate": {
+          "count": 1264,
+          "medianMs": 0.5,
+          "p95Ms": 0.7999999821186066,
+          "maxMs": 1.800000011920929,
+          "over25ms": 0,
+          "over16_7msContextOnly": 0
+        },
+        "cycles": [
+          {
+            "cycle": 1,
+            "scrollTriggers": 2,
+            "activeGsapTweens": 4,
+            "diagnostics": {
+              "phase": "PHASE_1_OVERVIEW",
+              "progress": 0.800687,
+              "reducedMotion": false,
+              "generation": 2,
+              "registrationMaxError": 5.826450433232822e-13,
+              "layoutProgress": 0,
+              "districtId": null,
+              "lift": 0,
+              "bob": 0,
+              "scale": 1,
+              "capPathLength": 0,
+              "wallPathLength": 0,
+              "wallVisible": false,
+              "activeTweenCount": 0,
+              "baseCapContact": true
+            }
+          },
+          {
+            "cycle": 2,
+            "scrollTriggers": 2,
+            "activeGsapTweens": 3,
+            "diagnostics": {
+              "phase": "PHASE_1_OVERVIEW",
+              "progress": 0.800682,
+              "reducedMotion": false,
+              "generation": 3,
+              "registrationMaxError": 4.45097036940917e-13,
+              "layoutProgress": 0,
+              "districtId": null,
+              "lift": 0,
+              "bob": 0,
+              "scale": 1,
+              "capPathLength": 0,
+              "wallPathLength": 0,
+              "wallVisible": false,
+              "activeTweenCount": 0,
+              "baseCapContact": true
+            }
+          },
+          {
+            "cycle": 3,
+            "scrollTriggers": 2,
+            "activeGsapTweens": 4,
+            "diagnostics": {
+              "phase": "PHASE_1_OVERVIEW",
+              "progress": 0.800686,
+              "reducedMotion": false,
+              "generation": 4,
+              "registrationMaxError": 4.1795377597545507e-13,
+              "layoutProgress": 0,
+              "districtId": null,
+              "lift": 0,
+              "bob": 0,
+              "scale": 1,
+              "capPathLength": 0,
+              "wallPathLength": 0,
+              "wallVisible": false,
+              "activeTweenCount": 0,
+              "baseCapContact": true
+            }
+          }
+        ],
+        "progressMin": 0.799868,
+        "progressMax": 0.999425,
+        "instrumentationRestored": true
+      },
+      "postBenchmark": {
+        "progress": 1,
+        "phase": {
+          "phase": "P2_OVERVIEW_IDLE",
+          "progress": 1,
+          "reducedMotion": false,
+          "generation": 5,
+          "registrationMaxError": 5.273356951897618e-13,
+          "layoutProgress": 1,
+          "districtId": null,
+          "lift": 0,
+          "bob": 0,
+          "scale": 1,
+          "capPathLength": 0,
+          "wallPathLength": 0,
+          "wallVisible": false,
+          "activeTweenCount": 0,
+          "baseCapContact": true
+        },
+        "floating": false,
+        "solid": {
+          "selectedId": "VN-55",
+          "lift": 16,
+          "bob": 1.417489,
+          "label": true
+        },
+        "scrollTriggers": 2,
+        "activeGsapTweens": 0,
+        "solidTweens": [
+          {
+            "active": false,
+            "repeat": 0,
+            "bob": 0
+          }
+        ],
+        "viewBox": "401.2224732055664 1329.80160390625 127.66683654785152 204.26693847656247",
+        "panelHidden": false,
+        "overflow": false
+      },
+      "detailFocused": {
+        "progress": 1,
+        "phase": {
+          "phase": "P2_OVERVIEW_IDLE",
+          "progress": 1,
+          "reducedMotion": false,
+          "generation": 5,
+          "registrationMaxError": 5.273356951897618e-13,
+          "layoutProgress": 1,
+          "districtId": "bac-lieu",
+          "lift": 2.5,
+          "bob": 0,
+          "scale": 1,
+          "capPathLength": 1109,
+          "wallPathLength": 4545,
+          "wallVisible": true,
+          "activeTweenCount": 0,
+          "baseCapContact": true
+        },
+        "floating": false,
+        "solid": {
+          "selectedId": "VN-55",
+          "lift": 16,
+          "bob": 1.417489,
+          "label": true
+        },
+        "scrollTriggers": 2,
+        "activeGsapTweens": 0,
+        "solidTweens": [
+          {
+            "active": false,
+            "repeat": 0,
+            "bob": 0
+          }
+        ],
+        "viewBox": "401.2224732055664 1329.80160390625 127.66683654785152 204.26693847656247",
+        "panelHidden": false,
+        "overflow": false
+      },
+      "reducedToggle": {
+        "progress": 1,
+        "phase": {
+          "phase": "P2_OVERVIEW_IDLE",
+          "progress": 1,
+          "reducedMotion": true,
+          "generation": 6,
+          "registrationMaxError": 5.273356951897618e-13,
+          "layoutProgress": 1,
+          "districtId": "bac-lieu",
+          "lift": 2.5,
+          "bob": 0,
+          "scale": 1,
+          "capPathLength": 1109,
+          "wallPathLength": 4545,
+          "wallVisible": true,
+          "activeTweenCount": 0,
+          "baseCapContact": true
+        },
+        "floating": false,
+        "solid": {
+          "selectedId": "VN-55",
+          "lift": 16,
+          "bob": 1.417489,
+          "label": true
+        },
+        "scrollTriggers": 2,
+        "activeGsapTweens": 0,
+        "solidTweens": [
+          {
+            "active": false,
+            "repeat": 0,
+            "bob": 0
+          }
+        ],
+        "viewBox": "401.2224732055664 1329.80160390625 127.66683654785152 204.26693847656247",
+        "panelHidden": false,
+        "overflow": false
+      },
+      "motionRestored": {
+        "progress": 1,
+        "phase": {
+          "phase": "P2_OVERVIEW_IDLE",
+          "progress": 1,
+          "reducedMotion": false,
+          "generation": 7,
+          "registrationMaxError": 5.273356951897618e-13,
+          "layoutProgress": 1,
+          "districtId": null,
+          "lift": 0,
+          "bob": 0,
+          "scale": 1,
+          "capPathLength": 0,
+          "wallPathLength": 0,
+          "wallVisible": false,
+          "activeTweenCount": 0,
+          "baseCapContact": true
+        },
+        "floating": false,
+        "solid": {
+          "selectedId": "VN-55",
+          "lift": 16,
+          "bob": 1.417489,
+          "label": true
+        },
+        "scrollTriggers": 2,
+        "activeGsapTweens": 0,
+        "solidTweens": [
+          {
+            "active": false,
+            "repeat": 0,
+            "bob": 0
+          }
+        ],
+        "viewBox": "401.2224732055664 1329.80160390625 127.66683654785152 204.26693847656247",
+        "panelHidden": false,
+        "overflow": false
+      },
+      "finalReverse": {
+        "progress": 0,
+        "phase": {
+          "phase": "PHASE_1_OVERVIEW",
+          "progress": 0,
+          "reducedMotion": false,
+          "generation": 7,
+          "registrationMaxError": 5.273356951897618e-13,
+          "layoutProgress": 0,
+          "districtId": null,
+          "lift": 0,
+          "bob": 0,
+          "scale": 1,
+          "capPathLength": 0,
+          "wallPathLength": 0,
+          "wallVisible": false,
+          "activeTweenCount": 0,
+          "baseCapContact": true
+        },
+        "floating": false,
+        "solid": {
+          "selectedId": null,
+          "lift": 0,
+          "bob": 0,
+          "label": false
+        },
+        "scrollTriggers": 2,
+        "activeGsapTweens": 0,
+        "solidTweens": [],
+        "viewBox": "0 0 1000 1600",
+        "panelHidden": true,
+        "overflow": false
+      },
+      "reducedInitial": {
+        "progress": 1,
+        "phase": {
+          "phase": "P2_OVERVIEW_IDLE",
+          "progress": 1,
+          "reducedMotion": true,
+          "generation": 1,
+          "registrationMaxError": 4.0194366942304643e-13,
+          "layoutProgress": 1,
+          "districtId": "bac-lieu",
+          "lift": 2.5,
+          "bob": 0,
+          "scale": 1,
+          "capPathLength": 1109,
+          "wallPathLength": 4545,
+          "wallVisible": true,
+          "activeTweenCount": 0,
+          "baseCapContact": true
+        },
+        "floating": false,
+        "solid": {
+          "selectedId": "VN-55",
+          "lift": 16,
+          "bob": 0.003087,
+          "label": true
+        },
+        "scrollTriggers": 2,
+        "activeGsapTweens": 0,
+        "solidTweens": [
+          {
+            "active": false,
+            "repeat": 0,
+            "bob": 0
+          }
+        ],
+        "viewBox": "401.2224732055664 1329.80160390625 127.66683654785152 204.26693847656247",
+        "panelHidden": false,
+        "overflow": false
+      },
+      "editor": {
+        "initial": {
+          "translate": "0px",
+          "scale": "1"
+        },
+        "drag": {
+          "translate": "35px 20px",
+          "scale": "1"
+        },
+        "undoDrag": {
+          "translate": "0px",
+          "scale": "1"
+        },
+        "resize": {
+          "translate": "-0.568617px 1.67265px",
+          "scale": "1.08301"
+        },
+        "saved": {
+          "version": 1,
+          "buckets": {
+            "mobile": {
+              "#heading-intro .calligraphy-line:not(.calligraphy-line--offset)": {
+                "x": -0.5686166665034661,
+                "y": 1.672646106575887,
+                "scale": 1.0830097323362724
+              }
+            }
+          }
+        },
+        "reload": {
+          "translate": "-0.568617px 1.67265px",
+          "scale": "1.08301"
+        },
+        "detailHeadingVisible": "false",
+        "normalAfterSave": {
+          "panelCount": 0,
+          "transform": {
+            "translate": "",
+            "scale": ""
+          }
+        }
+      },
+      "errors": [],
+      "networkFailures": []
+    }
+  ],
+  "browser": "157.0.8103.79",
+  "finished": "2026-11-18T10:03:48.945Z",
+  "sourceHashEnd": {
+    "src/detail-controller.js": "b8ca01db34947953c4b168203b754364813240905bff8dc5234d63bfd11d5d9c",
+    "src/detail-map.js": "686c6dfa74a52fc3f7ac3191281fecd2c617df5998b375b84ab241163c639a9e",
+    "src/main.js": "f6682c7a3688d5a6170cf7c3d0187a053bceb2b6a896e514d4c255f5e90adafd",
+    "src/effects.js": "e5061c7d0fc56b2f8220999a8d14b4bfc8d616050d6e5c4a00e1cb390194d3fe",
+    "styles.css": "0735c71adbff8a32a1611e2859bf02e46f94fe8a6fc9776866bc59449a661bc7"
+  },
+  "sourceStable": true
+}

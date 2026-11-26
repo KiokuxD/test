@@ -1,0 +1,9 @@
+DFVN Desirable Calligraphy
+Source archive supplied by user: D:\DFVNDesirableCalligraphy.zip
+Installed file: OTF/DFVN Desirable Calligraphy.otf (renamed desirable-calligraphy.otf)
+Source page: https://dafont.vn/desirable-calligraphy/
+Source page states personal use only; commercial use requires author license.
+User describes this project as noncommercial local promotion.
+No license document was included in the supplied archive. This note is not a license grant.
+Coverage check: supplied OTF and TTF lack U+1EA1 (Latin small a with dot below).
+Use Desirable for Vietnam only; keep Bac Lieu with full Vietnamese spelling in Lora.

@@ -1,0 +1,22 @@
+{
+  "source": {
+    "url": "https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/9469f09/releaseData/gbOpen/VNM/ADM2/geoBoundaries-VNM-ADM2_simplified.geojson",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "accessed": "2026-11-17",
+    "commit": "9469f09",
+    "codeSystem": "geoBoundaries shapeID (not government code)",
+    "files": [
+      {
+        "path": "data/sources/bac-lieu-adm2-source-features.geojson",
+        "sha256": "ce856f8cfaa0ed37b016757dab745939b7fe40379f849c701efd044bb19e64fd"
+      },
+      {
+        "path": "data/sources/ADM2-metaData.json",
+        "sha256": "36ed49efec3a8a553bbb0e62b1e8aa05235262a3286b86dceb7aedd8928e1181"
+      }
+    ]
+  },
+  "metadataUrl": "https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/9469f09/releaseData/gbOpen/VNM/ADM2/geoBoundaries-VNM-ADM2-metaData.json",
+  "selection": "Seven unchanged features selected by shapeID; original properties retained",
+  "upstreamSha256": "2dff75b58e71f736ca9fd6ef7c859be40c6f9a9b7ae5cd0806b36fe8cfa4c4f6"
+}

@@ -1,0 +1,743 @@
+{
+  "schema_version": 1,
+  "retrieved_at": "2026-11-17T10:41:25.784189+00:00",
+  "status": "measured_with_explicit_precision_and_topology_gaps",
+  "source_commit": "9469f09",
+  "downloads": [
+    {
+      "file": "ADM1.geojson",
+      "url": "https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/9469f09/releaseData/gbOpen/VNM/ADM1/geoBoundaries-VNM-ADM1_simplified.geojson",
+      "bytes": 536751,
+      "sha256": "010bff8d3244064bc8001033ba79acc1215a1fb6e568f6f8a90da7ecec2c2fc5"
+    },
+    {
+      "file": "ADM2.geojson",
+      "url": "https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/9469f09/releaseData/gbOpen/VNM/ADM2/geoBoundaries-VNM-ADM2_simplified.geojson",
+      "bytes": 5273788,
+      "sha256": "2dff75b58e71f736ca9fd6ef7c859be40c6f9a9b7ae5cd0806b36fe8cfa4c4f6"
+    },
+    {
+      "file": "ADM1-metaData.json",
+      "url": "https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/9469f09/releaseData/gbOpen/VNM/ADM1/geoBoundaries-VNM-ADM1-metaData.json",
+      "bytes": 807,
+      "sha256": "512461627266095bc1866eec083ebb96b1235fe1f500407384403b29b0c73adf",
+      "note": "Initial raw endpoint returned Git LFS pointer; actual media payload downloaded and parsed, pointer checksum replaced."
+    },
+    {
+      "file": "ADM2-metaData.json",
+      "url": "https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/9469f09/releaseData/gbOpen/VNM/ADM2/geoBoundaries-VNM-ADM2-metaData.json",
+      "bytes": 951,
+      "sha256": "36ed49efec3a8a553bbb0e62b1e8aa05235262a3286b86dceb7aedd8928e1181",
+      "note": "Initial raw endpoint returned Git LFS pointer; actual media payload downloaded and parsed, pointer checksum replaced."
+    }
+  ],
+  "checksums": [
+    {
+      "path": "D:\\cache\\temp\\opencode\\balitravel-p2-data\\ADM1.geojson",
+      "bytes": 536751,
+      "sha256": "010bff8d3244064bc8001033ba79acc1215a1fb6e568f6f8a90da7ecec2c2fc5"
+    },
+    {
+      "path": "D:\\cache\\temp\\opencode\\balitravel-p2-data\\ADM2.geojson",
+      "bytes": 5273788,
+      "sha256": "2dff75b58e71f736ca9fd6ef7c859be40c6f9a9b7ae5cd0806b36fe8cfa4c4f6"
+    },
+    {
+      "path": "D:\\cache\\temp\\opencode\\balitravel-p2-data\\ADM1-metaData.json",
+      "bytes": 807,
+      "sha256": "512461627266095bc1866eec083ebb96b1235fe1f500407384403b29b0c73adf"
+    },
+    {
+      "path": "D:\\cache\\temp\\opencode\\balitravel-p2-data\\ADM2-metaData.json",
+      "bytes": 951,
+      "sha256": "36ed49efec3a8a553bbb0e62b1e8aa05235262a3286b86dceb7aedd8928e1181"
+    },
+    {
+      "path": "D:\\cache\\temp\\opencode\\geo\\vn63.json",
+      "bytes": 3207652,
+      "sha256": "7161af5be1d19b9d187ec9aa762d0242d3855f11a777042264f42bdcd48d7a62"
+    },
+    {
+      "path": "D:\\cache\\temp\\opencode\\geo\\vn34.geojson",
+      "bytes": 33251206,
+      "sha256": "125c44affa4f44d96af3aea3e90f437617a9b3653f6b63b2f78646b8d128f423"
+    }
+  ],
+  "metadata": {
+    "ADM1": {
+      "boundaryID": "VNM-ADM1-63759600",
+      "boundaryISO": "VNM",
+      "boundaryYear": "2008",
+      "boundaryType": "ADM1",
+      "boundarySource": "geoBoundaries, Wikipedia",
+      "boundaryCanonical": "Municipalities and Provinces",
+      "boundaryLicense": "Public Domain",
+      "licenseDetail": "N/A",
+      "licenseSource": "https//commons.wikimedia.org/wiki/File",
+      "boundarySourceURL": "https//commons.wikimedia.org/wiki/Category",
+      "sourceDataUpdateDate": "Thu Jan 19 07:31:04 2023",
+      "buildDate": "Dec 12, 2023",
+      "admUnitCount": "64",
+      "meanVertices": "246.0",
+      "minVertices": "39",
+      "maxVertices": "585",
+      "meanPerimeterLengthKM": "394.9020176230524",
+      "maxPerimeterLengthKM": "879.3486690822558",
+      "minPerimeterLengthKM": "68.15915801579729",
+      "meanAreaSqKM": "5157.947089775418",
+      "minAreaSqKM": "102.39775527943603",
+      "maxAreaSqKM": "16546.94377392751"
+    },
+    "ADM2": {
+      "boundaryID": "VNM-ADM2-81297802",
+      "boundaryISO": "VNM",
+      "boundaryYear": "2020",
+      "boundaryType": "ADM2",
+      "boundarySource": "OCHA ROAP, Government of Viet Nam",
+      "boundaryCanonical": "District",
+      "boundaryLicense": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+      "licenseDetail": "",
+      "licenseSource": "https//data.humdata.org/dataset/viet-nam-administrative-boundaries-polygon-polyline",
+      "boundarySourceURL": "https//data.humdata.org/dataset/viet-nam-administrative-boundaries-polygon-polyline",
+      "sourceDataUpdateDate": "Thu Jan 19 07:31:04 2023",
+      "buildDate": "Dec 12, 2023",
+      "admUnitCount": "708",
+      "meanVertices": "1385.0",
+      "minVertices": "60",
+      "maxVertices": "43238",
+      "meanPerimeterLengthKM": "133.0545855988554",
+      "maxPerimeterLengthKM": "2804.5191891633062",
+      "minPerimeterLengthKM": "5.881832884704935",
+      "meanAreaSqKM": "472.5408582406968",
+      "minAreaSqKM": "2.163623106229997",
+      "maxAreaSqKM": "4074.2759977374794"
+    }
+  },
+  "feature_counts": {
+    "ADM1": 64,
+    "ADM2": 708,
+    "simplemaps63": 63,
+    "merged34": 34
+  },
+  "membership_method": "Name candidates disambiguated by computed interior point within pinned ADM1, then measured full-polygon area fraction; all 708 ADM2 also scanned for interior-point membership. This establishes spatial consistency, not official administrative code identity.",
+  "spatial_member_count": 7,
+  "spatial_member_ids": [
+    "81297802B6284379291034",
+    "81297802B21221579574343",
+    "81297802B74217032443586",
+    "81297802B62740202990840",
+    "81297802B80223312825495",
+    "81297802B5473399388769",
+    "81297802B93911642889100"
+  ],
+  "members": [
+    {
+      "properties": {
+        "shapeName": "Bac Lieu",
+        "shapeISO": "",
+        "shapeID": "81297802B6284379291034",
+        "shapeGroup": "VNM",
+        "shapeType": "ADM2"
+      },
+      "geometry": {
+        "geometry_type": "Polygon",
+        "polygon_count": 1,
+        "ring_count": 1,
+        "hole_count": 0,
+        "coordinate_count": 60,
+        "open_rings": 0,
+        "bbox_lonlat": [
+          105.67911297100005,
+          9.196704545000046,
+          105.82775683600005,
+          9.339311405000046
+        ]
+      },
+      "area_km2_local_approx": 148.61913262227714,
+      "interior_point_lonlat": [
+        105.75092878975607,
+        9.299203225625046
+      ],
+      "interior_point_in_adm1": true,
+      "interior_point_in_simplemaps": true
+    },
+    {
+      "properties": {
+        "shapeName": "Dong Hai",
+        "shapeISO": "",
+        "shapeID": "81297802B21221579574343",
+        "shapeGroup": "VNM",
+        "shapeType": "ADM2"
+      },
+      "geometry": {
+        "geometry_type": "Polygon",
+        "polygon_count": 1,
+        "ring_count": 1,
+        "hole_count": 0,
+        "coordinate_count": 78,
+        "open_rings": 0,
+        "bbox_lonlat": [
+          105.24507468200005,
+          9.014727113000049,
+          105.58213008200005,
+          9.259222441000077
+        ]
+      },
+      "area_km2_local_approx": 526.4299084253993,
+      "interior_point_lonlat": [
+        105.418447863048,
+        9.136974777000063
+      ],
+      "interior_point_in_adm1": true,
+      "interior_point_in_simplemaps": true
+    },
+    {
+      "properties": {
+        "shapeName": "Gia Rai",
+        "shapeISO": "",
+        "shapeID": "81297802B74217032443586",
+        "shapeGroup": "VNM",
+        "shapeType": "ADM2"
+      },
+      "geometry": {
+        "geometry_type": "Polygon",
+        "polygon_count": 1,
+        "ring_count": 1,
+        "hole_count": 0,
+        "coordinate_count": 87,
+        "open_rings": 0,
+        "bbox_lonlat": [
+          105.23250741900006,
+          9.174083813000038,
+          105.54820010500003,
+          9.352706236000074
+        ]
+      },
+      "area_km2_local_approx": 357.2168300580189,
+      "interior_point_lonlat": [
+        105.40361217707121,
+        9.257813073781305
+      ],
+      "interior_point_in_adm1": true,
+      "interior_point_in_simplemaps": true
+    },
+    {
+      "properties": {
+        "shapeName": "Hoa Binh",
+        "shapeISO": "",
+        "shapeID": "81297802B62740202990840",
+        "shapeGroup": "VNM",
+        "shapeType": "ADM2"
+      },
+      "geometry": {
+        "geometry_type": "Polygon",
+        "polygon_count": 1,
+        "ring_count": 1,
+        "hole_count": 0,
+        "coordinate_count": 93,
+        "open_rings": 0,
+        "bbox_lonlat": [
+          105.50729776800006,
+          9.135778086000073,
+          105.72955525500004,
+          9.380536659000029
+        ]
+      },
+      "area_km2_local_approx": 342.1025743903096,
+      "interior_point_lonlat": [
+        105.64103373456436,
+        9.219913845468808
+      ],
+      "interior_point_in_adm1": true,
+      "interior_point_in_simplemaps": true
+    },
+    {
+      "properties": {
+        "shapeName": "Hong Dan",
+        "shapeISO": "",
+        "shapeID": "81297802B80223312825495",
+        "shapeGroup": "VNM",
+        "shapeType": "ADM2"
+      },
+      "geometry": {
+        "geometry_type": "Polygon",
+        "polygon_count": 1,
+        "ring_count": 1,
+        "hole_count": 0,
+        "coordinate_count": 150,
+        "open_rings": 0,
+        "bbox_lonlat": [
+          105.26230299300005,
+          9.381289111000058,
+          105.55571867800006,
+          9.637162248000038
+        ]
+      },
+      "area_km2_local_approx": 448.33118743877793,
+      "interior_point_lonlat": [
+        105.4225795950916,
+        9.49323360843755
+      ],
+      "interior_point_in_adm1": true,
+      "interior_point_in_simplemaps": true
+    },
+    {
+      "properties": {
+        "shapeName": "Phuoc Long",
+        "shapeISO": "",
+        "shapeID": "81297802B5473399388769",
+        "shapeGroup": "VNM",
+        "shapeType": "ADM2"
+      },
+      "geometry": {
+        "geometry_type": "Polygon",
+        "polygon_count": 1,
+        "ring_count": 1,
+        "hole_count": 0,
+        "coordinate_count": 48,
+        "open_rings": 0,
+        "bbox_lonlat": [
+          105.24831533900004,
+          9.279743096000061,
+          105.57829433600006,
+          9.492700305000028
+        ]
+      },
+      "area_km2_local_approx": 419.4969595159981,
+      "interior_point_lonlat": [
+        105.40275114017045,
+        9.3529471365938
+      ],
+      "interior_point_in_adm1": true,
+      "interior_point_in_simplemaps": true
+    },
+    {
+      "properties": {
+        "shapeName": "Vinh Loi",
+        "shapeISO": "",
+        "shapeID": "81297802B93911642889100",
+        "shapeGroup": "VNM",
+        "shapeType": "ADM2"
+      },
+      "geometry": {
+        "geometry_type": "Polygon",
+        "polygon_count": 1,
+        "ring_count": 1,
+        "hole_count": 0,
+        "coordinate_count": 170,
+        "open_rings": 0,
+        "bbox_lonlat": [
+          105.54961772300004,
+          9.260475607000046,
+          105.86010919000006,
+          9.42476367300003
+        ]
+      },
+      "area_km2_local_approx": 253.37145878392286,
+      "interior_point_lonlat": [
+        105.708211908202,
+        9.368289650312535
+      ],
+      "interior_point_in_adm1": true,
+      "interior_point_in_simplemaps": true
+    }
+  ],
+  "rejected_name_duplicates": [
+    {
+      "properties": {
+        "shapeName": "Hoa Binh",
+        "shapeISO": "",
+        "shapeID": "81297802B29311833142389",
+        "shapeGroup": "VNM",
+        "shapeType": "ADM2"
+      },
+      "geometry": {
+        "geometry_type": "Polygon",
+        "polygon_count": 1,
+        "ring_count": 1,
+        "hole_count": 0,
+        "coordinate_count": 86,
+        "open_rings": 0,
+        "bbox_lonlat": [
+          105.26303777100009,
+          20.743676631000028,
+          105.38543902500004,
+          20.941319512000064
+        ]
+      },
+      "interior_point_lonlat": [
+        105.32452847728646,
+        20.786911011218784
+      ]
+    },
+    {
+      "properties": {
+        "shapeName": "Phuoc Long",
+        "shapeISO": "",
+        "shapeID": "81297802B44117863394749",
+        "shapeGroup": "VNM",
+        "shapeType": "ADM2"
+      },
+      "geometry": {
+        "geometry_type": "Polygon",
+        "polygon_count": 1,
+        "ring_count": 1,
+        "hole_count": 0,
+        "coordinate_count": 65,
+        "open_rings": 0,
+        "bbox_lonlat": [
+          106.92535400400004,
+          11.773803711000028,
+          107.08425724800009,
+          11.873920939000072
+        ]
+      },
+      "interior_point_lonlat": [
+        107.01019212468992,
+        11.836376978500056
+      ]
+    }
+  ],
+  "reference_geometries": {
+    "ADM1": {
+      "properties": {
+        "shapeName": "Bạc Liêu",
+        "shapeISO": "VN-55",
+        "shapeID": "63759600B49404698723526",
+        "shapeGroup": "VNM",
+        "shapeType": "ADM1"
+      },
+      "geometry": {
+        "geometry_type": "Polygon",
+        "polygon_count": 1,
+        "ring_count": 1,
+        "hole_count": 0,
+        "coordinate_count": 73,
+        "open_rings": 0,
+        "bbox_lonlat": [
+          105.23378395926238,
+          9.05617961769525,
+          105.86227778279351,
+          9.639626962014745
+        ]
+      }
+    },
+    "simplemaps63": {
+      "properties": {
+        "source": "https://simplemaps.com",
+        "id": "VN55",
+        "name": "Bạc Liêu"
+      },
+      "geometry": {
+        "geometry_type": "Polygon",
+        "polygon_count": 1,
+        "ring_count": 1,
+        "hole_count": 0,
+        "coordinate_count": 76,
+        "open_rings": 0,
+        "bbox_lonlat": [
+          105.27835980894474,
+          9.008001912194478,
+          105.86825604839207,
+          9.610421579354037
+        ]
+      }
+    },
+    "merged34_ca_mau": {
+      "properties": {
+        "ma_tinh": "96",
+        "ten_tinh": "Cà Mau",
+        "sap_nhap": "Cà Mau, Bạc Liêu",
+        "quy_mo": "64 đơn vị (9 phường, 55 xã)",
+        "tru_so": "Số 02 Hùng Vương, Tân Thành, Cà Mau",
+        "loai": "Tỉnh",
+        "cap": 1,
+        "stt": 34,
+        "dtich_km2": 6310.45,
+        "dan_so": 1988464,
+        "matdo_km2": 315.11
+      },
+      "geometry": {
+        "geometry_type": "MultiPolygon",
+        "polygon_count": 23,
+        "ring_count": 23,
+        "hole_count": 0,
+        "coordinate_count": 53460,
+        "open_rings": 0,
+        "bbox_lonlat": [
+          104.52214890000005,
+          8.41262690000002,
+          105.860463,
+          9.637433
+        ]
+      }
+    }
+  },
+  "measurement_method": {
+    "projection": "Local equirectangular, x=lon*111320*cos(9.3deg), y=lat*111320; areas approximate km2, not geodesic/legal survey",
+    "integration": "midpoint scanline, even-odd rings, merged intervals for true set union area without altering source coordinates",
+    "precision": "Approximate numerical integration, convergence at 4096/8192 rows; not exact GEOS topology",
+    "shapely_installed": false,
+    "geos_found": false,
+    "no_packages_installed": true,
+    "caveat": "Even-odd fill assumes input ring validity. Ring closure checked, but self-intersection, exact topological validity and arbitrarily thin overlaps/gaps are not verified by scanline. Near-zero overlap excess is sampled evidence, not a topology proof."
+  },
+  "measurements": {
+    "rows": 8192,
+    "vertical_step_m": 16.673540881772354,
+    "vs_adm1": {
+      "union_district_area_km2": 2495.567236409489,
+      "reference_area_km2": 2509.043195690937,
+      "intersection_km2": 2281.8136197676818,
+      "iou": 0.8380403596156513,
+      "district_area_outside_reference_km2": 213.75361664180718,
+      "reference_area_uncovered_km2": 227.2295759232552,
+      "symmetric_difference_km2": 440.9831925650624
+    },
+    "vs_simplemaps63": {
+      "union_district_area_km2": 2495.567236409489,
+      "reference_area_km2": 2396.296527853831,
+      "intersection_km2": 2244.947744547313,
+      "iou": 0.8481371255549611,
+      "district_area_outside_reference_km2": 250.6194918621759,
+      "reference_area_uncovered_km2": 151.34878330651782,
+      "symmetric_difference_km2": 401.96827516869416
+    },
+    "vs_merged34_ca_mau": {
+      "union_district_area_km2": 2495.567236409489,
+      "reference_area_km2": 7631.4127756919415,
+      "intersection_km2": 2469.652910925129,
+      "iou": 0.32252153764539415,
+      "district_area_outside_reference_km2": 25.91432548435978,
+      "reference_area_uncovered_km2": 5161.759864766813,
+      "symmetric_difference_km2": 5187.674190251172
+    },
+    "pairwise_overlap_excess_km2": 5.2060087368923144e-14,
+    "member_fractions": [
+      {
+        "shapeID": "81297802B6284379291034",
+        "adm1_fraction": 0.8482491354516666,
+        "simplemaps_fraction": 0.9913091935902475,
+        "merged34_ca_mau_fraction": 0.9931352887016215
+      },
+      {
+        "shapeID": "81297802B21221579574343",
+        "adm1_fraction": 0.7857756493415378,
+        "simplemaps_fraction": 0.8242255069201236,
+        "merged34_ca_mau_fraction": 0.9974166160791348
+      },
+      {
+        "shapeID": "81297802B74217032443586",
+        "adm1_fraction": 0.9649865704741267,
+        "simplemaps_fraction": 0.8717246929700222,
+        "merged34_ca_mau_fraction": 1.0
+      },
+      {
+        "shapeID": "81297802B62740202990840",
+        "adm1_fraction": 0.891395457434568,
+        "simplemaps_fraction": 0.9604067472912096,
+        "merged34_ca_mau_fraction": 0.9966342110964918
+      },
+      {
+        "shapeID": "81297802B80223312825495",
+        "adm1_fraction": 0.9705918880448191,
+        "simplemaps_fraction": 0.9413255837741343,
+        "merged34_ca_mau_fraction": 0.9525574594809968
+      },
+      {
+        "shapeID": "81297802B5473399388769",
+        "adm1_fraction": 0.9756171184520708,
+        "simplemaps_fraction": 0.9033266538317255,
+        "merged34_ca_mau_fraction": 0.9998400572406139
+      },
+      {
+        "shapeID": "81297802B93911642889100",
+        "adm1_fraction": 0.9788779373921539,
+        "simplemaps_fraction": 0.879353961109031,
+        "merged34_ca_mau_fraction": 0.9958731536211828
+      }
+    ]
+  },
+  "convergence_previous": {
+    "rows": 4096,
+    "vertical_step_m": 33.34708176354471,
+    "vs_adm1": {
+      "union_district_area_km2": 2495.558222183648,
+      "reference_area_km2": 2509.04417740935,
+      "intersection_km2": 2281.81924221759,
+      "iou": 0.8380466274138114,
+      "district_area_outside_reference_km2": 213.7389799660582,
+      "reference_area_uncovered_km2": 227.22493519176032,
+      "symmetric_difference_km2": 440.9639151578185
+    },
+    "vs_simplemaps63": {
+      "union_district_area_km2": 2495.558222183648,
+      "reference_area_km2": 2396.2901379134337,
+      "intersection_km2": 2244.9433437649964,
+      "iou": 0.8481389887106331,
+      "district_area_outside_reference_km2": 250.61487841865164,
+      "reference_area_uncovered_km2": 151.3467941484373,
+      "symmetric_difference_km2": 401.9616725670885
+    },
+    "vs_merged34_ca_mau": {
+      "union_district_area_km2": 2495.558222183648,
+      "reference_area_km2": 7631.435077185107,
+      "intersection_km2": 2469.638770698181,
+      "iou": 0.32251853580128614,
+      "district_area_outside_reference_km2": 25.919451485467107,
+      "reference_area_uncovered_km2": 5161.7963064869255,
+      "symmetric_difference_km2": 5187.715757972393
+    },
+    "pairwise_overlap_excess_km2": 5.2060087368923144e-14,
+    "member_fractions": [
+      {
+        "shapeID": "81297802B6284379291034",
+        "adm1_fraction": 0.8482516061008284,
+        "simplemaps_fraction": 0.9913105313391126,
+        "merged34_ca_mau_fraction": 0.9931689401077082
+      },
+      {
+        "shapeID": "81297802B21221579574343",
+        "adm1_fraction": 0.7857940509641251,
+        "simplemaps_fraction": 0.824243844457038,
+        "merged34_ca_mau_fraction": 0.9974194691826419
+      },
+      {
+        "shapeID": "81297802B74217032443586",
+        "adm1_fraction": 0.9649887416435895,
+        "simplemaps_fraction": 0.8717205715386112,
+        "merged34_ca_mau_fraction": 1.0
+      },
+      {
+        "shapeID": "81297802B62740202990840",
+        "adm1_fraction": 0.8913923218576464,
+        "simplemaps_fraction": 0.9604048822907981,
+        "merged34_ca_mau_fraction": 0.9966334733637774
+      },
+      {
+        "shapeID": "81297802B80223312825495",
+        "adm1_fraction": 0.9705925566192879,
+        "simplemaps_fraction": 0.9413245739492176,
+        "merged34_ca_mau_fraction": 0.9525504724046274
+      },
+      {
+        "shapeID": "81297802B5473399388769",
+        "adm1_fraction": 0.9756173412126278,
+        "simplemaps_fraction": 0.9033269377419741,
+        "merged34_ca_mau_fraction": 0.9998368077274128
+      },
+      {
+        "shapeID": "81297802B93911642889100",
+        "adm1_fraction": 0.9788776473055475,
+        "simplemaps_fraction": 0.8793385651975412,
+        "merged34_ca_mau_fraction": 0.9958451912548277
+      }
+    ]
+  },
+  "convergence_iou_absolute": {
+    "vs_adm1": 6.267798160153326e-06,
+    "vs_simplemaps63": 1.8631556719661546e-06
+  },
+  "simplemaps_license_evidence": {
+    "error": "HTTP Error 403: Forbidden"
+  },
+  "findings": [
+    {
+      "status": "verified",
+      "claim": "Seven spatial interior-point members of pinned ADM1 exactly match selected historical names; duplicate Hoa Binh and Phuoc Long rejected spatially."
+    },
+    {
+      "status": "verified",
+      "claim": "Pinned metadata declares different years and licenses for ADM1 and ADM2."
+    },
+    {
+      "status": "verified",
+      "claim": "Actual numerical scanline measurements recorded; values approximate, convergence is explicit."
+    },
+    {
+      "status": "unverified",
+      "claim": "Official historical legal membership and code mapping require separate primary legal source cross-check."
+    }
+  ],
+  "recommendation": {
+    "status": "unverified_design_recommendation",
+    "preferred": "Derive historical Bac Lieu LOD1 silhouette from exact dissolved union of the seven unchanged ADM2 geometries, use that identical outer silhouette in LOD2 and common projection/simplification. Keep raw ADM2 district geometries and source attribution. Do not use pinned ADM1 as an assumed matching shell.",
+    "integration": "Update the historical Bac Lieu source adapter/generator deliberately; separately audit seams with surrounding merged34 regions. CTM registration must then be browser-tested <=1 CSS px.",
+    "alternative": "Keep Simplemaps shell only if transition spec explicitly accepts and visually reveals a source change; crossfade cannot claim <=1px geometry matching.",
+    "forbidden": "No clipping districts to Simplemaps, affine shape warping, invented polygon or convex hull."
+  },
+  "blockers": [
+    "Exact dissolve/validity/pairwise topology requires approved geometry engine (Shapely/GEOS absent); no installation performed.",
+    "Source snapshot ADM1 year 2008 vs ADM2 2020; common commit does not guarantee common boundaries.",
+    "Local Simplemaps file has source label but no embedded license/version; current website license does not establish local file provenance.",
+    "shapeID values are geoBoundaries identifiers, not verified official administrative codes.",
+    "Screen-space error requires main browser/projection/CTM work; area measurements are raw geographic sources before production simplify/filter.",
+    "Simplemaps source-page verification attempted but returned HTTP 403; no license invented."
+  ],
+  "district_union_bbox_lonlat": [
+    105.23250741900006,
+    9.014727113000049,
+    105.86010919000006,
+    9.637162248000038
+  ],
+  "bbox_mismatch": {
+    "ADM1": {
+      "reference_bbox_lonlat": [
+        105.23378395926238,
+        9.05617961769525,
+        105.86227778279351,
+        9.639626962014745
+      ],
+      "signed_delta_m_west_south_east_north": [
+        -140.23660065355014,
+        -4614.492822669752,
+        -238.23461784262247,
+        -274.3719641171515
+      ],
+      "note": "Same unmodified lonlat coordinates and local approximate meter conversion, no affine fitting; bbox mismatch is not Hausdorff distance."
+    },
+    "simplemaps63": {
+      "reference_bbox_lonlat": [
+        105.27835980894474,
+        9.008001912194478,
+        105.86825604839207,
+        9.610421579354037
+      ],
+      "signed_delta_m_west_south_east_north": [
+        -5037.195838989585,
+        748.6493536761312,
+        -894.9876166231753,
+        2976.771233672831
+      ],
+      "note": "Same unmodified lonlat coordinates and local approximate meter conversion, no affine fitting; bbox mismatch is not Hausdorff distance."
+    },
+    "merged34_ca_mau": {
+      "reference_bbox_lonlat": [
+        104.52214890000005,
+        8.41262690000002,
+        105.860463,
+        9.637433
+      ],
+      "signed_delta_m_west_south_east_north": [
+        78037.69837110666,
+        67025.79571116315,
+        -38.86842674113295,
+        -30.140112635703602
+      ],
+      "note": "Same unmodified lonlat coordinates and local approximate meter conversion, no affine fitting; bbox mismatch is not Hausdorff distance."
+    }
+  },
+  "precision_checks": {
+    "sum_shoelace_district_area_km2": 2495.5680512347035,
+    "scanline_union_area_km2": 2495.567236409489,
+    "difference_km2": 0.0008148252145474544
+  },
+  "source_urls": {
+    "ADM1": "https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/9469f09/releaseData/gbOpen/VNM/ADM1/geoBoundaries-VNM-ADM1_simplified.geojson",
+    "ADM2": "https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/9469f09/releaseData/gbOpen/VNM/ADM2/geoBoundaries-VNM-ADM2_simplified.geojson",
+    "ADM1_metadata": "https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/9469f09/releaseData/gbOpen/VNM/ADM1/geoBoundaries-VNM-ADM1-metaData.json",
+    "ADM2_metadata": "https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/9469f09/releaseData/gbOpen/VNM/ADM2/geoBoundaries-VNM-ADM2-metaData.json",
+    "simplemaps_local_declared_source": "https://simplemaps.com",
+    "simplemaps_licensing_attempt": "https://simplemaps.com/gis/country/vn"
+  }
+}

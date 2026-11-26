@@ -1,0 +1,98 @@
+{
+  "asset": "house-prince.glb",
+  "bytes": 510256,
+  "sha256": "030ffeb80eb56b535a908c7fa041d96f3dbca716fed7ddceebc4d17da363fcc4",
+  "triangles": 43034,
+  "primitives": 10,
+  "materials": [
+    "Black painted ironwork Web",
+    "Faded patterned frieze backing Web",
+    "Recessed opening Web",
+    "Saturated teal painted wood Web",
+    "Subtle terracotta tile edges Web",
+    "Teal louver highlights Web",
+    "Warm pale yellow plaster Web",
+    "Weathered flat gray roof terrace Web",
+    "Weathered red clay tile Web",
+    "White painted cornices Web"
+  ],
+  "bounds": {
+    "min": [
+      -6.336178779602051,
+      0,
+      -5.938886642456055
+    ],
+    "max": [
+      6.336178779602051,
+      10.628628730773926,
+      5.938886642456055
+    ],
+    "size": [
+      12.672357559204102,
+      10.628628730773926,
+      11.87777328491211
+    ]
+  },
+  "source": {
+    "asset": "house-prince-2.5d.blend",
+    "sha256": "ea6ecd8ae72b0e4d453ad58ad3af1316a50d7e97ebb50c5ef62b31fdfd6f4dcb",
+    "geometry_objects": 2960,
+    "evaluated_triangles": 294723,
+    "materials": 12
+  },
+  "coordinates": {
+    "units": "Runtime convention 1 model unit = 1 m; illustrative, not surveyed meters.",
+    "source_unit_setting": "METRIC",
+    "source_scale_length": 1,
+    "mapping": "glTF (x,y,z) = Blender (x-offset.x,z-offset.z,-(y-offset.y))",
+    "source_origin_offset": [
+      -0.008900642395019531,
+      -0.1561136245727539,
+      0.06499999761581421
+    ],
+    "up": "+Y",
+    "ground": "minimum Y = 0",
+    "street_facade": "-Z (original Blender +Y)",
+    "courtyard_facade": "+Z (original Blender -Y)",
+    "recessed_entry_corner": "+X / -Z"
+  },
+  "optimization": {
+    "compression": "EXT_meshopt_compression; glTF Transform meshopt medium",
+    "small_bevel_modifiers_removed": 2479,
+    "curves_four_sided": 203,
+    "ornaments_decimated_40_percent": 205,
+    "joined_by_material": true,
+    "coincident_vertices_weld_tolerance": 0.000001,
+    "excluded_objects": {
+      "Finite terracotta diorama plinth": 1,
+      "Subtle courtyard grout": 60
+    },
+    "non_geometry_excluded": {
+      "CAMERA": 2,
+      "LIGHT": 2
+    },
+    "roof_material": "Constant source PBR base color/roughness; procedural noise bump omitted.",
+    "visual_risks": [
+      "Small bevels removed; edges look crisper.",
+      "Stone spindles and ceramic caps reduced; silhouettes slightly coarser.",
+      "Four-sided curve tubes may show facets at close range.",
+      "Courtyard staging omitted; entrance steps retained.",
+      "Round ornaments use smooth normals; architectural flat faces stay flat."
+    ]
+  },
+  "web": {
+    "bytes": 510256,
+    "sha256": "030ffeb80eb56b535a908c7fa041d96f3dbca716fed7ddceebc4d17da363fcc4",
+    "triangles": 43034,
+    "primitives": 10,
+    "compression": "EXT_meshopt_compression",
+    "tools": {
+      "gltfTransform": "4.5.1",
+      "meshoptimizer": "1.3.0"
+    }
+  },
+  "raw": {
+    "bytes": 1905148,
+    "sha256": "936ff3de0b0c868964d423abff19446438431cc82a7fed9f76a5d5d828a13673"
+  }
+}

@@ -1,0 +1,210 @@
+/**
+ * main.js — điều phối Giai đoạn 1: Lenis smooth scroll + GSAP ScrollTrigger + 6 hiệu ứng.
+ *
+ * Luồng: DOMContentLoaded → dựng bản đồ → đo bbox Bạc Liêu → init Lenis → chạy
+ * initMapDraw → gắn hover/camera/heading/extrusion/click/HUD.
+ *
+ * Lưu ý Windows: Lenis phải được lái bằng gsap.ticker (không dùng requestAnimationFrame
+ * riêng) để tránh 2 vòng lặp giành nhau gây giật khi cuộn bằng con lăn chuột.
+ */
+
+import { mountVietnamMap, MEKONG_PROVINCE_IDS, MAP_VIEW } from "./map-data.js?v=20261116-scroll5";
+import { validateDetailData } from './detail-data.js';
+import { createDetailController } from './detail-controller.js?v=20261126-transition';
+import { createStreetMapController } from './street-map.js?v=20261126-transition';
+import {
+  measureProvince,
+  initMapDraw,
+  createHoverController,
+  createCameraRig,
+  createHeadingCrossfade,
+  createExtrusionRig,
+  createHudBinder,
+  mapJourneyProgress
+} from "./effects.js?v=20261126-transition";
+
+const BAC_LIEU_ID = "VN-55";
+
+/** Gom toàn bộ tham chiếu DOM/SVG vào một object để truyền cho các hiệu ứng. */
+function collectRefs() {
+  const q = (id) => document.getElementById(id);
+  return {
+    svg: q("vietnam-map"),
+    stageEl: q("scroll-stage"),
+    baseLayer: q("base-map-layer"),
+    shadowLayer: q("cast-shadow-layer"),
+    wallLayer: q("extrusion-wall-layer"),
+    capLayer: q("elevated-cap-layer"),
+    overlayLayer: q("overlay-layer"),
+    capUse: q("elevated-province"),
+    shadowUse: q("active-province-shadow"),
+    wallUses: Array.from(document.querySelectorAll(".extrusion-wall")),
+    blurFilter: q("cast-blur"),
+    radarGroup: q("radar-callout-group"),
+    rings: [q("radar-ring-1"), q("radar-ring-2")],
+    polyline: q("callout-polyline"),
+    labelGroup: q("callout-label-group"),
+    labelBg: q("callout-label-bg"),
+    labelText: q("callout-label-text"),
+    tooltip: null,
+    progressPill: q("scroll-progress-pill"),
+    modeBadge: q("interaction-mode-badge"),
+    phaseBanner: q("phase-status-banner"),
+    headingIntro: q("heading-intro"),
+    headingQuestion: q("heading-question"),
+    bacLieuId: BAC_LIEU_ID,
+    bacLieuName: "Bạc Liêu"
+  };
+}
+
+/** Lenis + gsap.ticker: một vòng lặp duy nhất lái cả smooth scroll và ScrollTrigger. */
+function initSmoothScroll(gsap, LenisCtor) {
+  const lenis = new LenisCtor({ lerp: 0.08, wheelMultiplier: 0.9, smoothWheel: true });
+  lenis.on("scroll", ScrollTrigger.update);
+  gsap.ticker.add((time) => lenis.raf(time * 1000));
+  gsap.ticker.lagSmoothing(0);
+  return lenis;
+}
+
+async function bootstrap() {
+  const { gsap } = window;
+  const { Lenis } = window;
+  if (!gsap || !window.ScrollTrigger) {
+    console.error("[Balitravel] Thiếu GSAP/ScrollTrigger — hiệu ứng không chạy.");
+    return;
+  }
+  gsap.registerPlugin(window.ScrollTrigger);
+
+  const refs = collectRefs();
+  if (!refs.svg || !refs.baseLayer) {
+    console.error("[Balitravel] Không tìm thấy SVG bản đồ.");
+    return;
+  }
+
+  // 1) Dựng 34 tỉnh + mảng Bạc Liêu (append sau cùng để đè lên Cà Mau) + 2 cụm đảo.
+  const { provinces, allPaths, bacLieuPath, archipelagos } = mountVietnamMap(refs.baseLayer);
+  refs.basePath = bacLieuPath;
+  refs.archipelagos = archipelagos;
+  let detailData;
+  try {
+    const response = await fetch('./data/bac-lieu-districts.json');
+    if (!response.ok) throw new Error(`District data HTTP ${response.status}`);
+    detailData = validateDetailData(await response.json());
+    bacLieuPath.setAttribute('d', detailData.silhouette.d);
+  } catch (error) { console.error('[Balitravel Phase 2] Detail unavailable:', error); }
+
+  // Khung nhìn gốc lấy từ dữ liệu sinh tự động, không hard-code trong HTML.
+  const baseView = MAP_VIEW.split(/\s+/).map(Number);
+  refs.svg.setAttribute("viewBox", MAP_VIEW);
+
+  // 2) Đo bbox Bạc Liêu ngay lúc khởi tạo (viewBox gốc chưa bị biến đổi).
+  const bacLieuBox = measureProvince(bacLieuPath);
+
+  // 3) HUD + trạng thái (progress, locked).
+  const hud = createHudBinder({ gsap, stageEl: refs.stageEl, refs });
+
+  // 4) Smooth scroll.
+  if (Lenis) initSmoothScroll(gsap, Lenis);
+
+  // 5) Hiệu ứng 1 — vẽ nét + tô màu từ Bắc vào Nam (gồm cả mảng Bạc Liêu).
+  initMapDraw(gsap, allPaths);
+
+  // 6) Hiệu ứng 2 — hover nâng nhẹ + tooltip bám chuột.
+  const hover = createHoverController({
+    gsap,
+    provinceEls: allPaths,
+    refs,
+    isHoverAllowed: () => (refs.solid?.state.journeyProgress || 0) < 0.35
+  });
+  hover.bind();
+
+  const heading = createHeadingCrossfade({ gsap, stageEl: refs.stageEl,
+    introEl: refs.headingIntro, questionEl: refs.headingQuestion, controlled: true });
+  const extrusion = createExtrusionRig({ gsap, stageEl: refs.stageEl, refs,
+    provinceEls: allPaths, bacLieuId: BAC_LIEU_ID, bacLieuBox });
+  const detail = detailData ? createDetailController({ gsap, refs, data: detailData, extrusion }) : null;
+  refs.detailPanel = detail ? document.querySelector(".detail-panel") : null;
+  refs.detailSvg = refs.detailPanel?.querySelector(".detail-svg");
+  refs.chapter = refs.detailPanel?.querySelector("#bac-lieu-chapter");
+  refs.chapter?.setAttribute('data-lenis-prevent', '');
+  let street, camera, chapterFurniture;
+  if (refs.detailPanel) {
+    refs.streetMap = document.createElement('div');
+    refs.streetMap.className = 'street-map';
+    refs.detailPanel.appendChild(refs.streetMap);
+    street = createStreetMapController({ container: refs.streetMap, onReady: () => camera?.update() });
+  }
+
+  // One reversible scroll driver synchronizes camera, headings and extrusion.
+  camera = createCameraRig({
+    gsap,
+    svg: refs.svg,
+    stageEl: refs.stageEl,
+    provinceEls: allPaths,
+    mekongIds: MEKONG_PROVINCE_IDS,
+    bacLieuBox,
+    selectionState: refs.solid.state,
+    mapProgress: mapJourneyProgress,
+    onJourney: (progress, journey) => {
+      const hadStreetMap = refs.detailPanel?.classList.contains('has-street-map');
+      const ownedChapterFocus = refs.chapter?.contains(document.activeElement)
+        || refs.streetMap?.contains(document.activeElement) || document.activeElement === refs.detailPanel;
+      const ownedDistrictFocus = refs.detailSvg?.contains(document.activeElement);
+      heading.progress(Math.max(0, Math.min(1, (progress - 0.45) / 0.2)));
+      refs.headingIntro.setAttribute("aria-hidden", String(progress >= 0.65));
+      refs.headingQuestion.setAttribute("aria-hidden", String(progress <= 0.45));
+      if (!detail?.isActive()) extrusion.update(progress);
+      if (!detail?.isActive()) detail?.update(progress, 0);
+      const chapterVisible = Boolean(refs.chapter && journey.chapterActive && journey.chapterProgress > 0 && detail?.isActive());
+      const p = journey.chapterProgress, ease = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+      if (chapterVisible && !hadStreetMap) chapterFurniture = [...refs.detailPanel.querySelectorAll('.detail-toolbar, .detail-credit')]
+        .map(el => ({ el, rect: el.getBoundingClientRect(), display: getComputedStyle(el).display }));
+      refs.stageEl.dataset.chapter = chapterVisible ? "bac-lieu" : "";
+      refs.detailPanel?.classList.toggle("has-chapter", chapterVisible);
+      refs.detailPanel?.classList.toggle('has-street-map', chapterVisible);
+      refs.chapter?.setAttribute("aria-hidden", String(!chapterVisible));
+      if (refs.chapter) { refs.chapter.hidden = !chapterVisible; refs.chapter.inert = !chapterVisible; }
+      if (refs.detailPanel) refs.detailPanel.style.overflow = chapterVisible ? 'hidden' : '';
+      chapterFurniture?.forEach(({ el, rect, display }) => Object.assign(el.style, chapterVisible ? {
+        display, position: 'fixed', left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, opacity: String(1 - ease(p / .16))
+      } : { display: '', position: '', left: '', top: '', width: '', opacity: '' }));
+      detail?.update(progress, Math.min(1, p / .36)); hud.update();
+      const reduced = detail?.diagnostics().reducedMotion;
+      street?.update(chapterVisible ? Math.max(Number.EPSILON, reduced ? 1 : (p - .52) / .48) : 0,
+        chapterVisible && p <= .52 && !reduced ? detail.diagnostics().chapterCamera : null);
+      const fade = street?.diagnostics().status === 'ready' ? (reduced ? Number(p >= .44) : ease((p - .36) / .16)) : 0;
+      if (refs.streetMap) refs.streetMap.style.opacity = String(fade);
+      if (detail?.isActive() && ((ownedChapterFocus && p <= .52) || (ownedDistrictFocus && fade === 1))) {
+        const target = chapterVisible ? refs.detailPanel : refs.detailSvg;
+        if (target === refs.detailSvg) target.style.visibility = 'visible';
+        if (target.getAttribute('tabindex') === null) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      }
+      if (refs.detailSvg) {
+        Object.assign(refs.detailSvg.style, { visibility: fade === 1 ? 'hidden' : 'visible', opacity: String(1 - fade) });
+      }
+      if (!chapterVisible && ownedChapterFocus && detail?.isActive()) refs.detailSvg?.focus({ preventScroll: true });
+      if (refs.chapter) {
+        refs.chapter.style.opacity = String(fade * ease((p - .52) / .18));
+        refs.chapter.style.visibility = p <= .52 ? 'hidden' : 'visible';
+      }
+    },
+    baseView: {
+      x: baseView[0],
+      y: baseView[1],
+      w: baseView[2],
+      h: baseView[3]
+    }
+  });
+
+  window.addEventListener("balitravel:enter-detail", () => extrusion.stopFloat());
+
+  // expose để debug + để giai đoạn 2 gắn tiếp
+  window.Balitravel = { gsap, refs, provinces, bacLieuBox, hud, camera, extrusion, detail, street };
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", bootstrap, { once: true });
+} else {
+  bootstrap();
+}

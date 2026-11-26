@@ -1,0 +1,75 @@
+{
+  "note": "Fresh verification; supersedes earlier in-session counts as stars change. SHA256 identifies fetched page, excerpt retained locally.",
+  "repositories": [
+    {
+      "repo": "greensock/gsap-skills",
+      "url": "https://github.com/greensock/gsap-skills",
+      "retrieved_at": "2026-11-17T10:30:50.912165+00:00",
+      "stars": 18594,
+      "method": "GitHub repository HTML embedded stargazerCount",
+      "evidence_excerpt": "ics\":[],\"showInsights\":true,\"canOpenStargazersAndWatchers\":false,\"stargazerCount\":18594,\"watcherCount\":53,\"forksCount\":1183,\"stargazersPath\":\"/greensock",
+      "page_sha256": "f02efd468a55bed7528cddc01a9da4bc9564f1024dbb9fe5b18502c403aac34f",
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760"
+    },
+    {
+      "repo": "ahujasid/mcp-for-blender",
+      "url": "https://github.com/ahujasid/mcp-for-blender",
+      "retrieved_at": "2026-11-17T10:30:52.538990+00:00",
+      "stars": 34740,
+      "method": "GitHub repository HTML embedded stargazerCount",
+      "evidence_excerpt": "thon\"}],\"showInsights\":true,\"canOpenStargazersAndWatchers\":false,\"stargazerCount\":34740,\"watcherCount\":216,\"forksCount\":3172,\"stargazersPath\":\"/ahujasid",
+      "page_sha256": "a65e98c399be6864f5ac793d2f442d42d6a19fef8e8de79dd9d30e8b0619a25c",
+      "commit": "b6a2ce30c14636a562b5549684d9db6fc01f29ab"
+    },
+    {
+      "repo": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills",
+      "retrieved_at": "2026-11-17T10:30:54.401502+00:00",
+      "stars": 196362,
+      "method": "GitHub repository HTML embedded stargazerCount",
+      "evidence_excerpt": "ills\"}],\"showInsights\":true,\"canOpenStargazersAndWatchers\":false,\"stargazerCount\":196362,\"watcherCount\":1200,\"forksCount\":23042,\"stargazersPath\":\"/anthro",
+      "page_sha256": "2904889fdb2cd6489d023f8938c1d9ef3ad2d60a58cd05e74108c7bed88d57fc",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba"
+    },
+    {
+      "repo": "remotion-dev/skills",
+      "url": "https://github.com/remotion-dev/skills",
+      "retrieved_at": "2026-11-17T10:30:56.708859+00:00",
+      "stars": 7392,
+      "method": "GitHub repository HTML embedded stargazerCount",
+      "evidence_excerpt": "ics\":[],\"showInsights\":true,\"canOpenStargazersAndWatchers\":false,\"stargazerCount\":7392,\"watcherCount\":27,\"forksCount\":807,\"stargazersPath\":\"/remotion-d",
+      "page_sha256": "ddc462596f1050b7694552d50eba86d7c0a6e8fb21379041260cee3200d9b6cf",
+      "commit": "3e20ac75161bc34468845df714701cc9bf6075f4"
+    },
+    {
+      "repo": "pbakaus/impeccable",
+      "url": "https://github.com/pbakaus/impeccable",
+      "retrieved_at": "2026-11-17T10:30:58.492412+00:00",
+      "stars": 111712,
+      "method": "GitHub repository HTML embedded stargazerCount",
+      "evidence_excerpt": "slop\"}],\"showInsights\":true,\"canOpenStargazersAndWatchers\":false,\"stargazerCount\":111712,\"watcherCount\":219,\"forksCount\":6671,\"stargazersPath\":\"/pbakaus/",
+      "page_sha256": "1a0f2a849ea059c5f4e8e2eb1222c45abcd536baf10a15724e5a383a676e95df",
+      "commit": "d41d9860b0094dcb68030657da63461212835aaa"
+    },
+    {
+      "repo": "Leonxlnx/taste-skill",
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "retrieved_at": "2026-11-17T10:31:00.406420+00:00",
+      "stars": 117257,
+      "method": "GitHub repository HTML embedded stargazerCount",
+      "evidence_excerpt": "sign\"}],\"showInsights\":true,\"canOpenStargazersAndWatchers\":false,\"stargazerCount\":117257,\"watcherCount\":301,\"forksCount\":7844,\"stargazersPath\":\"/Leonxlnx",
+      "page_sha256": "e07a6cc29e7779161576a799e4fc916bc0d48f0bd5db25ca2546698fbc4feef6",
+      "commit": "f6b76575f949707b4e3c37cd86cb44b0b98643e8"
+    },
+    {
+      "repo": "google-labs-code/stitch-skills",
+      "url": "https://github.com/google-labs-code/stitch-skills",
+      "retrieved_at": "2026-11-17T10:31:02.822193+00:00",
+      "stars": 9889,
+      "method": "GitHub repository HTML embedded stargazerCount",
+      "evidence_excerpt": "ics\":[],\"showInsights\":true,\"canOpenStargazersAndWatchers\":false,\"stargazerCount\":9889,\"watcherCount\":86,\"forksCount\":1288,\"stargazersPath\":\"/google-la",
+      "page_sha256": "04da68a539701d8345d36c6660ae2465805e65e3e1f7483ecb630b7ccca82ce3",
+      "commit": "0337446dadde6f8c94210444e2aa9d546126480f"
+    }
+  ]
+}

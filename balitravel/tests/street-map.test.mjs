@@ -58,7 +58,7 @@ function maplibre() {
 function setup(options = {}) {
   const el = container(), fake = maplibre();
   let loads = 0;
-  const controller = createStreetMapController({ container: el, loadLibrary: () => { loads++; return Promise.resolve(fake.library); }, ...options });
+  const controller = createStreetMapController({ container: el, loadLibrary: () => { loads++; return Promise.resolve(fake.library); }, createModelLayer: () => ({ id: 'house-model' }), ...options });
   return { ...fake, el, controller, loads: () => loads };
 }
 function close(actual, expected) { assert.ok(Math.abs(actual - expected) < 1e-8, `${actual} != ${expected}`); }
@@ -106,6 +106,44 @@ test('loads only on first positive progress and reuses the same map after hiding
   assert.equal(calls.maps.length, 1);
   assert.equal(calls.resized, 2);
 });
+
+test('preloads the actual map and first model frame at zero journey without revealing it', async () => {
+  let model;
+  const f = setup({ createModelLayer(options) { model = options; return { id: 'house-model' }; } });
+  assert.equal(typeof f.controller.preload, 'function');
+  let settled = false;
+  const warm = f.controller.preload().then(value => { settled = true; return value; });
+  await flush();
+  assert.equal(f.calls.maps.length, 1); assert.equal(f.calls.maps[0].zoom, 13);
+  assert.equal(f.calls.resized, 1); assert.equal(f.el.hidden, true); assert.equal(f.el.inert, true);
+  assert.equal(f.controller.diagnostics().progress, 0);
+  f.emit('load'); await flush();
+  assert.equal(await f.controller.whenReady(), true);
+  assert.equal(settled, false, 'map load alone must not claim a warmed 3D frame');
+  assert.equal(model.isVisible(), true); model.onReady();
+  assert.equal(await warm, true); assert.equal(model.isVisible(), false);
+  f.controller.update(.5);
+  assert.equal(f.calls.maps.length, 1); assert.equal(f.calls.layers.length, 1);
+  close(f.calls.views.at(-1).zoom, 16.375);
+});
+
+for (const failure of ['library', 'map', 'model', 'addLayer', 'dispose', 'abort']) {
+  test(`preload settles safely after ${failure} without unlocking the hidden map`, async () => {
+    let model;
+    const f = setup({ ...(failure === 'library' ? { loadLibrary: () => Promise.reject(new Error('offline')) } : {}),
+      createModelLayer(options) { model = options; if (failure === 'addLayer') throw new Error('no GPU'); return { id: 'house-model' }; } });
+    assert.equal(typeof f.controller.preload, 'function');
+    const abort = new AbortController(), warm = f.controller.preload(abort.signal);
+    await flush();
+    if (failure === 'map') f.emit('error', { error: new Error('no tiles') });
+    if (failure === 'model' || failure === 'addLayer') f.emit('load');
+    if (failure === 'model') model.onError(new Error('bad GLB'));
+    if (failure === 'dispose') f.controller.dispose();
+    if (failure === 'abort') abort.abort();
+    assert.equal(await warm, false); assert.equal(f.el.hidden, true); assert.equal(f.el.inert, true);
+    assert.equal(f.controller.diagnostics().progress, 0);
+  });
+}
 
 test('zooms straight into the house from its first frame and reverses without center drift', async () => {
   const fixture = setup();
@@ -227,24 +265,38 @@ test('uses the local vector style, bounded pixel/cache settings and no interacti
   assert.deepEqual(options.canvasContextAttributes, { antialias: true });
 });
 
-test('anchors the existing lightweight house reconstruction at the map coordinate', async () => {
+test('anchors a simple accessible marker at the house map coordinate', async () => {
   const fixture = setup();
   fixture.el.ownerDocument.defaultView.devicePixelRatio = 1;
   await activate(fixture, 1);
   const { calls } = fixture;
-  assert.equal(calls.maps[0].style, 'assets/street-map-style.json');
+  assert.equal(calls.maps[0].style, 'https://tiles.openfreemap.org/styles/liberty');
   assert.equal(calls.maps[0].pixelRatio, 1);
   assert.equal(calls.markers.length, 1);
   assert.deepEqual(calls.markers[0].position, [105.72370, 9.28409]);
   const marker = calls.markers[0].options.element;
+  assert.equal(marker.className, 'street-map__marker');
   assert.equal(marker.getAttribute('role'), 'img');
   assert.match(marker.getAttribute('aria-label'), /House.*Bạc Liêu/);
   assert.equal(calls.markers[0].options.anchor, 'bottom');
-  const image = marker.querySelector('img');
-  assert.ok(image, 'the house must be on the map, not inside the story');
-  assert.equal(image.getAttribute('src'), 'assets/house-prince-2.5d.webp');
-  assert.equal(image.getAttribute('loading'), 'eager');
-  assert.match(image.getAttribute('srcset'), /480w/);
+  assert.equal(marker.querySelector('img'), null);
+  assert.equal(calls.maps[0].container.getAttribute('aria-label'), 'Street map of Bạc Liêu');
+});
+
+test('default map preloads without a 3D house layer or house illustration', async () => {
+  const fixture = setup({ createModelLayer: undefined });
+  const warm = fixture.controller.preload();
+  await flush();
+  fixture.emit('load');
+  assert.equal(await warm, true);
+  assert.equal(fixture.calls.layers.length, 0);
+  assert.equal(fixture.controller.diagnostics().model, null);
+  fixture.controller.update(1);
+  const marker = fixture.calls.markers[0].options.element;
+  assert.equal(marker.hidden, false);
+  assert.equal(marker.querySelector('img'), null);
+  assert.doesNotMatch(source, /house-illustration/);
+  assert.equal(await fixture.controller.preload(), true);
 });
 
 test('shows English fallback for rejected or invalid library without claiming readiness', async () => {

@@ -71,6 +71,22 @@
   --font-mono: "SFMono-Regular", Consolas, monospace;
 }
 
+/* Keep real layout and WebGL rendering available behind the opening curtain. */
+html.is-loading { overflow: hidden; }
+.is-loading .skip-link { visibility: hidden; }
+.is-loading .detail-panel[hidden] { display: grid; opacity: 0; pointer-events: none; }
+.is-loading .street-map[hidden] { display: block; }
+.loading-screen { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; padding: 24px; background: var(--bg-paper); color: var(--cap-fill); text-align: center; }
+.loading-screen[hidden] { display: none; }
+.loading-screen__content { display: flex; flex-direction: column; align-items: center; }
+.loading-screen__eyebrow { font: 10px/1.5 var(--font-body); letter-spacing: .3em; padding-left: .3em; }
+.loading-screen__title { margin: 14px 0 28px; font: italic 400 clamp(48px, 8vw, 68px)/1.15 var(--font-display); }
+.loading-screen__line { display: block; width: 96px; height: 1px; overflow: hidden; background: #DCD7CB; }
+.loading-screen__line::after { content: ''; display: block; width: 36px; height: 100%; background: var(--cap-fill); animation: loading-tide 1.5s ease-in-out infinite; }
+.loading-screen__caption { margin: 18px 0 0; color: var(--ink-muted); font: 12px/1.5 var(--font-body); letter-spacing: .04em; }
+@keyframes loading-tide { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(60px); } }
+@media (prefers-reduced-motion: reduce) { .loading-screen__line::after { animation: none; transform: translateX(30px); } }
+
 /* The existing scroll driver reveals a viewport-sized detail surface. */
 .map-stage { position: relative; }
 .detail-panel { position: fixed; inset: 0; z-index: 5; background: var(--bg-paper); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding: 28px clamp(20px, 5vw, 72px) 20px; }
@@ -96,8 +112,7 @@
 .has-street-map .street-map { right: var(--chapter-rail, 0px); }
 .street-map .maplibregl-ctrl-attrib { font: 10px/1.5 var(--font-body); color: var(--ink-muted); background: var(--bg-paper); }
 .street-map .maplibregl-ctrl-attrib a { color: var(--cap-fill); }
-.street-map__house { width: clamp(180px, 22vw, 260px); aspect-ratio: 1200 / 760; pointer-events: none; }
-.street-map__house::after { content: ''; position: absolute; bottom: -4px; left: calc(50% - 4px); width: 8px; height: 8px; border: 2px solid var(--bg-paper); border-radius: 50%; background: var(--cap-fill); }
+.street-map__marker { width: 8px; height: 8px; border: 2px solid var(--bg-paper); border-radius: 50%; background: var(--cap-fill); pointer-events: none; }
 @media (max-width: 1024px) {
   #scroll-stage[data-chapter="bac-lieu"] .street-map { bottom: auto; height: 52svh; min-height: 0; }
 }
@@ -419,6 +434,11 @@ body {
 .province:focus-visible {
   fill: #CEC8BA;
   outline: none;
+}
+
+.province:focus-visible {
+  stroke: var(--cap-fill);
+  stroke-width: 2.5px;
 }
 
 .islet {

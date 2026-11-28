@@ -3,13 +3,21 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="balitravel-build" content="20261126-house-3d" />
+  <meta name="balitravel-build" content="20261128-liberty-no-house-image" />
 <title>Bạc Liêu — Where music meets the sea</title>
 <meta name="description" content="Explore Vietnam’s 34 provinces on a journey south, from Hà Giang to Cà Mau. Discover the landscapes and musical heritage of Bạc Liêu, now part of Cà Mau." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23134E5E'/%3E%3Cpath d='M16 7l6 9-6 9-6-9z' fill='%23E2B86B'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./styles.css?v=20261126-house-anchor" />
+  <link rel="stylesheet" href="./styles.css?v=20261128-liberty-no-house-image" />
 </head>
 <body>
+<section id="loading-screen" class="loading-screen" role="status" aria-live="polite" aria-atomic="true" hidden>
+  <div class="loading-screen__content">
+    <span class="loading-screen__eyebrow">VIETNAM</span>
+    <p class="loading-screen__title">Bạc Liêu</p>
+    <span class="loading-screen__line" aria-hidden="true"></span>
+    <p class="loading-screen__caption">Preparing your journey</p>
+  </div>
+</section>
 <a class="skip-link" href="#narrative">Skip to the story</a>
 
 <div id="scroll-stage">
@@ -51,8 +59,8 @@
     </aside>
 
     <section class="map-stage" aria-label="Vietnam’s 34 provinces after the 2025 merger">
-      <svg id="vietnam-map" viewBox="0 0 1000 1600" role="img"
-           aria-label="Vietnam’s 34 provinces after the 2025 merger, with Hoàng Sa and Trường Sa. Scroll to explore Bạc Liêu, now part of Cà Mau."
+      <svg id="vietnam-map" viewBox="0 0 1000 1600" role="group"
+           aria-label="Vietnam’s 34 provinces after the 2025 merger, with Hoàng Sa and Trường Sa. Use arrow keys to browse province names. Scroll to explore Bạc Liêu, now part of Cà Mau."
            preserveAspectRatio="xMidYMid meet">
         <!-- Không dùng <title>/<desc> trong SVG: trình duyệt sẽ hiện tooltip tên đối
              tượng khi rê chuột (yêu cầu 2026-11-15 là không hiện tên). -->
@@ -111,10 +119,30 @@
 
 <!-- Không có tooltip tên đối tượng: rê/chọn vào bản đồ chỉ phản hồi bằng hình khối. -->
 
+<script id="loading-boot">
+(() => {
+  const root = document.documentElement, screen = document.getElementById('loading-screen');
+  const stage = document.getElementById('scroll-stage'), wasInert = stage.inert;
+  let released = false, minimumReady = false, workReady = false, resolveFinished;
+  const finished = new Promise(resolve => { resolveFinished = resolve; });
+  root.classList.add('is-loading'); screen.hidden = false; stage.inert = true;
+  const finish = () => {
+    if (released) return;
+    released = true; clearTimeout(minimumTimer); clearTimeout(deadline);
+    screen.hidden = true; stage.inert = wasInert; root.classList.remove('is-loading'); resolveFinished();
+  };
+  const minimumTimer = setTimeout(() => { minimumReady = true; if (workReady) finish(); }, 500);
+  const deadline = setTimeout(finish, 8000);
+  window.BalitravelLoading = { ready(work) {
+    Promise.resolve(work).catch(() => {}).then(() => { workReady = true; if (minimumReady) finish(); });
+    return finished;
+  } };
+})();
+</script>
 <script src="./vendor/gsap.min.js?v=20261116-scroll5"></script>
 <script src="./vendor/ScrollTrigger.min.js?v=20261116-scroll5"></script>
 <script src="./vendor/lenis.min.js?v=20261116-scroll5"></script>
-  <script type="module" src="./src/main.js?v=20261126-house-3d"></script>
+  <script type="module" src="./src/main.js?v=20261128-liberty-no-house-image"></script>
   <script type="module" src="./src/debug-panel.js?v=20261116-scroll5"></script>
   <script type="module" src="./src/layout-editor.js?v=20261116-editor12"></script>
 </body>

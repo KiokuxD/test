@@ -1,6 +1,3 @@
-import { mountHouseIllustration } from './house-illustration.js';
-import { createHouseModelLayer } from './house-model.js';
-
 let libraryPromise;
 
 function defaultLoader() {
@@ -29,15 +26,15 @@ function defaultLoader() {
 
 /** Scroll owns scheduling. whenReady() waits for MapLibre's real load event. */
 export function createStreetMapController({
-  container, loadLibrary = defaultLoader, styleUrl = 'assets/street-map-style.json',
-  createModelLayer = createHouseModelLayer, onReady = () => {}
+  container, loadLibrary = defaultLoader, styleUrl = 'https://tiles.openfreemap.org/styles/liberty',
+  createModelLayer = null, onReady = () => {}
 }) {
   const doc = container.ownerDocument, view = doc.defaultView || globalThis.window;
   // MapLibre owns an initially empty child; the loading/error status stays outside it.
   const canvas = doc.createElement('div');
   canvas.className = 'street-map__canvas';
   canvas.setAttribute('role', 'region');
-  canvas.setAttribute('aria-label', 'Street map of Bạc Liêu with an architectural reconstruction of the House of the Prince of Bạc Liêu');
+  canvas.setAttribute('aria-label', 'Street map of Bạc Liêu');
   Object.assign(canvas.style, { position: 'absolute', inset: '0', width: '100%', height: '100%' });
   const message = doc.createElement('p');
   message.setAttribute('role', 'status');
@@ -54,6 +51,7 @@ export function createStreetMapController({
   let state = 'idle', error = null, camera = null, viewUpdates = 0;
   let modelLayer, fallbackImage;
   let registeredCamera;
+  let preloading = false, preloadPromise, resolvePreload, preloadSignal;
   const failedTiles = new Set();
   let resolveDisposed;
   const disposedPromise = new Promise(resolve => { resolveDisposed = resolve; });
@@ -69,8 +67,14 @@ export function createStreetMapController({
     resolveReady?.(value);
     resolveReady = undefined;
   }
+  function settlePreload(value) {
+    preloading = false;
+    preloadSignal?.removeEventListener('abort', cancelPreload);
+    resolvePreload?.(value); resolvePreload = undefined;
+  }
+  function cancelPreload() { settlePreload(false); }
   function resize() {
-    if (!disposed && map && progress > 0) map.resize();
+    if (!disposed && map && (progress > 0 || preloading)) map.resize();
   }
   function clearMap() {
     view?.removeEventListener('resize', resize);
@@ -91,6 +95,7 @@ export function createStreetMapController({
     clearMap();
     showStatus('error', 'Street map unavailable. Please check your connection and reload.');
     settleReady(false);
+    settlePreload(false);
     return false;
   }
   function onMapError(event) {
@@ -99,6 +104,7 @@ export function createStreetMapController({
     error = String(event?.error?.message || 'Map data unavailable');
     showStatus('error', 'Street map data unavailable. Please check your connection and reload.');
     settleReady(false);
+    settlePreload(false);
   }
   function onIdle() {
     // MapLibre 5 counts errored tiles as settled in areTilesLoaded().
@@ -133,14 +139,14 @@ export function createStreetMapController({
     loaded = true;
     try {
       setCamera(true);
-      if (!modelLayer) {
+      if (createModelLayer && !modelLayer) {
         try {
-          modelLayer = createModelLayer({ library, isVisible: () => !container.hidden && !disposed,
-            onReady: () => { if (!disposed && fallbackImage) fallbackImage.hidden = true; },
-            onError: () => { if (!disposed && fallbackImage) fallbackImage.hidden = false; } });
+          modelLayer = createModelLayer({ library, isVisible: () => !disposed && (preloading || !container.hidden),
+            onReady: () => { if (!disposed && fallbackImage) fallbackImage.hidden = true; settlePreload(true); },
+            onError: () => { if (!disposed && fallbackImage) fallbackImage.hidden = false; settlePreload(false); } });
           map.addLayer(modelLayer);
-        } catch { modelLayer?.onRemove?.(); }
-      }
+        } catch { modelLayer?.onRemove?.(); settlePreload(false); }
+      } else if (!createModelLayer) settlePreload(true);
       error = null;
       failedTiles.clear();
       showStatus('ready');
@@ -149,7 +155,7 @@ export function createStreetMapController({
     } catch (reason) { fail(reason); }
   }
   function initialize() {
-    if (disposed || !progress || map || !library || state === 'error') return Boolean(map);
+    if (disposed || (!progress && !preloading) || map || !library || state === 'error') return Boolean(map);
     showStatus('loading', 'Loading street map…');
     readyPromise = new Promise(resolve => { resolveReady = resolve; });
     const t = progress * progress * (3 - 2 * progress);
@@ -166,14 +172,10 @@ export function createStreetMapController({
     map.on('idle', onIdle);
     map.on('webglcontextrestored', onContextRestored);
     const dot = doc.createElement('div');
-    dot.className = 'street-map__marker street-map__house';
+    dot.className = 'street-map__marker';
     fallbackImage = dot;
     dot.setAttribute('role', 'img');
     dot.setAttribute('aria-label', 'House of the Prince of Bạc Liêu');
-    const image = mountHouseIllustration(dot);
-    image.setAttribute('loading', 'eager');
-    image.setAttribute('fetchpriority', 'auto');
-    image.setAttribute('sizes', '(max-width: 700px) 180px, 260px');
     marker = new library.Marker({ element: dot, anchor: 'bottom' });
     marker.setLngLat([105.72370, 9.28409]).addTo(map);
     view?.addEventListener('resize', resize);
@@ -195,6 +197,20 @@ export function createStreetMapController({
     } catch (reason) { pending = Promise.resolve(fail(reason)); }
   }
   return {
+    preload(signal) {
+      if (disposed || signal?.aborted) return Promise.resolve(false);
+      if (preloadPromise) return preloadPromise;
+      preloading = true; preloadSignal = signal;
+      preloadPromise = new Promise(resolve => { resolvePreload = resolve; });
+      signal?.addEventListener('abort', cancelPreload, { once: true });
+      if (!pending) startLoading();
+      else try {
+        initialize();
+        if (state === 'error' || modelLayer?.diagnostics?.().status === 'fallback') settlePreload(false);
+        else if (modelLayer?.diagnostics?.().status === 'ready') settlePreload(true);
+      } catch (reason) { fail(reason); }
+      return preloadPromise;
+    },
     update(value, registration = null) {
       if (disposed) return false;
       if (typeof value !== 'number' || !Number.isFinite(value) || value < 0 || value > 1) {
@@ -222,7 +238,7 @@ export function createStreetMapController({
       return Promise.race([readiness, disposedPromise]);
     },
     diagnostics() {
-      return { progress, status: state, initialized: Boolean(map), loaded, disposed,
+      return { progress, status: state, initialized: Boolean(map), loaded, disposed, preloading,
         camera: camera ? { ...camera } : null, viewUpdates, error,
         model: modelLayer?.diagnostics?.() || null };
     },
@@ -235,6 +251,7 @@ export function createStreetMapController({
       container.inert = true;
       showStatus('disposed');
       settleReady(false);
+      settlePreload(false);
       resolveDisposed(false);
       canvas.remove();
       message.remove();

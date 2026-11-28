@@ -16,11 +16,81 @@ export function createDetailController({ gsap, refs, data, extrusion }) {
   const points = parseRings(data.silhouette.d).flat();
   const bounds = { x: Math.min(...points.map(p => p[0])), y: Math.min(...points.map(p => p[1])),
     right: Math.max(...points.map(p => p[0])), bottom: Math.max(...points.map(p => p[1])) };
-  let registration, houseMarker, layoutProgress = 0, chapterProgress = 0, announced = false, sourceFocusOwned = false;
+  let registration, houseMarker, layoutProgress = 0, chapterProgress = 0, announced = false;
   let regionalScreen, chapterCamera;
-  let sourceTabindexAdded = false, hostTabindexAdded = false, focusingSource = false;
-  const externalSourceFocus = () => { if (!focusingSource) sourceFocusOwned = false; };
-  refs.svg.addEventListener('focus', externalSourceFocus);
+  let sourceTabindexAdded = false, hostTabindexAdded = false, overviewAccess = null, parkedSourceFocus = null, overviewObserver;
+  const focusableSelector = '[tabindex], a[href], area[href], button, input, select, textarea, iframe, object, embed, [contenteditable], audio[controls], video[controls], [focusable="true"]';
+  const overviewMutationOptions = { subtree: true, childList: true, attributes: true,
+    attributeFilter: ['tabindex', 'href', 'contenteditable', 'controls', 'focusable', 'data-province-tabindex'] };
+  function visibleFocusTarget(target) {
+    for (let node = target; node; node = node.parentElement) {
+      const style = window.getComputedStyle?.(node) || node.style;
+      if (node.hidden || node.inert || node.getAttribute('hidden') !== null || node.getAttribute('inert') !== null ||
+          node.getAttribute('aria-hidden') === 'true' || style.display === 'none' || style.visibility === 'hidden' ||
+          style.visibility === 'collapse' || (style.opacity !== '' && Number(style.opacity) === 0)) return false;
+    }
+    return true;
+  }
+  function suppressOverviewMutations(records) {
+    if (!overviewAccess || !records.length) return;
+    overviewObserver.disconnect(); // Our writes must not become another controller's desired tabindex.
+    const targets = new Set(), desired = new Map();
+    for (const record of records) {
+      if (record.type === 'attributes') {
+        const el = record.target;
+        if (!refs.svg.contains(el)) continue;
+        if (el === refs.svg || el.matches(focusableSelector) || overviewAccess.some(item => item.el === el)) targets.add(el);
+        if (record.attributeName === 'tabindex') desired.set(el, el.getAttribute('tabindex'));
+      } else for (const el of record.addedNodes) {
+        if (el.nodeType !== 1 || !refs.svg.contains(el)) continue;
+        if (el.matches(focusableSelector)) targets.add(el);
+        el.querySelectorAll(focusableSelector).forEach(child => targets.add(child));
+      }
+    }
+    targets.forEach(el => {
+      let item = overviewAccess.find(item => item.el === el && item.key === 'tabindex');
+      if (!item) { item = { el, key: 'tabindex', before: el.getAttribute('tabindex'), value: '-1', roving: el.getAttribute('data-province-tabindex') }; overviewAccess.push(item); }
+      if (desired.has(el)) item.desired = desired.get(el);
+      el.setAttribute('tabindex', '-1');
+    });
+    overviewObserver.observe(refs.svg, overviewMutationOptions);
+  }
+  function setOverviewHidden(hidden) {
+    if (overviewObserver) suppressOverviewMutations(overviewObserver.takeRecords());
+    if (hidden === Boolean(overviewAccess)) return;
+    if (hidden) {
+      const focusables = [refs.svg, ...refs.svg.querySelectorAll(focusableSelector)];
+      overviewAccess = focusables.map(el => ({ el, key: 'tabindex', before: el.getAttribute('tabindex'), value: '-1',
+        roving: el === refs.svg ? null : el.getAttribute('data-province-tabindex') }));
+      overviewAccess.push({ el: refs.svg, key: 'aria-hidden', before: refs.svg.getAttribute('aria-hidden'), value: 'true' });
+      if (refs.svg.contains(document.activeElement) && visibleFocusTarget(host)) {
+        parkedSourceFocus = document.activeElement;
+        if (host.getAttribute('tabindex') === null) { host.setAttribute('tabindex', '-1'); hostTabindexAdded = true; }
+        host.focus({ preventScroll: true });
+      }
+      overviewAccess.forEach(({ el, key, value }) => el.setAttribute(key, value));
+      const observer = new MutationObserver(records => { if (overviewObserver === observer) suppressOverviewMutations(records); });
+      overviewObserver = observer; observer.observe(refs.svg, overviewMutationOptions);
+      return;
+    }
+    overviewObserver.disconnect(); overviewObserver = null;
+    const previous = overviewAccess; overviewAccess = null;
+    previous.forEach(item => {
+      let { before } = item;
+      const { el, key, value, roving } = item;
+      if (el.getAttribute(key) !== value) return;
+      if ('desired' in item) before = item.desired;
+      if (key === 'tabindex' && el !== refs.svg) {
+        const current = el.getAttribute('data-province-tabindex');
+        if (current !== null) before = current;
+        else if (roving !== null && !('desired' in item)) return; // Do not revive an unbound roving entry.
+      }
+      if (before === null) el.removeAttribute(key); else el.setAttribute(key, before);
+    });
+    const focus = parkedSourceFocus; parkedSourceFocus = null;
+    if (focus && !(disposed && sourceTabindexAdded && focus === refs.svg) && document.activeElement === host &&
+        refs.svg.contains(focus) && visibleFocusTarget(focus)) focus.focus({ preventScroll: true });
+  }
   function clearRenderer() {
     const old = renderer; renderer = null; houseMarker = null; old?.dispose(); svg.replaceChildren();
   }
@@ -88,16 +158,18 @@ export function createDetailController({ gsap, refs, data, extrusion }) {
     if (dot) { dot.setAttribute('cx', poi.x); dot.setAttribute('cy', poi.y); dot.setAttribute('r', String(6 / screenScale)); dot.setAttribute('stroke-width', String(2 / screenScale)); }
     return registration;
   }
-  function finishOut() {
-    const hadFocus = panel.contains(document.activeElement);
+  function finishOut(hadFocus = panel.contains(document.activeElement)) {
     state = { ...state, phase: 'PHASE_1_OVERVIEW' };
     renderer?.setActive(null);
-    refs.svg.style.opacity = ''; refs.svg.removeAttribute('aria-hidden');
+    refs.svg.style.opacity = ''; setOverviewHidden(false);
     if (hadFocus) {
-      if (refs.svg.getAttribute('tabindex') === null) { refs.svg.setAttribute('tabindex', '-1'); sourceTabindexAdded = true; }
-      focusingSource = true;
-      try { refs.svg.focus({ preventScroll: true }); } finally { focusingSource = false; }
-      sourceFocusOwned = true;
+      const sourceVisible = visibleFocusTarget(refs.svg);
+      const target = sourceVisible ? refs.svg : host;
+      if (target.getAttribute('tabindex') === null) {
+        target.setAttribute('tabindex', '-1');
+        if (sourceVisible) sourceTabindexAdded = true; else hostTabindexAdded = true;
+      }
+      if (visibleFocusTarget(target)) target.focus({ preventScroll: true });
     }
     panel.hidden = true; panel.inert = true; host.classList.remove('has-detail');
     panel.style.opacity = '0';
@@ -111,9 +183,10 @@ export function createDetailController({ gsap, refs, data, extrusion }) {
     }
   }
   function rollback(error) {
+    const hadFocus = panel.contains(document.activeElement);
     clearRenderer();
     state = { ...state, phase: 'PHASE_1_OVERVIEW', generation: state.generation + 1 };
-    finishOut();
+    finishOut(hadFocus);
     if (error) console.error('[Balitravel Phase 2]', error);
   }
   function update(progress, nextChapterProgress = 0) {
@@ -135,18 +208,16 @@ export function createDetailController({ gsap, refs, data, extrusion }) {
       renderer ||= mountDetailMap({ svg, data, gsap, reducedMotion: state.reducedMotion });
       registration = align();
     } catch (error) { rollback(error); return false; }
-    panel.style.opacity = String(opacity); refs.svg.style.opacity = String(1 - opacity);
+    panel.style.opacity = String(opacity);
+    if (opacity === 1) setOverviewHidden(true);
+    refs.svg.style.opacity = String(1 - opacity);
+    if (opacity !== 1) setOverviewHidden(false);
     if (progress < 0.98 && panel.contains(document.activeElement)) {
       const tabindex = host.getAttribute('tabindex');
       if (tabindex === null) { host.setAttribute('tabindex', '-1'); hostTabindexAdded = true; }
       host.focus({ preventScroll: true });
     }
     panel.inert = progress < 0.98;
-    if (opacity === 1 && document.activeElement === refs.svg && sourceFocusOwned) {
-      if (host.getAttribute('tabindex') === null) { host.setAttribute('tabindex', '-1'); hostTabindexAdded = true; }
-      host.focus({ preventScroll: true }); sourceFocusOwned = false;
-    }
-    if (opacity === 1) refs.svg.setAttribute('aria-hidden', 'true'); else refs.svg.removeAttribute('aria-hidden');
     if (panel.inert) renderer.setActive(null);
     if (entering) {
       announced = true;
@@ -166,6 +237,7 @@ export function createDetailController({ gsap, refs, data, extrusion }) {
     if (panel.hidden) return;
     update(state.progress, chapterProgress);
     const focusWasReset = document.activeElement === null || document.activeElement === document.body;
+    if (focusedDistrictId && focusWasReset && panel.hidden) { finishOut(true); return; }
     if (focusedDistrictId && focusWasReset && !panel.hidden && !panel.inert) {
       const district = Array.from(svg.querySelectorAll('[data-district-id]'))
         .find(el => el.getAttribute('data-district-id') === focusedDistrictId);
@@ -175,9 +247,13 @@ export function createDetailController({ gsap, refs, data, extrusion }) {
   window.addEventListener('resize', resize);
   motion.addEventListener('change', motionChange);
   return { update, isActive: () => suspended,
+    preload() {
+      if (disposed) return false;
+      try { renderer ||= mountDetailMap({ svg, data, gsap, reducedMotion: state.reducedMotion }); registration = align(); return true; }
+      catch { clearRenderer(); return false; }
+    },
     diagnostics: () => ({ ...state, registrationMaxError: registration?.maxError ?? null, layoutProgress, chapterCamera, ...renderer?.diagnostics() }),
     dispose() { if (disposed) return; disposed = true; finishOut();
-      refs.svg.removeEventListener('focus', externalSourceFocus);
       if (sourceTabindexAdded && document.activeElement !== refs.svg && refs.svg.getAttribute('tabindex') === '-1') refs.svg.removeAttribute('tabindex');
       if (hostTabindexAdded && document.activeElement !== host && host.getAttribute('tabindex') === '-1') host.removeAttribute('tabindex');
       cancelAnimationFrame(resizeFrame); clearRenderer(); window.removeEventListener('resize', resize); motion.removeEventListener('change', motionChange); panel.remove(); } };

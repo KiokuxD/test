@@ -18,6 +18,8 @@ const CRATER_FILL = "#C4C0B4";     // Hố trũng tại vị trí gốc
 const WALL_FILL = "#BC805D";       // Vách cam đất tối hơn để giữ chiều sâu
 const SHADOW_FILL = "rgba(15, 23, 42, 0.22)";
 
+const motionPreference = () => typeof window === "undefined" ? null : window.matchMedia?.("(prefers-reduced-motion: reduce)");
+
 // Pulse changes extrusion height; the geometry's base translation stays zero.
 export function extrusionTransform(state, cx, cy) {
   return { cx, cy, lift: state.lift + state.bob, scale: state.scale, bob: 0 };
@@ -55,6 +57,17 @@ export function setProvincePaint(el, fillVar, strokeVar) {
 export function initMapDraw(gsap, provinceEls, options = {}) {
   const { duration = 1.1, stagger = 0.015, onComplete } = options;
   const ordered = sortNorthToSouth(provinceEls);
+  const motion = motionPreference();
+  let tween, complete = false;
+  const finish = () => {
+    if (complete) return;
+    complete = true; motion?.removeEventListener?.("change", motionChange);
+    ordered.forEach(path => { path.style.strokeDasharray = ""; path.style.strokeDashoffset = ""; path.style.fillOpacity = "1"; });
+    if (typeof onComplete === "function") onComplete();
+  };
+  const motionChange = () => { if (motion.matches) { tween?.kill(); finish(); } };
+  if (motion?.matches) { finish(); return null; }
+  motion?.addEventListener?.("change", motionChange);
 
   ordered.forEach((path) => {
     const len = path.getTotalLength();
@@ -63,20 +76,15 @@ export function initMapDraw(gsap, provinceEls, options = {}) {
     path.style.fillOpacity = "0";
   });
 
-  return gsap.to(ordered, {
+  return (tween = gsap.to(ordered, {
     strokeDashoffset: 0,
     fillOpacity: 1,
     duration,
     stagger,
     ease: "power2.out",
-    onComplete: () => {
-      ordered.forEach((path) => {
-        path.style.strokeDasharray = "";
-        path.style.strokeDashoffset = "";
-      });
-      if (typeof onComplete === "function") onComplete();
-    }
-  });
+    onComplete: finish,
+    onInterrupt: () => motion?.removeEventListener?.("change", motionChange)
+  }));
 }
 
 /**
@@ -166,27 +174,74 @@ function solidRenderer(refs) {
 
 export function createHoverController({ gsap, provinceEls, refs, isHoverAllowed }) {
   const solid = solidRenderer(refs), state = solid.state;
+  const motion = motionPreference(), owned = new Map();
   let hovered = null, bound = false;
-  function handleLeave() {
+  const hidden = () => refs.svg.inert || refs.svg.hidden || refs.svg.getAttribute("aria-hidden") === "true";
+  const allowed = () => !hidden() && isHoverAllowed() && !state.locked;
+  function own(el, key, value) {
+    if (!owned.has(el)) owned.set(el, new Map());
+    const attrs = owned.get(el);
+    if (!attrs.has(key)) attrs.set(key, { before: el.getAttribute(key) });
+    attrs.get(key).value = value; el.setAttribute(key, value);
+  }
+  function rove(path) {
+    provinceEls.forEach(p => {
+      const value = p === path ? "0" : "-1";
+      own(p, "data-province-tabindex", value);
+      own(p, "tabindex", hidden() ? "-1" : value);
+    });
+  }
+  function handleLeave(event) {
     if (!hovered) return;
+    if (event?.type === "mouseleave" && allowed() && provinceEls.includes(document.activeElement)) {
+      handleEnter({ currentTarget: document.activeElement }); return;
+    }
     hovered = null;
     if (state.locked) return;
     gsap.killTweensOf(state); state.label = false;
-    gsap.to(state, { lift: 0, scale: 1, duration: 0.25, onUpdate: solid.render });
+    if (motion?.matches) { state.lift = 0; state.scale = 1; solid.render(); }
+    else gsap.to(state, { lift: 0, scale: 1, duration: 0.25, onUpdate: solid.render });
   }
   function handleEnter(event) {
-    if (!isHoverAllowed() || state.locked || hovered === event.currentTarget) return;
+    if (!allowed() || (hovered === event.currentTarget && state.path === event.currentTarget && state.label)) return;
     hovered = event.currentTarget; gsap.killTweensOf(state);
     state.label = true; state.bob = 0; solid.select(hovered);
-    gsap.to(state, { lift: 10, scale: 1.025, duration: 0.3, ease: "power2.out", onUpdate: solid.render });
+    if (motion?.matches) { state.lift = 10; state.scale = 1.025; solid.render(); }
+    else gsap.to(state, { lift: 10, scale: 1.025, duration: 0.3, ease: "power2.out", onUpdate: solid.render });
   }
+  function handleFocus(event) { if (allowed()) { rove(event.currentTarget); handleEnter(event); } }
+  function handleKey(event) {
+    if (!allowed()) return;
+    const index = provinceEls.indexOf(event.currentTarget);
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+    if (event.key === "Escape") { event.preventDefault(); handleLeave(); return; }
+    if (!step && event.key !== "Home" && event.key !== "End") return;
+    event.preventDefault();
+    const next = provinceEls[event.key === "Home" ? 0 : event.key === "End" ? provinceEls.length - 1 : (index + step + provinceEls.length) % provinceEls.length];
+    rove(next); next.focus({ preventScroll: true }); handleEnter({ currentTarget: next });
+  }
+  function motionChange() {
+    if (!motion.matches || state.locked) return;
+    if (!allowed()) { hovered = null; state.label = false; }
+    gsap.killTweensOf(state, "lift,scale"); state.bob = 0;
+    state.lift = hovered ? 10 : 0; state.scale = hovered ? 1.025 : 1; solid.render();
+  }
+  const handlers = { mouseenter: handleEnter, mouseleave: handleLeave, focus: handleFocus, blur: handleLeave, keydown: handleKey };
   function bind() {
     if (bound) return; bound = true;
-    provinceEls.forEach((p) => { p.addEventListener("mouseenter", handleEnter); p.addEventListener("mouseleave", handleLeave); });
+    provinceEls.forEach(p => {
+      own(p, "role", "img"); own(p, "aria-label", p.getAttribute("aria-label") || p.dataset.name || p.id);
+      Object.entries(handlers).forEach(([type, fn]) => p.addEventListener(type, fn));
+    });
+    rove(provinceEls[0]); motion?.addEventListener?.("change", motionChange);
   }
   function unbind() {
     if (!bound) return; bound = false; handleLeave();
-    provinceEls.forEach((p) => { p.removeEventListener("mouseenter", handleEnter); p.removeEventListener("mouseleave", handleLeave); });
+    provinceEls.forEach(p => Object.entries(handlers).forEach(([type, fn]) => p.removeEventListener(type, fn)));
+    motion?.removeEventListener?.("change", motionChange);
+    owned.forEach((attrs, el) => attrs.forEach(({ before, value }, key) => {
+      if (el.getAttribute(key) === value) { if (before === null) el.removeAttribute(key); else el.setAttribute(key, before); }
+    })); owned.clear();
   }
   return { bind, unbind };
 }
@@ -240,6 +295,7 @@ export function createCameraRig({
   scrub = 1.2
 }) {
   const view = { ...baseView };
+  const motion = motionPreference();
 
   const ratio = baseView.w / baseView.h;
   const target = { ...baseView }, driver = { progress: 0 };
@@ -249,17 +305,22 @@ export function createCameraRig({
   }
 
   const writeViewBox = () => {
-    svg.setAttribute("viewBox", `${view.x} ${view.y} ${view.w} ${view.h}`);
+    const value = `${view.x} ${view.y} ${view.w} ${view.h}`;
+    if (!motion?.matches || svg.getAttribute?.("viewBox") !== value) svg.setAttribute("viewBox", value);
   };
 
   setTarget(bacLieuBox);
   const update = () => {
     const master = Math.max(0, Math.min(1, driver.progress)), journey = mapProgress(master, stageEl, window.innerHeight);
-    const p = journey.phaseProgress, zoomProgress = Math.min(1, p / 0.8);
+    // Static opening milestones also seek the existing heading timeline without spatial scrubbing.
+    // Master/chapter mapping and detail's own reduced-motion policy stay unchanged.
+    const phase = journey.phaseProgress;
+    const p = motion?.matches && phase >= 0.45 && phase < 0.8 ? (phase >= 0.65 ? 0.65 : 0.45) : phase;
+    const zoomProgress = motion?.matches ? Number(p >= 0.45) : Math.min(1, p / 0.8);
     selectionState.journeyProgress = p;
     for (const key of ["x", "y", "w", "h"]) view[key] = baseView[key] + (target[key] - baseView[key]) * zoomProgress;
     writeViewBox();
-    const dim = Math.max(0, Math.min(1, (p - 0.2) / 0.35));
+    const dim = motion?.matches ? Number(p >= 0.45) : Math.max(0, Math.min(1, (p - 0.2) / 0.35));
     provinceEls.forEach(path => { path.style.fillOpacity = String(1 - dim * (path.id === "VN-55" ? 0 : mekongIds.has(path.id) ? 0.1 : 0.78)); });
     onJourney(p, journey, master);
   };
@@ -270,6 +331,7 @@ export function createCameraRig({
     onUpdate: update,
     scrollTrigger: { trigger: stageEl, start: panWindow.start, end: panWindow.end, scrub }
   });
+  motion?.addEventListener?.("change", update);
 
   return { panTween, dimTimeline: null, view, target, writeViewBox, setTarget, update, progress: () => driver.progress };
 }
@@ -340,33 +402,40 @@ export function createHeadingCrossfade({ gsap, stageEl, introEl, questionEl, scr
  */
 export function createExtrusionRig({ gsap, stageEl, refs, provinceEls, bacLieuId, bacLieuBox, scrub = 1.2 }) {
   const solid = solidRenderer(refs), state = solid.state;
-  let floating = false, floatTween;
+  const motion = motionPreference();
+  let floating = false, floatTween, floatRequested = false, radarBuilt = false;
   const target = provinceEls.find(path => path.id === bacLieuId);
-  const radarTimeline = gsap.timeline({ repeat: -1, paused: true });
-  refs.rings.forEach((ring, index) => {
-    radarTimeline.fromTo(ring,
-      { attr: { r: 12 }, opacity: 0.55 },
-      { attr: { r: 74 }, opacity: 0, duration: 2.4, ease: "sine.out" },
-      index * 0.9
-    );
-  });
+  const radarTimeline = gsap.timeline({ paused: true });
   function startFloat() {
-    if (floating || !state.selectedId || state.journeyProgress < 0.8) return;
+    if (!state.selectedId || state.journeyProgress < 0.8) return;
+    floatRequested = true;
+    if (floating || motion?.matches) return;
+    if (!radarBuilt) {
+      refs.rings.forEach((ring, index) => radarTimeline.fromTo(ring,
+        { attr: { r: 12 }, opacity: 0.55 },
+        { attr: { r: 74 }, opacity: 0, duration: 2.4, ease: "sine.out" }, index * 0.9));
+      radarBuilt = true;
+    }
     floatTween?.kill();
+    refs.rings.forEach(ring => { ring.style.opacity = ""; });
+    radarTimeline.repeat?.(-1);
     floating = true; radarTimeline.play();
     floatTween = gsap.to(state, { bob: 1.5, duration: 1.8, repeat: -1, yoyo: true, ease: "sine.inOut", onUpdate: solid.render });
   }
   function stopFloat() {
-    floating = false; radarTimeline.pause();
+    floatRequested = false; floating = false; radarTimeline.pause();
     floatTween?.kill();
-    floatTween = gsap.to(state, { bob: 0, duration: 0.3, ease: "sine.out", onUpdate: solid.render });
+    if (motion?.matches) {
+      radarTimeline.repeat?.(0); state.bob = 0;
+      refs.rings.forEach(ring => { ring.style.opacity = "0"; }); solid.render();
+    } else floatTween = gsap.to(state, { bob: 0, duration: 0.3, ease: "sine.out", onUpdate: solid.render });
   }
   solid.stopFloat = stopFloat;
   const update = (progress) => {
     state.journeyProgress = progress;
     if (progress >= 0.35 || state.locked || progress === 0) {
       gsap.killTweensOf(state, "lift,scale");
-      const rise = Math.max(0, Math.min(1, (progress - 0.5) / 0.3));
+      const rise = motion?.matches ? Number(progress >= 0.45) : Math.max(0, Math.min(1, (progress - 0.5) / 0.3));
       state.locked = progress >= 0.45;
       state.selectedId = state.locked ? bacLieuId : null;
       state.label = state.locked;
@@ -376,10 +445,19 @@ export function createExtrusionRig({ gsap, stageEl, refs, provinceEls, bacLieuId
       else target.style.removeProperty("--province-fill");
     }
     if (state.locked && progress >= 0.8) startFloat();
-    else if (floating) stopFloat();
+    else if (floating || floatRequested) stopFloat();
     if (progress <= 0.5) { floatTween?.kill(); state.bob = 0; }
     solid.render();
   };
+  motion?.addEventListener?.("change", () => {
+    const resume = floatRequested;
+    if (motion.matches) { stopFloat(); floatRequested = resume; }
+    if (state.locked) {
+      const rise = motion.matches ? 1 : Math.max(0, Math.min(1, (state.journeyProgress - 0.5) / 0.3));
+      state.lift = 16 * rise; state.scale = 1 + 0.06 * rise; solid.render();
+    }
+    if (!motion.matches && resume) startFloat();
+  });
 
   return {
     timeline: null,

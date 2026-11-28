@@ -10,8 +10,8 @@
 
 import { mountVietnamMap, MEKONG_PROVINCE_IDS, MAP_VIEW } from "./map-data.js?v=20261116-scroll5";
 import { validateDetailData } from './detail-data.js';
-import { createDetailController } from './detail-controller.js?v=20261126-transition';
-import { createStreetMapController } from './street-map.js?v=20261126-transition';
+import { createDetailController } from './detail-controller.js?v=20261128-map-loading';
+import { createStreetMapController } from './street-map.js?v=20261128-liberty-no-house-image';
 import {
   measureProvince,
   initMapDraw,
@@ -21,7 +21,7 @@ import {
   createExtrusionRig,
   createHudBinder,
   mapJourneyProgress
-} from "./effects.js?v=20261126-transition";
+} from "./effects.js?v=20261127-desktop-fixes";
 
 const BAC_LIEU_ID = "VN-55";
 
@@ -59,10 +59,26 @@ function collectRefs() {
 
 /** Lenis + gsap.ticker: một vòng lặp duy nhất lái cả smooth scroll và ScrollTrigger. */
 function initSmoothScroll(gsap, LenisCtor) {
-  const lenis = new LenisCtor({ lerp: 0.08, wheelMultiplier: 0.9, smoothWheel: true });
-  lenis.on("scroll", ScrollTrigger.update);
-  gsap.ticker.add((time) => lenis.raf(time * 1000));
-  gsap.ticker.lagSmoothing(0);
+  const motion = typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  let lenis;
+  const tick = time => lenis?.raf(time * 1000);
+  const syncMotion = () => {
+    if (motion?.matches) {
+      if (lenis) {
+        gsap.ticker.remove(tick);
+        lenis.destroy();
+        lenis = undefined;
+      }
+      return;
+    }
+    if (lenis) return;
+    lenis = new LenisCtor({ lerp: 0.08, wheelMultiplier: 0.9, smoothWheel: true });
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
+  };
+  syncMotion();
+  motion?.addEventListener?.('change', syncMotion);
   return lenis;
 }
 
@@ -87,7 +103,7 @@ async function bootstrap() {
   refs.archipelagos = archipelagos;
   let detailData;
   try {
-    const response = await fetch('./data/bac-lieu-districts.json');
+    const response = await fetch('./data/bac-lieu-districts.json', { signal: window.AbortSignal?.timeout?.(4500) });
     if (!response.ok) throw new Error(`District data HTTP ${response.status}`);
     detailData = validateDetailData(await response.json());
     bacLieuPath.setAttribute('d', detailData.silhouette.d);
@@ -103,11 +119,8 @@ async function bootstrap() {
   // 3) HUD + trạng thái (progress, locked).
   const hud = createHudBinder({ gsap, stageEl: refs.stageEl, refs });
 
-  // 4) Smooth scroll.
-  if (Lenis) initSmoothScroll(gsap, Lenis);
-
   // 5) Hiệu ứng 1 — vẽ nét + tô màu từ Bắc vào Nam (gồm cả mảng Bạc Liêu).
-  initMapDraw(gsap, allPaths);
+  const mapDrawn = new Promise(resolve => initMapDraw(gsap, allPaths, { onComplete: resolve }));
 
   // 6) Hiệu ứng 2 — hover nâng nhẹ + tooltip bám chuột.
   const hover = createHoverController({
@@ -145,10 +158,14 @@ async function bootstrap() {
     bacLieuBox,
     selectionState: refs.solid.state,
     mapProgress: mapJourneyProgress,
+    // Lenis already smooths wheel input; keep the shared journey in sync with actual scroll.
+    scrub: true,
     onJourney: (progress, journey) => {
       const hadStreetMap = refs.detailPanel?.classList.contains('has-street-map');
-      const ownedChapterFocus = refs.chapter?.contains(document.activeElement)
-        || refs.streetMap?.contains(document.activeElement) || document.activeElement === refs.detailPanel;
+      const ownedArticleFocus = refs.chapter?.contains(document.activeElement);
+      const ownedStreetFocus = refs.streetMap?.contains(document.activeElement);
+      const ownedChapterFocus = ownedArticleFocus
+        || ownedStreetFocus || document.activeElement === refs.detailPanel;
       const ownedDistrictFocus = refs.detailSvg?.contains(document.activeElement);
       heading.progress(Math.max(0, Math.min(1, (progress - 0.45) / 0.2)));
       refs.headingIntro.setAttribute("aria-hidden", String(progress >= 0.65));
@@ -157,26 +174,37 @@ async function bootstrap() {
       if (!detail?.isActive()) detail?.update(progress, 0);
       const chapterVisible = Boolean(refs.chapter && journey.chapterActive && journey.chapterProgress > 0 && detail?.isActive());
       const p = journey.chapterProgress, ease = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+      const chapterOpacity = chapterVisible ? ease((p - .52) / .18) : 0;
+      const chapterReadable = chapterOpacity === 1;
       if (chapterVisible && !hadStreetMap) chapterFurniture = [...refs.detailPanel.querySelectorAll('.detail-toolbar, .detail-credit')]
         .map(el => ({ el, rect: el.getBoundingClientRect(), display: getComputedStyle(el).display }));
       refs.stageEl.dataset.chapter = chapterVisible ? "bac-lieu" : "";
       refs.detailPanel?.classList.toggle("has-chapter", chapterVisible);
       refs.detailPanel?.classList.toggle('has-street-map', chapterVisible);
-      refs.chapter?.setAttribute("aria-hidden", String(!chapterVisible));
-      if (refs.chapter) { refs.chapter.hidden = !chapterVisible; refs.chapter.inert = !chapterVisible; }
+      if (refs.chapter && chapterVisible) refs.chapter.hidden = false;
       if (refs.detailPanel) refs.detailPanel.style.overflow = chapterVisible ? 'hidden' : '';
       chapterFurniture?.forEach(({ el, rect, display }) => Object.assign(el.style, chapterVisible ? {
         display, position: 'fixed', left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, opacity: String(1 - ease(p / .16))
       } : { display: '', position: '', left: '', top: '', width: '', opacity: '' }));
       detail?.update(progress, Math.min(1, p / .36)); hud.update();
       const reduced = detail?.diagnostics().reducedMotion;
+      const handoff = reduced ? Number(p >= .44) : ease((p - .36) / .16);
+      const streetReadable = chapterVisible && handoff === 1;
+      if (ownedStreetFocus && !streetReadable && detail?.isActive()) {
+        if (refs.detailPanel.getAttribute('tabindex') === null) refs.detailPanel.setAttribute('tabindex', '-1');
+        refs.detailPanel.focus({ preventScroll: true });
+      }
       street?.update(chapterVisible ? Math.max(Number.EPSILON, reduced ? 1 : (p - .52) / .48) : 0,
         chapterVisible && p <= .52 && !reduced ? detail.diagnostics().chapterCamera : null);
-      const fade = street?.diagnostics().status === 'ready' ? (reduced ? Number(p >= .44) : ease((p - .36) / .16)) : 0;
-      if (refs.streetMap) refs.streetMap.style.opacity = String(fade);
-      if (detail?.isActive() && ((ownedChapterFocus && p <= .52) || (ownedDistrictFocus && fade === 1))) {
+      const fade = street?.diagnostics().status === 'ready' ? handoff : 0;
+      // The status host follows the timeline even while its graphic is unavailable.
+      if (refs.streetMap) {
+        refs.streetMap.inert = !streetReadable;
+        refs.streetMap.style.opacity = String(chapterVisible ? handoff : 0);
+      }
+      if (detail?.isActive() && ((ownedArticleFocus && !chapterReadable) || (ownedChapterFocus && p <= .52) || (ownedDistrictFocus && fade === 1))) {
         const target = chapterVisible ? refs.detailPanel : refs.detailSvg;
-        if (target === refs.detailSvg) target.style.visibility = 'visible';
+        if (target === refs.detailSvg) Object.assign(target.style, { visibility: 'visible', opacity: String(1 - fade) });
         if (target.getAttribute('tabindex') === null) target.setAttribute('tabindex', '-1');
         target.focus({ preventScroll: true });
       }
@@ -185,8 +213,11 @@ async function bootstrap() {
       }
       if (!chapterVisible && ownedChapterFocus && detail?.isActive()) refs.detailSvg?.focus({ preventScroll: true });
       if (refs.chapter) {
-        refs.chapter.style.opacity = String(fade * ease((p - .52) / .18));
-        refs.chapter.style.visibility = p <= .52 ? 'hidden' : 'visible';
+        refs.chapter.hidden = !chapterVisible;
+        refs.chapter.inert = !chapterReadable;
+        refs.chapter.setAttribute("aria-hidden", String(!chapterReadable));
+        refs.chapter.style.opacity = String(chapterOpacity);
+        refs.chapter.style.visibility = chapterOpacity === 0 ? 'hidden' : 'visible';
       }
     },
     baseView: {
@@ -201,6 +232,15 @@ async function bootstrap() {
 
   // expose để debug + để giai đoạn 2 gắn tiếp
   window.Balitravel = { gsap, refs, provinces, bacLieuBox, hud, camera, extrusion, detail, street };
+  if (window.BalitravelLoading) {
+    const warmup = new AbortController();
+    try {
+      await window.BalitravelLoading.ready(Promise.allSettled([document.fonts?.ready, mapDrawn, detail?.preload(), street?.preload(warmup.signal)]));
+    } finally { warmup.abort(); }
+    window.ScrollTrigger.refresh();
+  }
+  // Start wheel smoothing only after the curtain releases native input.
+  if (Lenis) initSmoothScroll(gsap, Lenis);
 }
 
 if (document.readyState === "loading") {

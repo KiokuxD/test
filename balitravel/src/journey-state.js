@@ -1,4 +1,4 @@
-import { poseAt, traversedBetween, addVisited } from './journey-geometry.js?v=20261130-direct-coastal-arrival';
+import { poseAt, traversedBetween, addVisited } from './journey-geometry.js?v=20261130-coastal-user-sky';
 
 export const JOURNEY_MOTION = Object.freeze({
   manualSpeedMps: 24, autoSpeedMps: 22, guideSpeedMps: 6,
@@ -21,8 +21,8 @@ export function createJourneyModel(route, saved = null) {
     const finite = Number.isFinite(saved.distance);
     state.distance = finite ? Math.max(0, Math.min(route.length, saved.distance)) : 0;
     state.arrived = Boolean(finite && saved.arrived);
-    state.cloudOpened = Boolean(state.arrived && saved.cloudOpened);
-    state.discovered = Boolean(state.cloudOpened && saved.discovered);
+    state.cloudOpened = Boolean(!route.directArrival && state.arrived && saved.cloudOpened);
+    state.discovered = Boolean(state.arrived && (route.directArrival || state.cloudOpened) && saved.discovered);
     state.direction = saved.direction === -1 ? -1 : 1;
     const ranges = [];
     for (const edge of route.edges) {
@@ -38,7 +38,7 @@ export function createJourneyModel(route, saved = null) {
     state.visited = addVisited({}, ranges);
     const pausedGuide = !state.arrived && saved.scene === 'guiding' && state.distance >= meetingDistance;
     if (!state.arrived && !pausedGuide) state.distance = Math.min(state.distance, meetingDistance);
-    state.scene = state.cloudOpened ? 'revealed' : state.arrived ? 'cloud'
+    state.scene = state.cloudOpened || (route.directArrival && state.arrived) ? 'revealed' : state.arrived ? 'cloud'
       : pausedGuide ? 'guiding' : state.distance >= meetingDistance ? 'meeting' : 'travel';
   }
   target = state.distance;
@@ -58,7 +58,7 @@ export function createJourneyModel(route, saved = null) {
       state.scene = 'cloud'; state.arrived = true; state.guiding = false;
     }
     if (route.directArrival && next === route.length && !state.arrived) {
-      state.scene = 'cloud'; state.arrived = true; state.auto = state.guiding = false;
+      state.scene = 'revealed'; state.arrived = true; state.auto = state.guiding = false;
     }
   }
   const pause = () => {
@@ -113,7 +113,7 @@ export function createJourneyModel(route, saved = null) {
       state.distance = target = Math.max(0, Math.min(meetingDistance, distance));
       state.scene = state.distance >= meetingDistance ? 'meeting' : 'travel';
       if (route.directArrival && state.distance === route.length) {
-        state.arrived = true; state.scene = 'cloud';
+        state.arrived = true; state.scene = 'revealed';
       }
     },
     input(delta) {
@@ -156,7 +156,7 @@ export function createJourneyModel(route, saved = null) {
       plan(route.length, JOURNEY_MOTION.guideSpeedMps, JOURNEY_MOTION.guideAccelerationMps2);
     },
     reveal() { if (state.scene === 'cloud') { state.cloudOpened = true; state.scene = 'revealed'; } },
-    discover() { if (state.cloudOpened) state.discovered = true; },
+    discover() { if (state.arrived && (route.directArrival || state.cloudOpened)) state.discovered = true; },
     reset
   };
 }

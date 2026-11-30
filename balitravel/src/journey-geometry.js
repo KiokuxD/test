@@ -1,4 +1,4 @@
-import { mergeVisited } from './journey-math.js?v=20261130-direct-coastal-arrival';
+import { mergeVisited } from './journey-math.js?v=20261130-coastal-user-sky';
 
 // Mean Earth radius in meters; sampling and clipping use the same spherical arcs.
 const RADIUS = 6371008.8;

@@ -1,4 +1,4 @@
-import { parseRings } from './svg-geometry.js?v=20261130-direct-coastal-arrival';
+import { parseRings } from './svg-geometry.js?v=20261130-coastal-user-sky';
 
 /** Reject incomplete Phase 2 provenance before creating interactive map nodes. */
 export function validateDetailData(data) {

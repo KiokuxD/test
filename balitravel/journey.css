@@ -107,6 +107,29 @@
   .journey-ui.has-notice .journey-bar [data-count] { flex: 1; font-size: .68rem; text-align: center; }
   .journey-ui.has-notice .journey-arrival { top: 78px; }
 }
+/* The back control keeps a generous hit area without covering the coastal view. */
+.journey-ui .journey-bar { inset: 16px 20px auto; display: flex; height: 48px; padding: 0;
+  border: 0; border-radius: 0; background: transparent; box-shadow: none; pointer-events: none; }
+.journey-ui .journey-back { position: absolute; top: 0; left: 0; display: grid; place-items: center;
+  width: 48px; height: 48px; min-width: 48px; padding: 12px; box-sizing: border-box;
+  border: 0; border-radius: 0; background: transparent; box-shadow: none; color: #183f3d; pointer-events: auto; }
+.journey-back svg { width: 24px; height: 24px; filter: drop-shadow(0 0 1px #fffdf5) drop-shadow(0 1px 2px #fffdf5) drop-shadow(0 2px 3px #102d3266); }
+.journey-ui .journey-back:hover { background: transparent; color: #071f20; filter: none; }
+.journey-ui .journey-back:focus-visible { outline: 2px solid #183f3d; outline-offset: -4px; }
+.journey-ui .journey-transit>.journey-back { top: 16px; left: 20px; }
+.journey-admin { display: flex; gap: 8px; margin-left: auto; pointer-events: auto; }
+.journey-arrival { display: none !important; }
+.journey-coastal { position: absolute; inset: 0; z-index: 0; pointer-events: auto; touch-action: none; background: #8db6cd; }
+.journey-coastal__canvas, .journey-coastal__canvas canvas { display: block; width: 100%; height: 100%; }
+.journey-coastal__canvas { position: absolute; inset: 0; }
+.journey-coastal__hint { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); margin: 0;
+  width: max-content; max-width: 80%; text-align: center; color: #183f3d; text-shadow: 0 1px 4px #fff;
+  font: 500 .7rem/1.5 var(--font-body); pointer-events: none; }
+.journey-bar, .journey-dock { z-index: 1; }
+.journey-choice { z-index: 2; }
+.journey-ui[data-coastal="true"] .journey-dock { left: auto; right: 20px; bottom: 42px; transform: none; width: min(340px,calc(100% - 40px)); padding: 10px 12px; }
+.journey-ui[data-coastal="true"] .journey-dock [data-prompt] { display: none; }
+.journey-ui[data-coastal="true"] .journey-fixture-label { font-size: .6rem; }
 @media (prefers-reduced-motion:reduce) {
   .journey-entry, .journey-ui, .journey-ui *, .journey-ui *::before, .journey-ui *::after {
     animation: none !important; transition: none !important; translate: none !important;

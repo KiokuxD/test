@@ -1,4 +1,4 @@
-import { parseRings, solidGeometry, interiorAnchor } from './svg-geometry.js?v=20261130-direct-coastal-arrival';
+import { parseRings, solidGeometry, interiorAnchor } from './svg-geometry.js?v=20261130-coastal-user-sky';
 
 /** Scoped SVG 2.5D renderer; data/provenance validation belongs to the caller. */
 export function mountDetailMap({ svg, data, gsap, reducedMotion = false }) {

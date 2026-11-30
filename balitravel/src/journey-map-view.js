@@ -1,5 +1,5 @@
-import { chooseSprite, mergeVisited } from './journey-math.js?v=20261130-direct-coastal-arrival';
-import { poseAt, routeGeoJSON, visitedGeoJSON } from './journey-geometry.js?v=20261130-direct-coastal-arrival';
+import { chooseSprite, mergeVisited } from './journey-math.js?v=20261130-coastal-user-sky';
+import { poseAt, routeGeoJSON, visitedGeoJSON } from './journey-geometry.js?v=20261130-coastal-user-sky';
 
 // Temporary top-view fixture, not the final perspective sprite artwork.
 // Every direction shares the same design, 64px canvas and center pivot.
@@ -103,21 +103,23 @@ export function createJourneyMapView({ map, library, route, onNpc, onCloud, onAr
     npcLabel.textContent = lastNpcLabel; npc.element.appendChild(npcLabel);
     image(npc.element, npcImage, 40, 48);
   }
-  const cloud = marker('cloud', 'Clear the cloud to explore', end, onCloud);
-  cloud.element.textContent = ''; const cloudFigure = image(cloud.element, cloudImage, 144, 92);
-  function finishCloud(event) {
-    if (event && event.animationName !== 'journey-cloud-depart') return;
-    if (cloud.element.dataset.reveal === 'departing') {
-      cloud.element.hidden = true; cloud.element.dataset.reveal = 'hidden';
+  const cloud = route.directArrival ? null : marker('cloud', 'Clear the cloud to explore', end, onCloud);
+  if (cloud) {
+    cloud.element.textContent = ''; const cloudFigure = image(cloud.element, cloudImage, 144, 92);
+    function finishCloud(event) {
+      if (event && event.animationName !== 'journey-cloud-depart') return;
+      if (cloud.element.dataset.reveal === 'departing') {
+        cloud.element.hidden = true; cloud.element.dataset.reveal = 'hidden';
+      }
     }
+    for (const name of ['animationend', 'animationcancel']) {
+      cloudFigure.addEventListener(name, finishCloud);
+      listeners.push(() => cloudFigure.removeEventListener(name, finishCloud));
+    }
+    const syncMotion = () => { if (motion?.matches) finishCloud(); };
+    motion?.addEventListener?.('change', syncMotion);
+    listeners.push(() => motion?.removeEventListener?.('change', syncMotion));
   }
-  for (const name of ['animationend', 'animationcancel']) {
-    cloudFigure.addEventListener(name, finishCloud);
-    listeners.push(() => cloudFigure.removeEventListener(name, finishCloud));
-  }
-  const syncMotion = () => { if (motion?.matches) finishCloud(); };
-  motion?.addEventListener?.('change', syncMotion);
-  listeners.push(() => motion?.removeEventListener?.('change', syncMotion));
   const article = marker('article', 'Open the wind farm article', end, onArticle);
   article.element.textContent = ''; article.element.dataset.discovered = 'false';
   const articleCard = doc.createElement('span'); articleCard.className = 'journey-marker__card';
@@ -142,7 +144,7 @@ export function createJourneyMapView({ map, library, route, onNpc, onCloud, onAr
     if (!lastCarLngLat || pose.lngLat[0] !== lastCarLngLat[0] || pose.lngLat[1] !== lastCarLngLat[1]) {
       car.item.setLngLat(pose.lngLat); lastCarLngLat = [...pose.lngLat];
     }
-    car.element.hidden = false;
+    car.element.hidden = Boolean(route.directArrival && ['cloud', 'revealed'].includes(scene));
     const frame = chooseSprite(bodyBearing ?? pose.tangentBearing, map.getBearing(), previousFrame);
     if (frame !== previousFrame) { carImage.src = carImages[frame]; car.element.dataset.frame = String(frame); }
     previousFrame = frame;
@@ -166,16 +168,18 @@ export function createJourneyMapView({ map, library, route, onNpc, onCloud, onAr
       const npcText = scene === 'guiding' ? 'Follow me' : '?????';
       if (npcText !== lastNpcLabel) { npcLabel.textContent = npcText; lastNpcLabel = npcText; }
     }
-    const showCloud = scene === 'cloud' && !discovered;
-    if (showCloud) {
-      cloud.element.hidden = false; cloud.element.dataset.reveal = 'waiting';
-    } else if (previousScene === 'cloud' && scene === 'revealed' && !motion?.matches && !cloud.element.hidden) {
-      cloud.element.dataset.reveal = 'departing';
-    } else if (cloud.element.dataset.reveal !== 'departing' || scene !== 'revealed' || motion?.matches) {
-      cloud.element.hidden = true; cloud.element.dataset.reveal = 'hidden';
+    if (cloud) {
+      const showCloud = scene === 'cloud' && !discovered;
+      if (showCloud) {
+        cloud.element.hidden = false; cloud.element.dataset.reveal = 'waiting';
+      } else if (previousScene === 'cloud' && scene === 'revealed' && !motion?.matches && !cloud.element.hidden) {
+        cloud.element.dataset.reveal = 'departing';
+      } else if (cloud.element.dataset.reveal !== 'departing' || scene !== 'revealed' || motion?.matches) {
+        cloud.element.hidden = true; cloud.element.dataset.reveal = 'hidden';
+      }
+      cloud.element.disabled = cloud.element.inert = !showCloud;
+      cloud.element.setAttribute('aria-hidden', String(!showCloud));
     }
-    cloud.element.disabled = cloud.element.inert = !showCloud;
-    cloud.element.setAttribute('aria-hidden', String(!showCloud));
     article.element.hidden = scene !== 'revealed' && !discovered;
     article.element.dataset.discovered = String(Boolean(discovered));
     article.element.setAttribute('aria-label', `Open the wind farm article${discovered ? ' — Placeholder image' : ''}`);

@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="balitravel-build" content="20261130-direct-coastal-arrival" />
+  <meta name="balitravel-build" content="20261130-coastal-user-sky" />
 <title>Bạc Liêu — Where music meets the sea</title>
 <meta name="description" content="Explore Vietnam’s 34 provinces on a journey south, from Hà Giang to Cà Mau. Discover the landscapes and musical heritage of Bạc Liêu, now part of Cà Mau." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23134E5E'/%3E%3Cpath d='M16 7l6 9-6 9-6-9z' fill='%23E2B86B'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./styles.css?v=20261130-direct-coastal-arrival" />
-  <link rel="stylesheet" href="./journey-map.css?v=20261130-direct-coastal-arrival" />
-  <link rel="stylesheet" href="./journey.css?v=20261130-direct-coastal-arrival" />
+  <link rel="stylesheet" href="./styles.css?v=20261130-coastal-user-sky" />
+  <link rel="stylesheet" href="./journey-map.css?v=20261130-coastal-user-sky" />
+  <link rel="stylesheet" href="./journey.css?v=20261130-coastal-user-sky" />
 </head>
 <body>
 <section id="loading-screen" class="loading-screen" role="status" aria-live="polite" aria-atomic="true" hidden>
   <div class="loading-screen__content">
     <span class="loading-screen__eyebrow">VIETNAM</span>
     <p class="loading-screen__title">Bạc Liêu</p>
-    <span class="loading-screen__line" aria-hidden="true"></span>
+    <span class="loading-screen__line" aria-hidden="true"><span id="loading-bar" class="loading-screen__bar"></span></span>
     <p class="loading-screen__caption">Preparing your journey</p>
   </div>
 </section>
@@ -125,27 +125,55 @@
 (() => {
   const root = document.documentElement, screen = document.getElementById('loading-screen');
   const stage = document.getElementById('scroll-stage'), wasInert = stage.inert;
-  let released = false, minimumReady = false, workReady = false, resolveFinished;
+  const bar = document.getElementById('loading-bar'), animations = [];
+  let released = false, revealing = false, minimumReady = false, workReady = false, resolveFinished;
   const finished = new Promise(resolve => { resolveFinished = resolve; });
   root.classList.add('is-loading'); screen.hidden = false; stage.inert = true;
   const finish = () => {
     if (released) return;
     released = true; clearTimeout(minimumTimer); clearTimeout(deadline);
+    animations.forEach(animation => animation.cancel());
     screen.hidden = true; stage.inert = wasInert; root.classList.remove('is-loading'); resolveFinished();
   };
-  const minimumTimer = setTimeout(() => { minimumReady = true; if (workReady) finish(); }, 500);
+  const reveal = async () => {
+    if (released || revealing) return;
+    revealing = true;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || !bar?.animate || !screen.animate) { finish(); return; }
+    try {
+      // Capture the live oscillation before stopping it, so centering never jumps.
+      const transform = getComputedStyle(bar).transform;
+      bar.style.animation = 'none'; bar.style.transform = transform;
+      let animation = bar.animate([{ transform }, { transform: 'translateX(30px)' }],
+        { duration: 240, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'forwards' });
+      animations.push(animation); await animation.finished;
+      if (released) return;
+      animation = bar.animate([{ width: '36px', transform: 'translateX(30px)' }, { width: '96px', transform: 'translateX(0px)' }],
+        { duration: 320, easing: 'cubic-bezier(.65, 0, .35, 1)', fill: 'forwards' });
+      animations.push(animation); await animation.finished;
+      if (released) return;
+      // A transparent hole in the curtain reveals the already-rendered intro.
+      // Keep ready() pending and input locked until the entire viewport is clear.
+      const width = window.innerWidth, height = window.innerHeight, radius = (width + height) / 2 + 30;
+      const aperture = r => `polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 50% ${height / 2 - r}px, ${width / 2 + r}px 50%, 50% ${height / 2 + r}px, ${width / 2 - r}px 50%, 50% ${height / 2 - r}px)`;
+      animation = screen.animate([{ clipPath: aperture(0) }, { clipPath: aperture(radius) }],
+        { duration: 840, easing: 'cubic-bezier(.65, 0, .35, 1)', fill: 'forwards' });
+      animations.push(animation); await animation.finished;
+    } catch { /* Native animation failure or the independent deadline must still release input. */ }
+    finish();
+  };
+  const minimumTimer = setTimeout(() => { minimumReady = true; if (workReady) reveal(); }, 500);
   const deadline = setTimeout(finish, 8000);
   window.BalitravelLoading = { ready(work) {
-    Promise.resolve(work).catch(() => {}).then(() => { workReady = true; if (minimumReady) finish(); });
+    Promise.resolve(work).catch(() => {}).then(() => { workReady = true; if (minimumReady) reveal(); });
     return finished;
   } };
 })();
 </script>
-<script src="./vendor/gsap.min.js?v=20261130-direct-coastal-arrival"></script>
-<script src="./vendor/ScrollTrigger.min.js?v=20261130-direct-coastal-arrival"></script>
-<script src="./vendor/lenis.min.js?v=20261130-direct-coastal-arrival"></script>
-  <script type="module" src="./src/main.js?v=20261130-direct-coastal-arrival"></script>
-  <script type="module" src="./src/debug-panel.js?v=20261130-direct-coastal-arrival"></script>
-  <script type="module" src="./src/layout-editor.js?v=20261130-direct-coastal-arrival"></script>
+<script src="./vendor/gsap.min.js?v=20261130-coastal-user-sky"></script>
+<script src="./vendor/ScrollTrigger.min.js?v=20261130-coastal-user-sky"></script>
+<script src="./vendor/lenis.min.js?v=20261130-coastal-user-sky"></script>
+  <script type="module" src="./src/main.js?v=20261130-coastal-user-sky"></script>
+  <script type="module" src="./src/debug-panel.js?v=20261130-coastal-user-sky"></script>
+  <script type="module" src="./src/layout-editor.js?v=20261130-coastal-user-sky"></script>
 </body>
 </html>

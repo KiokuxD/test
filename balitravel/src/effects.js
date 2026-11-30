@@ -10,7 +10,7 @@
  *  - Hover và extrusion chia sẻ một renderer để cap, wall và điểm neo luôn khớp.
  */
 
-import { parseRings, solidGeometry, interiorAnchor } from "./svg-geometry.js?v=20261130-direct-coastal-arrival";
+import { parseRings, solidGeometry, interiorAnchor } from "./svg-geometry.js?v=20261130-coastal-user-sky";
 
 const CAP_FILL = "#E5B08B";        // Cam đất nhạt, hài hòa với nền kem
 const CAP_STROKE = "#CB916B";      // Viền cam đất ấm

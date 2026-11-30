@@ -1,4 +1,4 @@
-import road from '../data/journey-road-20261129.json?v=20261130-direct-coastal-arrival' with { type: 'json' };
+import road from '../data/journey-road-20261129.json?v=20261130-coastal-user-sky' with { type: 'json' };
 
 /** Keep the cached road separate from the coastal scene; no drivable connector or visitor gate is implied. */
 export const JOURNEY_FIXTURE = {

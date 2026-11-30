@@ -1,16 +1,16 @@
 # Balitravel — Bạc Liêu
 
-Bản ổn định ngày 2026-11-26: hành trình bản đồ Việt Nam → bảy huyện lịch sử của Bạc Liêu → bản đồ phố và mô hình Nhà Công tử.
+Bản xuất website ngày 2026-11-30, build `20261130-coastal-user-sky`: bản đồ Việt Nam, Bạc Liêu, Nhà Công tử và hành trình tới cảnh điện gió minh họa.
 
 ## Đã có trong bản này
 
 - Chuyển cảnh camera có thể cuộn thuận/ngược; có khoảng nghỉ ở bản đồ huyện và ngôi nhà.
-- Mô hình 3D thật hiển thị bằng Three.js trong MapLibre, chỉ tải khi cần; có ảnh dự phòng khi tải hoặc WebGL lỗi.
+- Mô hình nhà hiển thị bằng Three.js trong MapLibre; cảnh biển dùng geometry cầu/turbine, ảnh trời và vật liệu nước Three Water.
 - Mặt mái nhọn của nhà được quay về phía sông theo bản đồ; vị trí và tỷ lệ mang tính minh họa, chưa phải đo đạc thực địa.
 - Bố cục desktop/mobile, điều hướng focus và chế độ giảm chuyển động.
 - Thư viện và font được lưu local. Dữ liệu bản đồ phố và glyph từ OpenFreeMap vẫn cần kết nối mạng.
 
-Bản thử nền nâng lên/tái dựng kiến trúc chưa được tích hợp trong bản phát hành này.
+Cảnh điện gió có cuộn thuận/ngược, cánh quạt quay, mũi tên quay lại và chuyển cảnh xe về nhà. Nội dung trang riêng về ngôi nhà vẫn đang chờ; nút About được giữ vô hiệu hóa.
 
 ## Chạy tại máy
 
@@ -26,17 +26,14 @@ Nếu phục vụ từ thư mục gốc repository, mở đường dẫn `/balit
 
 ## Kiểm thử
 
-```sh
-node --test --test-reporter=dot tests/*.test.mjs
-```
+Đây là bản xuất phục vụ website. Bộ test, công cụ xây dựng, tài liệu nghiên cứu và scene Blender nguồn được giữ trong môi trường phát triển, không kèm theo bản công khai này.
 
-Bản phát hành được kiểm tra trên môi trường phát triển với 113 tests. Một số bài kiểm tra dữ liệu GIS còn tham chiếu dataset và môi trường Python ngoài repository; cần chuẩn bị các đầu vào được nêu trong `tests/detail-build.test.mjs` nếu chạy trên máy mới.
+Trước phát hành, source đạt 335 unit test và camera-lab test. Bản xuất dưới subpath đạt 100 kiểm cảnh biển, 195 kiểm chuyển cảnh và 40 kiểm loading bằng Chrome headless, không có exception JavaScript được ghi nhận trong các lượt này.
 
-QA trình duyệt dùng Chrome desktop, gồm viewport 1440×900, 390×844, 320×568 và chế độ giảm chuyển động. Đây không phải kiểm thử trên điện thoại vật lý.
+Cảnh biển được kiểm ở desktop 1440×900, 1366×768, 1280×600 và chế độ giảm chuyển động. Lượt kiểm loading có thêm viewport 390×844; không coi đó là nghiệm thu toàn bộ hành trình trên mobile hoặc phép đo FPS màn hình.
 
 ## Tài nguyên và nguồn
 
-- `assets/`: GLB nén, scene Blender nguồn và ảnh render. Không chạy lại builder để ghi đè scene nguồn nếu chưa kiểm tra các chỉnh sửa thủ công.
-- `tools/`: công cụ chuẩn bị bản đồ và model; môi trường Blender và công cụ nén là bước ngoại tuyến, không cần để chạy website.
-- `data/`, `docs/research/`: nguồn dữ liệu và hồ sơ kiểm chứng.
+- `assets/`: GLB nén, ảnh render và texture cần cho website; hai PNG render đã được bỏ metadata dựng hình, giữ nguyên pixel.
+- `data/`: dữ liệu địa lý và tuyến đường phục vụ runtime, kèm dữ liệu nguồn hiện có.
 - `vendor/`: thư viện, font và thông tin nguồn/giấy phép đi kèm. Việc đưa lên repo không thay đổi giấy phép của các tài nguyên đó.

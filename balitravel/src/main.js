@@ -8,12 +8,12 @@
  * riêng) để tránh 2 vòng lặp giành nhau gây giật khi cuộn bằng con lăn chuột.
  */
 
-import { mountVietnamMap, MEKONG_PROVINCE_IDS, MAP_VIEW } from "./map-data.js?v=20261130-direct-coastal-arrival";
-import { validateDetailData } from './detail-data.js?v=20261130-direct-coastal-arrival';
-import { createDetailController } from './detail-controller.js?v=20261130-direct-coastal-arrival';
-import { createStreetMapController } from './street-map.js?v=20261130-direct-coastal-arrival';
-import { createJourneyController } from './journey-controller.js?v=20261130-direct-coastal-arrival';
-import { createHouseModelLayer, createHouseCampus } from './house-model.js?v=20261130-direct-coastal-arrival';
+import { mountVietnamMap, MEKONG_PROVINCE_IDS, MAP_VIEW } from "./map-data.js?v=20261130-coastal-user-sky";
+import { validateDetailData } from './detail-data.js?v=20261130-coastal-user-sky';
+import { createDetailController } from './detail-controller.js?v=20261130-coastal-user-sky';
+import { createStreetMapController } from './street-map.js?v=20261130-coastal-user-sky';
+import { createJourneyController } from './journey-controller.js?v=20261130-coastal-user-sky';
+import { createHouseModelLayer, createHouseCampus } from './house-model.js?v=20261130-coastal-user-sky';
 import {
   measureProvince,
   initMapDraw,
@@ -23,7 +23,7 @@ import {
   createExtrusionRig,
   createHudBinder,
   mapJourneyProgress
-} from "./effects.js?v=20261130-direct-coastal-arrival";
+} from "./effects.js?v=20261130-coastal-user-sky";
 
 const BAC_LIEU_ID = "VN-55";
 

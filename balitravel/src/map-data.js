@@ -18,7 +18,7 @@ import {
   PROVINCES,
   BAC_LIEU_PIECE,
   SOUTH_PROVINCE_IDS
-} from "./provinces.generated.js";
+} from "./provinces.generated.js?v=20261130-direct-coastal-arrival";
 
 const NS = "http://www.w3.org/2000/svg";
 

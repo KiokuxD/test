@@ -1,6 +1,6 @@
-import { parseRings } from './svg-geometry.js';
-import { createDetailState, reduceDetailState, registerSilhouettes } from './detail-state.js';
-import { mountDetailMap } from './detail-map.js';
+import { parseRings } from './svg-geometry.js?v=20261130-direct-coastal-arrival';
+import { createDetailState, reduceDetailState, registerSilhouettes } from './detail-state.js?v=20261130-direct-coastal-arrival';
+import { mountDetailMap } from './detail-map.js?v=20261130-direct-coastal-arrival';
 
 /** Derives detail UI from the existing journey progress; owns no camera tween. */
 export function createDetailController({ gsap, refs, data, extrusion }) {

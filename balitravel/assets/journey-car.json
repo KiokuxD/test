@@ -1,0 +1,27 @@
+{
+  "source": "User-supplied eight-view sheet, approved 2026-11-30",
+  "sourceSha256": "822cf2e7fe7091df5ff7ca5cea9deeb1905b157706b40ae50849555b02680efc",
+  "sourceSize": [
+    1584,
+    672
+  ],
+  "bodyCrop": [
+    16,
+    48,
+    468,
+    282
+  ],
+  "frontWheel": [
+    361,
+    188,
+    36
+  ],
+  "rearWheel": [
+    85,
+    188,
+    34
+  ],
+  "groundY": 224,
+  "alpha": true,
+  "note": "Illustrated car accepted by user; not a measured reconstruction of the museum vehicle."
+}

@@ -8,10 +8,12 @@
  * riêng) để tránh 2 vòng lặp giành nhau gây giật khi cuộn bằng con lăn chuột.
  */
 
-import { mountVietnamMap, MEKONG_PROVINCE_IDS, MAP_VIEW } from "./map-data.js?v=20261116-scroll5";
-import { validateDetailData } from './detail-data.js';
-import { createDetailController } from './detail-controller.js?v=20261128-map-loading';
-import { createStreetMapController } from './street-map.js?v=20261128-liberty-no-house-image';
+import { mountVietnamMap, MEKONG_PROVINCE_IDS, MAP_VIEW } from "./map-data.js?v=20261130-direct-coastal-arrival";
+import { validateDetailData } from './detail-data.js?v=20261130-direct-coastal-arrival';
+import { createDetailController } from './detail-controller.js?v=20261130-direct-coastal-arrival';
+import { createStreetMapController } from './street-map.js?v=20261130-direct-coastal-arrival';
+import { createJourneyController } from './journey-controller.js?v=20261130-direct-coastal-arrival';
+import { createHouseModelLayer, createHouseCampus } from './house-model.js?v=20261130-direct-coastal-arrival';
 import {
   measureProvince,
   initMapDraw,
@@ -21,7 +23,7 @@ import {
   createExtrusionRig,
   createHudBinder,
   mapJourneyProgress
-} from "./effects.js?v=20261127-desktop-fixes";
+} from "./effects.js?v=20261130-direct-coastal-arrival";
 
 const BAC_LIEU_ID = "VN-55";
 
@@ -140,12 +142,13 @@ async function bootstrap() {
   refs.detailSvg = refs.detailPanel?.querySelector(".detail-svg");
   refs.chapter = refs.detailPanel?.querySelector("#bac-lieu-chapter");
   refs.chapter?.setAttribute('data-lenis-prevent', '');
-  let street, camera, chapterFurniture;
+  let street, camera, chapterFurniture, journeyController;
   if (refs.detailPanel) {
     refs.streetMap = document.createElement('div');
     refs.streetMap.className = 'street-map';
     refs.detailPanel.appendChild(refs.streetMap);
-    street = createStreetMapController({ container: refs.streetMap, onReady: () => camera?.update() });
+    street = createStreetMapController({ container: refs.streetMap, onReady: () => camera?.update(),
+      createModelLayer: options => createHouseModelLayer({...options,buildModel:createHouseCampus}) });
   }
 
   // One reversible scroll driver synchronizes camera, headings and extrusion.
@@ -161,6 +164,7 @@ async function bootstrap() {
     // Lenis already smooths wheel input; keep the shared journey in sync with actual scroll.
     scrub: true,
     onJourney: (progress, journey) => {
+      if (journeyController?.isActive()) return;
       const hadStreetMap = refs.detailPanel?.classList.contains('has-street-map');
       const ownedArticleFocus = refs.chapter?.contains(document.activeElement);
       const ownedStreetFocus = refs.streetMap?.contains(document.activeElement);
@@ -228,10 +232,11 @@ async function bootstrap() {
     }
   });
 
+  if (refs.chapter && street) journeyController = createJourneyController({ gsap, refs, street, onExit: () => camera.update() });
   window.addEventListener("balitravel:enter-detail", () => extrusion.stopFloat());
 
   // expose để debug + để giai đoạn 2 gắn tiếp
-  window.Balitravel = { gsap, refs, provinces, bacLieuBox, hud, camera, extrusion, detail, street };
+  window.Balitravel = { gsap, refs, provinces, bacLieuBox, hud, camera, extrusion, detail, street, journey: journeyController };
   if (window.BalitravelLoading) {
     const warmup = new AbortController();
     try {
@@ -241,6 +246,12 @@ async function bootstrap() {
   }
   // Start wheel smoothing only after the curtain releases native input.
   if (Lenis) initSmoothScroll(gsap, Lenis);
+  if (journeyController?.isAdmin?.()) {
+    window.scrollTo(0, document.documentElement.scrollHeight);
+    window.ScrollTrigger.update();
+    camera.update();
+    journeyController.openAdmin();
+  }
 }
 
 if (document.readyState === "loading") {

@@ -50,7 +50,7 @@ export function createStreetMapController({
   let progress = 0, disposed = false, loaded = false, map, marker, library, pending, readyPromise, resolveReady;
   let state = 'idle', error = null, camera = null, viewUpdates = 0;
   let modelLayer, fallbackImage;
-  let registeredCamera;
+  let registeredCamera, journeyCamera = null;
   let preloading = false, preloadPromise, resolvePreload, preloadSignal;
   const failedTiles = new Set();
   let resolveDisposed;
@@ -125,20 +125,24 @@ export function createStreetMapController({
   }
   function setCamera(force = false) {
     const t = progress * progress * (3 - 2 * progress);
-    const next = registeredCamera || { lat: 9.28409, lng: 105.72370, zoom: 13 + 6.75 * t, pitch: 48 * t };
+    const next = journeyCamera || registeredCamera || { lat: 9.28409, lng: 105.72370, zoom: 13 + 6.75 * t, pitch: 48 * t };
     const changed = force || !camera || Math.abs(next.zoom - camera.zoom) > 0.0001
-      || Math.abs(next.lat - camera.lat) > 0.0000001 || Math.abs(next.lng - camera.lng) > 0.0000001 || Math.abs(next.pitch - camera.pitch) > 0.0001;
+      || Math.abs(next.lat - camera.lat) > 0.0000001 || Math.abs(next.lng - camera.lng) > 0.0000001 || Math.abs(next.pitch - camera.pitch) > 0.0001
+      || (next.bearing || 0) !== (camera.bearing || 0)
+      || ['top','right','bottom','left'].some(side => (next.padding?.[side] || 0) !== (camera.padding?.[side] || 0));
     if (!loaded || !progress || !changed) return false;
-    map.jumpTo({ center: [next.lng, next.lat], zoom: next.zoom, pitch: next.pitch, bearing: 0 });
+    map.jumpTo({ center: [next.lng, next.lat], zoom: next.zoom, pitch: next.pitch, bearing: next.bearing || 0,
+      ...(next.padding ? {padding:next.padding} : camera?.padding ? {padding:{top:0,right:0,bottom:0,left:0}} : {}) });
     camera = next;
     viewUpdates++;
     return true;
   }
   function onLoad() {
     if (disposed || !map) return;
+    const firstLoad = !loaded;
     loaded = true;
     try {
-      setCamera(true);
+      if (firstLoad) setCamera(true);
       if (createModelLayer && !modelLayer) {
         try {
           modelLayer = createModelLayer({ library, isVisible: () => !disposed && (preloading || !container.hidden),
@@ -159,12 +163,12 @@ export function createStreetMapController({
     showStatus('loading', 'Loading street map…');
     readyPromise = new Promise(resolve => { resolveReady = resolve; });
     const t = progress * progress * (3 - 2 * progress);
-    camera = registeredCamera || { lat: 9.28409, lng: 105.72370, zoom: 13 + 6.75 * t, pitch: 48 * t };
+    camera = journeyCamera || registeredCamera || { lat: 9.28409, lng: 105.72370, zoom: 13 + 6.75 * t, pitch: 48 * t };
     map = new library.Map({
       container: canvas, style: styleUrl, center: [camera.lng, camera.lat], zoom: camera.zoom,
       interactive: false, attributionControl: true,
       pixelRatio: Math.min(view?.devicePixelRatio || 1, 1.5), maxTileCacheSize: 48,
-      fadeDuration: 0, renderWorldCopies: false, pitch: camera.pitch, bearing: 0,
+      fadeDuration: 0, renderWorldCopies: false, pitch: camera.pitch, bearing: camera.bearing || 0,
       canvasContextAttributes: { antialias: true }, trackResize: false
     });
     map.on('load', onLoad);
@@ -197,6 +201,15 @@ export function createStreetMapController({
     } catch (reason) { pending = Promise.resolve(fail(reason)); }
   }
   return {
+    getMapContext() { return !disposed && loaded && map ? { map, library } : null; },
+    setJourneyCamera(next, force = false) {
+      if (disposed) return false;
+      if (next && !['lng', 'lat', 'zoom', 'pitch'].every(key => Number.isFinite(next[key]))) {
+        throw new RangeError('Journey camera must be finite');
+      }
+      journeyCamera = next ? { ...next } : null;
+      return setCamera(force);
+    },
     preload(signal) {
       if (disposed || signal?.aborted) return Promise.resolve(false);
       if (preloadPromise) return preloadPromise;

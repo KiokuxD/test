@@ -88,6 +88,7 @@
   .journey-arrival h2 { margin: 0; font-size: 1.3rem; }
 }
 @media(max-height:500px) and (orientation:landscape) {
+  .journey-choice { max-height: calc(100svh - 100px); overflow-y: auto; }
   .journey-bar { inset: 8px 12px auto; display: flex; gap: 12px; padding: 6px; }
   .journey-bar>div { display: none; }
   .journey-bar [data-count] { margin-right: auto; margin-left: auto; font-size: .7rem; }
@@ -127,7 +128,7 @@
   font: 500 .7rem/1.5 var(--font-body); pointer-events: none; }
 .journey-bar, .journey-dock { z-index: 1; }
 .journey-choice { z-index: 2; }
-.journey-ui[data-coastal="true"] .journey-dock { left: auto; right: 20px; bottom: 42px; transform: none; width: min(340px,calc(100% - 40px)); padding: 10px 12px; }
+.journey-ui[data-coastal="true"] .journey-dock { left: auto; right: 20px; top: auto; bottom: 42px; transform: none; width: min(340px,calc(100% - 40px)); max-height: calc(100svh - 130px); overflow-y: auto; touch-action: pan-y; padding: 10px 12px; }
 .journey-ui[data-coastal="true"] .journey-dock [data-prompt] { display: none; }
 .journey-ui[data-coastal="true"] .journey-fixture-label { font-size: .6rem; }
 @media (prefers-reduced-motion:reduce) {

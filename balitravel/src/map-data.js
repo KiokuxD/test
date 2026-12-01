@@ -18,7 +18,7 @@ import {
   PROVINCES,
   BAC_LIEU_PIECE,
   SOUTH_PROVINCE_IDS
-} from "./provinces.generated.js?v=20261130-coastal-user-sky";
+} from "./provinces.generated.js?v=20261201-mobile-scroll";
 
 const NS = "http://www.w3.org/2000/svg";
 

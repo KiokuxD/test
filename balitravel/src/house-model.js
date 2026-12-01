@@ -1,6 +1,6 @@
 // A static georeferenced model shares MapLibre's WebGL context and render schedule.
 async function loadRuntime() {
-  const { GLTFLoader, MeshoptDecoder, ...THREE } = await import('../vendor/three/runtime.js?v=20261130-coastal-user-sky');
+  const { GLTFLoader, MeshoptDecoder, ...THREE } = await import('../vendor/three/runtime.js?v=20261201-mobile-scroll');
   return { THREE, GLTFLoader, MeshoptDecoder };
 }
 

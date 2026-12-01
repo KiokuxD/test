@@ -10,7 +10,7 @@
  *  - Hover và extrusion chia sẻ một renderer để cap, wall và điểm neo luôn khớp.
  */
 
-import { parseRings, solidGeometry, interiorAnchor } from "./svg-geometry.js?v=20261130-coastal-user-sky";
+import { parseRings, solidGeometry, interiorAnchor } from "./svg-geometry.js?v=20261201-mobile-scroll";
 
 const CAP_FILL = "#E5B08B";        // Cam đất nhạt, hài hòa với nền kem
 const CAP_STROKE = "#CB916B";      // Viền cam đất ấm
@@ -264,16 +264,20 @@ export function stageWindow(stageEl, from, to) {
   };
 }
 
-/** Keep the 180vh opening, then 60vh regional dwell, 270vh flight and 70vh house dwell. */
+/** Keep the first 162vh, spread fitting over 42vh, then 24vh overview, 282vh flight and 70vh house dwell. */
 export function mapJourneyProgress(masterProgress, stageEl, viewportHeight) {
   const master = Math.max(0, Math.min(1, masterProgress));
   const cssVh = stageEl ? stageEl.offsetHeight / 680 : 1;
   const totalDistance = stageEl ? stageEl.offsetHeight - (viewportHeight ?? cssVh * 100) : 580;
-  const phaseDistance = cssVh * 180, returnDistance = cssVh * 60;
-  const phaseEnd = phaseDistance / totalDistance, overviewEnd = (phaseDistance + returnDistance) / totalDistance;
-  if (master <= phaseEnd) return { phaseProgress: master / phaseEnd, chapterProgress: 0, chapterActive: false };
+  const fitStart = cssVh * 162 / totalDistance, phaseEnd = cssVh * 204 / totalDistance;
+  const overviewEnd = cssVh * 228 / totalDistance;
+  if (master <= phaseEnd) return {
+    phaseProgress: master <= fitStart ? master * totalDistance / (cssVh * 180)
+      : 0.9 + (master - fitStart) / (phaseEnd - fitStart) * 0.1,
+    chapterProgress: 0, chapterActive: false
+  };
   if (master < overviewEnd) return { phaseProgress: 1, chapterProgress: 0, chapterActive: false };
-  return { phaseProgress: 1, chapterProgress: Math.min(1, (master - overviewEnd) * totalDistance / (cssVh * 270)), chapterActive: true };
+  return { phaseProgress: 1, chapterProgress: Math.min(1, (master - overviewEnd) * totalDistance / (cssVh * 282)), chapterActive: true };
 }
 
 /**
@@ -318,7 +322,10 @@ export function createCameraRig({
     const p = motion?.matches && phase >= 0.45 && phase < 0.8 ? (phase >= 0.65 ? 0.65 : 0.45) : phase;
     const zoomProgress = motion?.matches ? Number(p >= 0.45) : Math.min(1, p / 0.8);
     selectionState.journeyProgress = p;
-    for (const key of ["x", "y", "w", "h"]) view[key] = baseView[key] + (target[key] - baseView[key]) * zoomProgress;
+    // Equal scroll steps give equal scale ratios; keep the existing pan/scale path and endpoints.
+    for (const key of ["w", "h"]) view[key] = baseView[key] * (target[key] / baseView[key]) ** zoomProgress;
+    const panProgress = target.w === baseView.w ? zoomProgress : (view.w - baseView.w) / (target.w - baseView.w);
+    for (const key of ["x", "y"]) view[key] = baseView[key] + (target[key] - baseView[key]) * panProgress;
     writeViewBox();
     const dim = motion?.matches ? Number(p >= 0.45) : Math.max(0, Math.min(1, (p - 0.2) / 0.35));
     provinceEls.forEach(path => { path.style.fillOpacity = String(1 - dim * (path.id === "VN-55" ? 0 : mekongIds.has(path.id) ? 0.1 : 0.78)); });

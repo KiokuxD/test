@@ -8,12 +8,12 @@
  * riêng) để tránh 2 vòng lặp giành nhau gây giật khi cuộn bằng con lăn chuột.
  */
 
-import { mountVietnamMap, MEKONG_PROVINCE_IDS, MAP_VIEW } from "./map-data.js?v=20261130-coastal-user-sky";
-import { validateDetailData } from './detail-data.js?v=20261130-coastal-user-sky';
-import { createDetailController } from './detail-controller.js?v=20261130-coastal-user-sky';
-import { createStreetMapController } from './street-map.js?v=20261130-coastal-user-sky';
-import { createJourneyController } from './journey-controller.js?v=20261130-coastal-user-sky';
-import { createHouseModelLayer, createHouseCampus } from './house-model.js?v=20261130-coastal-user-sky';
+import { mountVietnamMap, MEKONG_PROVINCE_IDS, MAP_VIEW } from "./map-data.js?v=20261201-mobile-scroll";
+import { validateDetailData } from './detail-data.js?v=20261201-mobile-scroll';
+import { createDetailController } from './detail-controller.js?v=20261201-mobile-scroll';
+import { createStreetMapController } from './street-map.js?v=20261201-mobile-scroll';
+import { createJourneyController } from './journey-controller.js?v=20261201-mobile-scroll';
+import { createHouseModelLayer, createHouseCampus } from './house-model.js?v=20261201-mobile-scroll';
 import {
   measureProvince,
   initMapDraw,
@@ -23,7 +23,7 @@ import {
   createExtrusionRig,
   createHudBinder,
   mapJourneyProgress
-} from "./effects.js?v=20261130-coastal-user-sky";
+} from "./effects.js?v=20261201-mobile-scroll";
 
 const BAC_LIEU_ID = "VN-55";
 
@@ -60,9 +60,9 @@ function collectRefs() {
 }
 
 /** Lenis + gsap.ticker: một vòng lặp duy nhất lái cả smooth scroll và ScrollTrigger. */
-function initSmoothScroll(gsap, LenisCtor) {
+function initSmoothScroll(gsap, LenisCtor, chapter) {
   const motion = typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-  let lenis;
+  let lenis, deltaY = 0;
   const tick = time => lenis?.raf(time * 1000);
   const syncMotion = () => {
     if (motion?.matches) {
@@ -74,14 +74,24 @@ function initSmoothScroll(gsap, LenisCtor) {
       return;
     }
     if (lenis) return;
-    lenis = new LenisCtor({ lerp: 0.08, wheelMultiplier: 0.9, smoothWheel: true });
+    lenis = new LenisCtor({ lerp: 0.08, wheelMultiplier: 0.9, smoothWheel: true,
+      virtualScroll: event => { deltaY = event.deltaY; },
+      prevent: node => {
+        if (node !== chapter) return false;
+        const overflow = node.scrollHeight - node.clientHeight;
+        return overflow > 1 && (deltaY < 0 ? node.scrollTop > 1 : deltaY > 0 && node.scrollTop < overflow - 1);
+      }
+    });
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
   };
   syncMotion();
   motion?.addEventListener?.('change', syncMotion);
-  return lenis;
+  return { scrollTo(top) {
+    if (lenis) { lenis.resize(); lenis.scrollTo(top, { immediate: true, force: true }); }
+    else window.scrollTo({ top, behavior: 'instant' });
+  } };
 }
 
 async function bootstrap() {
@@ -141,8 +151,8 @@ async function bootstrap() {
   refs.detailPanel = detail ? document.querySelector(".detail-panel") : null;
   refs.detailSvg = refs.detailPanel?.querySelector(".detail-svg");
   refs.chapter = refs.detailPanel?.querySelector("#bac-lieu-chapter");
-  refs.chapter?.setAttribute('data-lenis-prevent', '');
-  let street, camera, chapterFurniture, journeyController;
+  if (refs.chapter) refs.chapter.style.overscrollBehaviorY = 'auto';
+  let street, camera, chapterFurniture, journeyController, smoothScroll, houseMasterProgress, restoringHouse = false;
   if (refs.detailPanel) {
     refs.streetMap = document.createElement('div');
     refs.streetMap.className = 'street-map';
@@ -163,8 +173,9 @@ async function bootstrap() {
     mapProgress: mapJourneyProgress,
     // Lenis already smooths wheel input; keep the shared journey in sync with actual scroll.
     scrub: true,
-    onJourney: (progress, journey) => {
-      if (journeyController?.isActive()) return;
+    onJourney: (progress, journey, master) => {
+      if (journeyController?.isActive() && !restoringHouse) return;
+      if (!restoringHouse && Number.isFinite(master)) houseMasterProgress = master;
       const hadStreetMap = refs.detailPanel?.classList.contains('has-street-map');
       const ownedArticleFocus = refs.chapter?.contains(document.activeElement);
       const ownedStreetFocus = refs.streetMap?.contains(document.activeElement);
@@ -190,7 +201,8 @@ async function bootstrap() {
       chapterFurniture?.forEach(({ el, rect, display }) => Object.assign(el.style, chapterVisible ? {
         display, position: 'fixed', left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, opacity: String(1 - ease(p / .16))
       } : { display: '', position: '', left: '', top: '', width: '', opacity: '' }));
-      detail?.update(progress, Math.min(1, p / .36)); hud.update();
+      // Keep both registered cameras moving until the graphic handoff finishes.
+      detail?.update(progress, Math.min(1, p / .52)); hud.update();
       const reduced = detail?.diagnostics().reducedMotion;
       const handoff = reduced ? Number(p >= .44) : ease((p - .36) / .16);
       const streetReadable = chapterVisible && handoff === 1;
@@ -232,7 +244,21 @@ async function bootstrap() {
     }
   });
 
-  if (refs.chapter && street) journeyController = createJourneyController({ gsap, refs, street, onExit: () => camera.update() });
+  function restoreHouseProgress() {
+    if (!Number.isFinite(houseMasterProgress)) { camera.update(); return; }
+    const master = houseMasterProgress;
+    restoringHouse = true;
+    try {
+      window.ScrollTrigger.refresh();
+      const trigger = camera.panTween.scrollTrigger;
+      const top = trigger.start + (trigger.end - trigger.start) * master;
+      if (smoothScroll) smoothScroll.scrollTo(top);
+      else window.scrollTo({ top, behavior: 'instant' });
+      window.ScrollTrigger.update();
+      camera.update();
+    } finally { restoringHouse = false; }
+  }
+  if (refs.chapter && street) journeyController = createJourneyController({ gsap, refs, street, onExit: restoreHouseProgress });
   window.addEventListener("balitravel:enter-detail", () => extrusion.stopFloat());
 
   // expose để debug + để giai đoạn 2 gắn tiếp
@@ -245,7 +271,7 @@ async function bootstrap() {
     window.ScrollTrigger.refresh();
   }
   // Start wheel smoothing only after the curtain releases native input.
-  if (Lenis) initSmoothScroll(gsap, Lenis);
+  if (Lenis) smoothScroll = initSmoothScroll(gsap, Lenis, refs.chapter);
   if (journeyController?.isAdmin?.()) {
     window.scrollTo(0, document.documentElement.scrollHeight);
     window.ScrollTrigger.update();

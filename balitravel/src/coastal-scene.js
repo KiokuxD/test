@@ -1,6 +1,6 @@
 // Illustrative metre-scale geometry, guided by the supplied image; not a site survey.
 const clamp = value => Number.isFinite(value) ? Math.max(0, Math.min(1, value)) : 0;
-const loadLocalRuntime = () => import('../vendor/three/runtime.js?v=20261130-coastal-user-sky');
+const loadLocalRuntime = () => import('../vendor/three/runtime.js?v=20261201-mobile-scroll');
 
 export function sampleCoastalCamera(progress) {
   const p = clamp(progress), t = p * p * (3 - 2 * p);
@@ -168,7 +168,9 @@ export function createCoastalScene({ host, win = globalThis.window, loadRuntime 
       waveTime = current.reducedMotion ? 0 : current.time;
       world.waterMaterial.uniforms.time.value = waveTime * .3;
       const skyViewHeight = 5000 * 2 * Math.tan(pose.fov * Math.PI / 360);
-      const skyHeight = skyViewHeight * camera.aspect * 1.16 / world.sky.geometry.parameters.width;
+      // Cover tall horizons and the tilted camera's wider upper corners without stretching clouds.
+      const skyOverscan = Math.max(1.16, 1 + camera.aspect * .06);
+      const skyHeight = skyViewHeight * Math.max(.82, camera.aspect * skyOverscan / world.sky.geometry.parameters.width);
       world.sky.scale.setScalar(skyHeight);
       // Anchor the supplied cloud's peak while allowing ordinary viewport cropping.
       world.sky.position.y = 1.65 + (.595 - (.025 + (.5 - 144 / 864) * skyHeight / skyViewHeight)) * skyViewHeight;

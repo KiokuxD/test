@@ -1,5 +1,5 @@
-import { chooseSprite, mergeVisited } from './journey-math.js?v=20261130-coastal-user-sky';
-import { poseAt, routeGeoJSON, visitedGeoJSON } from './journey-geometry.js?v=20261130-coastal-user-sky';
+import { chooseSprite, mergeVisited } from './journey-math.js?v=20261201-mobile-scroll';
+import { poseAt, routeGeoJSON, visitedGeoJSON } from './journey-geometry.js?v=20261201-mobile-scroll';
 
 // Temporary top-view fixture, not the final perspective sprite artwork.
 // Every direction shares the same design, 64px canvas and center pivot.

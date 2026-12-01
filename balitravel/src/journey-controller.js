@@ -1,9 +1,9 @@
-import { createRoute, poseAt } from './journey-geometry.js?v=20261130-coastal-user-sky';
-import { createJourneyModel, acceptsArticleMessage } from './journey-state.js?v=20261130-coastal-user-sky';
-import { createJourneyMapView } from './journey-map-view.js?v=20261130-coastal-user-sky';
-import { JOURNEY_FIXTURE } from './journey-fixture.js?v=20261130-coastal-user-sky';
-import { sampleTransitDrive } from './journey-math.js?v=20261130-coastal-user-sky';
-import { createCoastalScene } from './coastal-scene.js?v=20261130-coastal-user-sky';
+import { createRoute, poseAt } from './journey-geometry.js?v=20261201-mobile-scroll';
+import { createJourneyModel, acceptsArticleMessage } from './journey-state.js?v=20261201-mobile-scroll';
+import { createJourneyMapView } from './journey-map-view.js?v=20261201-mobile-scroll';
+import { JOURNEY_FIXTURE } from './journey-fixture.js?v=20261201-mobile-scroll';
+import { sampleTransitDrive } from './journey-math.js?v=20261201-mobile-scroll';
+import { createCoastalScene } from './coastal-scene.js?v=20261201-mobile-scroll';
 
 const STORAGE_KEY = 'balitravel:journey:fixture:v1';
 const MAP_UNAVAILABLE_NOTICE = 'The map is not ready. Return to the house and try again.';
@@ -494,13 +494,13 @@ export function createJourneyController({ gsap, refs, street, onExit = () => {} 
     }
   }
   function wheel(event) {
-    if (!active || choosing || transitRun || freeCamera || event.target.closest('button,a,.maplibregl-ctrl')) return;
+    if (!active || choosing || transitRun || freeCamera || event.target.closest('button,a,.maplibregl-ctrl,.journey-dock')) return;
     if (event.ctrlKey || !event.deltaY || Math.abs(event.deltaX)>Math.abs(event.deltaY)) return;
     event.preventDefault(); event.stopPropagation();
     const units=event.deltaMode===1?16:event.deltaMode===2?win.innerHeight:1;
     manual(Math.max(-180,Math.min(180,event.deltaY*units))*.12);
   }
-  function touchstart(event) { if (active && !choosing && !transitRun && !freeCamera && !event.target.closest('button,a')) touchY=event.touches.length===1?event.touches[0].clientY:null; }
+  function touchstart(event) { touchY=null; if (active && !choosing && !transitRun && !freeCamera && !event.target.closest('button,a,.maplibregl-ctrl,.journey-dock')) touchY=event.touches.length===1?event.touches[0].clientY:null; }
   function touchmove(event) {
     if (touchY===null || !active || choosing || transitRun || freeCamera || event.touches.length!==1) return;
     event.preventDefault();event.stopPropagation();
@@ -521,7 +521,7 @@ export function createJourneyController({ gsap, refs, street, onExit = () => {} 
     if (!acceptsArticleMessage(event,pending)) return;
     pending=null;model.discover();notice='The demo page loaded successfully. Discovery recorded for this visit.';draw();
   }
-  function suspend() { const wasTransit=Boolean(transitRun);if(transitRun?.handoff){exit();return;}cancelTransit();model.pause();draw();if(wasTransit&&active)button(model.snapshot().arrived ? 'scene' : 'auto').focus({preventScroll:true}); }
+  function suspend() { touchY=null; const wasTransit=Boolean(transitRun);if(transitRun?.handoff){exit();return;}cancelTransit();model.pause();draw();if(wasTransit&&active)button(model.snapshot().arrived ? 'scene' : 'auto').focus({preventScroll:true}); }
   function hidden() { if (doc.hidden) suspend(); else if (expireArticle()) draw(); }
   entry.addEventListener('click',enter);ui.addEventListener('click',click);
   refs.streetMap.addEventListener('wheel',wheel,{passive:false,capture:true});

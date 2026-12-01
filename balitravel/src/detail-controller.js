@@ -1,6 +1,6 @@
-import { parseRings } from './svg-geometry.js?v=20261130-coastal-user-sky';
-import { createDetailState, reduceDetailState, registerSilhouettes } from './detail-state.js?v=20261130-coastal-user-sky';
-import { mountDetailMap } from './detail-map.js?v=20261130-coastal-user-sky';
+import { parseRings } from './svg-geometry.js?v=20261201-mobile-scroll';
+import { createDetailState, reduceDetailState, registerSilhouettes } from './detail-state.js?v=20261201-mobile-scroll';
+import { mountDetailMap } from './detail-map.js?v=20261201-mobile-scroll';
 
 /** Derives detail UI from the existing journey progress; owns no camera tween. */
 export function createDetailController({ gsap, refs, data, extrusion }) {

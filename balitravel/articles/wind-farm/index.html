@@ -1,10 +1,124 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:">
-<title>Wind Farm — Article Loading Demo</title>
-<style>body{margin:0;background:#f4f1ea;color:#214e4c;font:18px/1.7 Georgia,serif}main{max-width:640px;margin:12vh auto;padding:28px}h1{font-size:clamp(36px,6vw,64px);line-height:1.15}small{font:13px/1.6 system-ui}button{min-height:44px;padding:12px 20px;background:#214e4c;color:white;border:0;cursor:pointer}</style></head>
-<body><main><small>BẠC LIÊU · INTERACTION DEMO</small><h1>Where the Wind Meets</h1>
-<p>This demo tests opening an article in a new tab and confirming that it has loaded.</p>
-<p>The full wind farm article, photos and official website link are not available in this demo.</p>
-<p id="status" role="status">Confirming with the map…</p><button id="return">Return to map</button>
-</main><script src="./ready.js"></script></body></html>
+<html lang="en" data-type="place">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="page-type" content="place">
+  <meta name="site-kind" content="other">
+  <meta name="page-kind" content="place">
+  <meta name="theme-color" content="#f4f1ea">
+  <meta name="description" content="Discover the coastal side of Bạc Liêu at Vĩnh Trạch Đông Wind Farm, with practical visit information and directions to the Công Lý site.">
+  <meta property="og:title" content="Bạc Liêu Wind Farm · Balitravel">
+  <meta property="og:description" content="Explore the coastal side of Bạc Liêu, with a practical guide to the Công Lý wind farm at Vĩnh Trạch Đông.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="../../assets/wind-farm-article/coastal-fishing-phan-thanh-cuong.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Bạc Liêu Wind Farm · Balitravel</title>
+  <link rel="preload" as="image" href="../../assets/wind-farm-article/coastal-fishing-phan-thanh-cuong.webp">
+  <link rel="stylesheet" href="../house/house.css?v=20261201-travel-articles">
+  <link rel="stylesheet" href="./wind-farm.css?v=20261201-travel-articles">
+</head>
+<body class="wind-page">
+  <a class="skip-link" href="#wind-farm">Skip to content</a>
+  <header class="house-header">
+    <a class="house-brand" href="../../" aria-label="Balitravel home">Balitravel</a>
+    <nav aria-label="On this page">
+      <a href="#wind-farm">The wind farm</a>
+      <a href="#landscape">The landscape</a>
+      <a href="#visit">Plan your visit</a>
+    </nav>
+    <a class="house-back" href="../../"><span aria-hidden="true">←</span> Back to journey</a>
+  </header>
+  <main id="top">
+    <section class="house-hero" aria-labelledby="wind-title">
+      <img class="house-hero__photo" src="../../assets/wind-farm-article/coastal-fishing-phan-thanh-cuong.webp" width="2488" height="1437" fetchpriority="high" alt="People lifting fishing nets in shallow coastal water beneath a low sun, with rows of wind turbines across the horizon">
+      <p class="wind-photo-credit">PHOTO: PHAN THANH CUONG</p>
+      <div class="house-hero__copy">
+        <p class="eyebrow">Bạc Liêu · Vietnam</p>
+        <h1 id="wind-title">Bạc Liêu<br>Wind Farm</h1>
+        <div class="house-hero__bottom">
+          <p>Explore the coastal side of Bạc Liêu.</p>
+          <a class="house-hero__scroll" href="#wind-farm">Discover the coast <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+    <section class="house-intro house-wrap" id="wind-farm" aria-label="About the wind farm">
+      <p class="eyebrow">Where the land meets the wind</p>
+      <p>At Vĩnh Trạch Đông, Bạc Liêu Wind Farm is a coastal stop for travellers exploring the area beyond the city.</p>
+    </section>
+    <section class="house-story house-story--interior house-wrap wind-overview" id="landscape" aria-labelledby="landscape-title">
+      <div class="house-story__copy">
+        <p class="eyebrow">Bạc Liêu Wind Farm</p>
+        <h2 id="landscape-title">A destination<br>by the sea.</h2>
+        <p>The wind farm combines a renewable-energy setting with the openness of Bạc Liêu's coast. Come for the seafront atmosphere and a different perspective on the area.</p>
+      </div>
+      <figure class="house-story__photo house-story__photo--uncropped">
+        <img src="../../assets/wind-farm-article/diengio5.webp" width="1170" height="658" loading="lazy" decoding="async" alt="An aerial view of wind turbines and connecting piers over tidal shallows in warm pink and gold light">
+      </figure>
+    </section>
+    <section class="house-story house-story--architecture house-wrap wind-photography" aria-labelledby="photo-title">
+      <figure class="house-story__photo house-story__photo--uncropped">
+        <img src="../../assets/wind-farm-article/diengio2.webp" width="475" height="645" loading="lazy" decoding="async" alt="A row of white wind turbines on yellow bases receding into the distance above choppy coastal water">
+      </figure>
+      <div class="house-story__copy">
+        <p class="eyebrow">Visiting the wind farm</p>
+        <h2 id="photo-title">A short coastal<br>excursion.</h2>
+        <p>Allow around 45–60 minutes for a short visit, with travel time added separately. Keep the rest of the day for exploring more of Bạc Liêu.</p>
+      </div>
+      <figure class="house-architecture-detail wind-portrait">
+        <img src="../../assets/wind-farm-article/diengio3.webp" width="640" height="480" loading="lazy" decoding="async" alt="A concrete pier leading towards wind turbines beneath a blue and cloudy sky, with a Vietnamese flag in the foreground">
+      </figure>
+    </section>
+    <section class="house-story house-wrap wind-shore" aria-labelledby="shore-title">
+      <div class="house-story__copy">
+        <p class="eyebrow">Explore Bạc Liêu</p>
+        <h2 id="shore-title">From the city<br>to the coast.</h2>
+        <p>Combine the wind farm with the House of the Prince of Bạc Liêu for an introduction to the area's heritage and coastal landscape.</p>
+      </div>
+      <figure class="house-story__photo house-story__photo--uncropped">
+        <img src="../../assets/wind-farm-article/diengio4.webp" width="600" height="400" loading="lazy" decoding="async" alt="A young cyclist riding along a grassy embankment with white wind turbines behind a metal fence">
+      </figure>
+    </section>
+    <section class="house-visit" id="visit" aria-labelledby="visit-title">
+      <div class="house-story house-wrap wind-practical">
+        <div class="house-story__copy">
+          <p class="eyebrow">Plan your visit</p>
+          <h2 id="visit-title">Before you head<br>to the coast.</h2>
+          <p class="house-note">Confirm current opening hours, admission and pier access before travelling.</p>
+          <p>Check which visitor areas are open and whether transport or guided access is required. Follow staff instructions and stay within designated visitor areas.</p>
+          <p>If step-free access or a shorter walk matters, check the entrance, walking distance and available assistance before setting off.</p>
+        </div>
+        <div class="house-story__copy">
+          <dl class="house-facts">
+            <div><dt>Location</dt><dd>Vĩnh Trạch Đông coastal area · Bạc Liêu</dd></div>
+            <div><dt>Site</dt><dd>Bạc Liêu / Công Lý wind farm</dd></div>
+          </dl>
+          <ul class="house-tips">
+            <li>Bring drinking water, sun protection and comfortable shoes with grip.</li>
+            <li>Check the weather before leaving. Follow any closure or severe-weather instructions.</li>
+            <li>Supervise children near the rails and keep bags and litter with you.</li>
+            <li>Arrange your return transport before travelling out to the coast.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="house-directions house-wrap" id="directions" aria-labelledby="directions-title">
+      <div><h2 id="directions-title">Choose the right<br>wind farm.</h2></div>
+      <div>
+        <p>Search for “Điện gió Bạc Liêu Công Lý Vĩnh Trạch Đông” in your map app. Confirm the destination with your driver and ask where visitors should enter.</p>
+        <p>The Công Lý / Bạc Liêu site at Vĩnh Trạch Đông and Hòa Bình 1 Wind Farm Resort are separate destinations. Check the site name when arranging transport.</p>
+        <a class="house-link" href="https://www.google.com/maps/search/?api=1&amp;query=%C4%90i%E1%BB%87n+gi%C3%B3+B%E1%BA%A1c+Li%C3%AAu+C%C3%B4ng+L%C3%BD+V%C4%A9nh+Tr%E1%BA%A1ch+%C4%90%C3%B4ng" target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="house-footer">
+    <p>Balitravel · Bạc Liêu, Vietnam</p>
+    <details>
+      <summary>Sources &amp; photo credits</summary>
+      <p>Background and location: <a href="https://sso.tuoitre.vn/su-kien/binh-chon-diem-den/thong-tin-dia-diem/10-diem-du-lich-dien-gio.pdf" target="_blank" rel="noopener noreferrer">Công Lý destination entry (PDF)</a> and <a href="https://www.vietnamairlines.com/vn/vi/plan-book/travel/travel-guide/canh-dong-dien-gio-bac-lieu" target="_blank" rel="noopener noreferrer">Vietnam Airlines visitor guide</a>. Site distinction: <a href="https://resorthoabinh1.vn/lien-he/" target="_blank" rel="noopener noreferrer">Hòa Bình 1 operator</a>. Sources checked 1 December 2026; current access, hours and admission remain unconfirmed. Suggested duration and itinerary tips are editorial travel advice.</p>
+      <p id="photo-credits">Opening photograph — PHOTO: PHAN THANH CUONG. Supplied by the user; reuse permission and capture date remain unverified. Converted to WebP without cropping; the opening frame crops responsively to fill the screen.</p>
+      <p>The four supporting photographs were supplied by the user as diengio2.jpg, diengio3.jpg, diengio4.jpg and diengio5.webp. The aerial photograph bears a VietNamNet watermark, retained in full. Individual photographers, capture dates and reuse permissions remain unverified. Supporting photographs retain their full frames; photographs do not establish current access conditions.</p>
+    </details>
+  </footer>
+</body>
+</html>

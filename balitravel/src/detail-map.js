@@ -1,4 +1,4 @@
-import { parseRings, solidGeometry, interiorAnchor } from './svg-geometry.js?v=20261201-mobile-scroll';
+import { parseRings, solidGeometry, interiorAnchor } from './svg-geometry.js?v=20261201-travel-articles';
 
 /** Scoped SVG 2.5D renderer; data/provenance validation belongs to the caller. */
 export function mountDetailMap({ svg, data, gsap, reducedMotion = false }) {

@@ -109,12 +109,12 @@ html.is-loading { overflow: hidden; }
 .street-map[hidden] { display: none; }
 .has-street-map .detail-svg { visibility: hidden; pointer-events: none; }
 .has-street-map .detail-story { position: relative; z-index: 2; background: var(--bg-paper); align-self: stretch; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
-.has-street-map .street-map { right: var(--chapter-rail, 0px); }
+.has-street-map .street-map { right: 0; }
 .street-map .maplibregl-ctrl-attrib { font: 10px/1.5 var(--font-body); color: var(--ink-muted); background: var(--bg-paper); }
 .street-map .maplibregl-ctrl-attrib a { color: var(--cap-fill); }
 .street-map__marker { width: 8px; height: 8px; border: 2px solid var(--bg-paper); border-radius: 50%; background: var(--cap-fill); pointer-events: none; }
 @media (max-width: 1024px) {
-  #scroll-stage[data-chapter="bac-lieu"] .street-map { bottom: auto; height: 52svh; min-height: 0; }
+  #scroll-stage[data-chapter="bac-lieu"] .street-map { inset: 0; height: 100%; min-height: 0; }
 }
 .chapter-kicker { margin: 0 0 .8rem; color: var(--ink-muted); font: 600 .68rem/1.5 var(--font-body); letter-spacing: .12em; text-transform: uppercase; }
 .detail-story h2 { margin: 0 0 1rem; color: var(--cap-fill); font: italic 400 clamp(2rem, 3.1vw, 3.25rem)/1.12 var(--font-display); }
@@ -124,7 +124,9 @@ html.is-loading { overflow: hidden; }
 .chapter-copy strong { font-weight: 700; }
 .chapter-source { display: inline-block; margin-top: 1.25rem; color: var(--cap-fill); font: 600 .76rem/1.5 var(--font-body); text-underline-offset: .22em; }
 .chapter-source:focus-visible { outline-color: var(--cap-fill); }
-.chapter-about { align-self: flex-start; min-height: 44px; margin-top: 1.5rem; padding: .6rem .9rem; border: 1px solid #66827a; border-radius: 5px; background: transparent; color: #4f6963; font: 600 .8rem/1.4 var(--font-body); cursor: default; }
+.chapter-about { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; margin-top: 1.5rem; padding: .6rem .9rem; border: 1px solid #66827a; border-radius: 5px; background: transparent; color: #4f6963; font: 600 .8rem/1.4 var(--font-body); text-decoration: none; cursor: pointer; transition: background .2s, color .2s; }
+.chapter-about:hover { background: #214e4c; color: #fff; }
+.chapter-about:focus-visible { outline: 2px solid #214e4c; outline-offset: 4px; }
 .chapter-about + .journey-entry { margin-top: .75rem; }
 .detail-eyebrow { font: 600 10px var(--font-body); letter-spacing: .12em; color: #134E5E; }
 .detail-toolbar p { font: clamp(20px, 2.4vw, 34px) var(--font-display); margin: 10px 0 0; }
@@ -523,9 +525,11 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--gold-stroke);
+  outline: 2px solid var(--cap-fill);
   outline-offset: 4px;
 }
+
+.detail-panel:focus, .map-stage:focus, .detail-svg:focus { outline: none; }
 
 @media (max-width: 1024px) {
   .sticky-viewport {
@@ -582,7 +586,7 @@ body {
   #scroll-stage[data-chapter="bac-lieu"] .detail-toolbar,
   #scroll-stage[data-chapter="bac-lieu"] .detail-credit { display: none; }
   #scroll-stage[data-chapter="bac-lieu"] .detail-panel.has-chapter .detail-svg { grid-column: 1; grid-row: 1; }
-  #scroll-stage[data-chapter="bac-lieu"] .detail-panel.has-chapter .detail-story { grid-column: 1; grid-row: 2; max-width: none; min-height: 0; max-height: 100%; overflow-y: auto; margin: 0; padding: 1.25rem clamp(1.25rem, 5vw, 3rem); }
+  #scroll-stage[data-chapter="bac-lieu"] .detail-panel.has-chapter .detail-story { grid-column: 1; grid-row: 2; align-self: end; max-width: none; min-height: 0; max-height: 48svh; overflow-y: auto; margin: 0; padding: 3rem clamp(1.25rem, 5vw, 3rem) 1.25rem; background: linear-gradient(to bottom, transparent, var(--bg-paper) 2.5rem); }
   #scroll-stage[data-chapter="bac-lieu"] .house-illustration { height: clamp(110px, 17vh, 150px); }
   #scroll-stage[data-chapter="bac-lieu"] .chapter-source { margin-top: .65rem; }
   #scroll-stage[data-chapter="bac-lieu"] .detail-story h2 { font-size: clamp(1.5rem, 5.5vw, 2.25rem); }
@@ -676,6 +680,12 @@ body {
   #scroll-stage[data-chapter="bac-lieu"] .detail-credit { display: none; }
   #scroll-stage[data-chapter="bac-lieu"] .detail-panel.has-chapter .detail-svg { grid-column: 1; grid-row: 1; }
   #scroll-stage[data-chapter="bac-lieu"] .detail-panel.has-chapter .detail-story { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; justify-content: safe center; align-self: stretch; min-height: 0; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; max-width: none; margin: 0; padding: clamp(24px, 2.4vw, 36px); }
+  #scroll-stage[data-chapter="bac-lieu"] .detail-panel.has-chapter.has-street-map .detail-story {
+    width: calc(100% + 96px);
+    margin-left: -96px;
+    padding-left: calc(clamp(24px, 2.4vw, 36px) + 96px);
+    background: linear-gradient(to right, transparent, var(--bg-paper) 96px);
+  }
   #scroll-stage[data-chapter="bac-lieu"] .detail-story > * { flex-shrink: 0; }
   #scroll-stage[data-chapter="bac-lieu"] .detail-story h2 { font-size: clamp(2rem, 2.4vw, 2.5rem); }
   #scroll-stage[data-chapter="bac-lieu"] .chapter-copy { max-width: 38ch; }

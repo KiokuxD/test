@@ -1,0 +1,23 @@
+/* Reuse the house article's typography, palette, navigation and visit patterns. */
+.wind-page .house-hero{background:#1c3036}
+.wind-page .house-hero__photo{object-fit:cover;object-position:center top;max-width:none;left:0;transform:none}
+.wind-page .wind-photo-credit{position:absolute;top:16px;right:var(--gutter);margin:0;padding:5px 8px;font-size:10px;line-height:1.4;letter-spacing:.08em;background:rgba(10,25,26,.72);color:#fff}
+.wind-page .house-hero::before{background:linear-gradient(0deg,rgba(10,25,26,.9),rgba(10,25,26,.28) 44%,rgba(10,25,26,0) 76%)}
+.wind-page .wind-overview .house-story__photo{width:min(100%,1170px)}
+.wind-page .wind-photography{grid-template-columns:minmax(0,.85fr) minmax(0,1.2fr)}
+.wind-page .wind-photography>.house-story__photo{width:min(100%,380px);justify-self:center;margin-top:72px}
+.wind-page .wind-portrait{width:min(100%,540px)}
+.wind-page .wind-shore{grid-template-columns:minmax(0,.85fr) minmax(0,1.2fr);padding-block:16px 112px}
+.wind-page .wind-shore .house-story__photo{width:min(100%,600px);justify-self:end}
+.wind-page .wind-practical{grid-template-columns:1fr 1fr}
+.wind-page .wind-practical .house-facts{margin-top:0}
+.wind-page .wind-practical .house-note{font-size:17px;color:var(--ink)}
+.wind-page .house-footer details{overflow-wrap:anywhere}
+@media(max-width:640px){
+ .wind-page .house-hero{height:auto;min-height:540px;max-height:none}
+ .wind-page .house-hero__photo{object-position:center top}
+ .wind-page .wind-photography,.wind-page .wind-shore,.wind-page .wind-practical{grid-template-columns:1fr}
+ .wind-page .wind-photography>.house-story__photo{margin-top:0}
+ .wind-page .wind-portrait{width:min(100%,540px);justify-self:stretch;margin-top:0}
+ .wind-page .wind-shore{padding-block:0 64px}
+}

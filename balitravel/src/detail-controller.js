@@ -1,6 +1,6 @@
-import { parseRings } from './svg-geometry.js?v=20261201-mobile-scroll';
-import { createDetailState, reduceDetailState, registerSilhouettes } from './detail-state.js?v=20261201-mobile-scroll';
-import { mountDetailMap } from './detail-map.js?v=20261201-mobile-scroll';
+import { parseRings } from './svg-geometry.js?v=20261201-travel-articles';
+import { createDetailState, reduceDetailState, registerSilhouettes } from './detail-state.js?v=20261201-travel-articles';
+import { mountDetailMap } from './detail-map.js?v=20261201-travel-articles';
 
 /** Derives detail UI from the existing journey progress; owns no camera tween. */
 export function createDetailController({ gsap, refs, data, extrusion }) {
@@ -8,9 +8,10 @@ export function createDetailController({ gsap, refs, data, extrusion }) {
   const panel = document.createElement('section');
   panel.className = 'detail-panel'; panel.hidden = true; panel.inert = true; panel.setAttribute('aria-label', 'Bạc Liêu — historical districts');
   panel.innerHTML = '<header class="detail-toolbar"><div><span class="detail-eyebrow">BẠC LIÊU · HISTORIC DISTRICTS</span><p>Seven districts, one coastal region.</p></div><span class="detail-scroll-hint">Scroll back to the Vietnam overview.</span></header><svg id="baclieu-detail-svg" class="detail-svg" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid meet" role="group" tabindex="-1" aria-label="Historical districts of Bạc Liêu before 2025"></svg><article class="detail-story" id="bac-lieu-chapter" aria-labelledby="bac-lieu-chapter-title" hidden aria-hidden="true" inert><p class="chapter-kicker">Bạc Liêu · Architecture</p><h2 id="bac-lieu-chapter-title">The House of the Prince of Bạc Liêu</h2><p class="chapter-subtitle">Echoes of a golden age in the Mekong Delta</p><p class="chapter-copy">On the banks of the Bạc Liêu River, the house preserves the architecture and way of life of a wealthy southern Vietnamese family in the <strong>early 20th century</strong>.</p><p class="chapter-copy">It is also associated with stories of <strong>Trần Trinh Huy</strong>, better known as Công tử Bạc Liêu.</p><a class="chapter-source" href="https://www.google.com/maps/search/?api=1&amp;query=House+of+the+Prince+of+Bac+Lieu&amp;query_place_id=ChIJs8K_M5EJoTERpMpZTcdUR78" target="_blank" rel="noopener noreferrer">Google Maps <span aria-hidden="true">↗</span></a><a class="chapter-source" href="https://vietnamtourism.gov.vn/post/34786" target="_blank" rel="noopener noreferrer">Source: Vietnam National Authority of Tourism <span aria-hidden="true">↗</span></a></article><p class="detail-credit">Administrative boundaries: 2020 · geoBoundaries / OCHA · CC BY 3.0 IGO</p>';
-  const about = document.createElement('button');
-  about.type = 'button'; about.className = 'chapter-about'; about.disabled = true;
-  about.textContent = 'About the house · Coming soon'; about.setAttribute('data-house-about', '');
+  const about = document.createElement('a');
+  about.className = 'chapter-about'; about.setAttribute('href', './articles/house/');
+  about.setAttribute('target', '_blank'); about.setAttribute('rel', 'noopener noreferrer');
+  about.textContent = 'About the house'; about.setAttribute('data-house-about', '');
   panel.querySelector('#bac-lieu-chapter').appendChild(about);
   host.append(panel);
   const svg = panel.querySelector('svg');

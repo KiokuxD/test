@@ -18,7 +18,7 @@ import {
   PROVINCES,
   BAC_LIEU_PIECE,
   SOUTH_PROVINCE_IDS
-} from "./provinces.generated.js?v=20261201-mobile-scroll";
+} from "./provinces.generated.js?v=20261201-travel-articles";
 
 const NS = "http://www.w3.org/2000/svg";
 

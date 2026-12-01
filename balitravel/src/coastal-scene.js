@@ -1,6 +1,6 @@
 // Illustrative metre-scale geometry, guided by the supplied image; not a site survey.
 const clamp = value => Number.isFinite(value) ? Math.max(0, Math.min(1, value)) : 0;
-const loadLocalRuntime = () => import('../vendor/three/runtime.js?v=20261201-mobile-scroll');
+const loadLocalRuntime = () => import('../vendor/three/runtime.js?v=20261201-travel-articles');
 
 export function sampleCoastalCamera(progress) {
   const p = clamp(progress), t = p * p * (3 - 2 * p);
@@ -36,15 +36,16 @@ function buildWorld(T, resources, textures) {
   }
   // Reuse one bay's geometry across the full pier; deck top is the walking datum y=0.
   const decks = [], edges = [], posts = [], beams = [], supports = [], seams = [];
-  for (let i = 0; i < 150; i++) {
-    const z = 30 - i * 3;
-    decks.push([0, -.16, z - 1.5, 3.3, .32, 3]);
+  // Keep near detail; longer distant bays carry the endpoint below one screen pixel.
+  for (let i = 0; i < 250; i++) {
+    const span = i < 150 ? 3 : 30, z = i < 150 ? 30 - i * 3 : -420 - (i - 150) * 30;
+    decks.push([0, -.16, z - span / 2, 3.3, .32, span]);
     seams.push([0, .003, z, 3.25, .005, .014]);
     for (const side of [-1, 1]) {
-      edges.push([side * 2.29, -.025, z - 1.5, 1.28, .45, 3]);
+      edges.push([side * 2.29, -.025, z - span / 2, 1.28, .45, span]);
       posts.push([side * 2.83, .75, z, .13, 1.1, .13]);
       for (const y of [.4, .79, 1.18]) {
-        beams.push([side * 2.83, y, z - 1.5, .08, .095, 3]);
+        beams.push([side * 2.83, y, z - span / 2, .08, .095, span]);
       }
       if (i % 2 === 0) supports.push([side * 2.15, -2.35, z, .5, 4.4, .5]);
     }
@@ -108,7 +109,7 @@ function buildWorld(T, resources, textures) {
     map: textures.sky, depthWrite: false, toneMapped: false, fog: false })), 0, 465, -4990, 1, 1, 1);
   sky.name = 'coastal-sky'; sky.renderOrder = -1;
   const water = own(new T.Water(own(new T.PlaneGeometry(16000, 16000)), {
-    textureWidth: 384, textureHeight: 384, waterNormals: textures.waterNormal, reflectionStrength: .12, diffuseTint: 0xa0d1ed,
+    textureWidth: 384, textureHeight: 384, waterNormals: textures.waterNormal, reflectionStrength: .12, diffuseTint: 0x94c9ef,
     sunDirection: new T.Vector3(-90, 60, 40).normalize(), sunColor: 0xfffbef,
     waterColor: 0x3a91b3, distortionScale: 2.5, fog: true
   }));

@@ -8,12 +8,12 @@
  * riêng) để tránh 2 vòng lặp giành nhau gây giật khi cuộn bằng con lăn chuột.
  */
 
-import { mountVietnamMap, MEKONG_PROVINCE_IDS, MAP_VIEW } from "./map-data.js?v=20261201-mobile-scroll";
-import { validateDetailData } from './detail-data.js?v=20261201-mobile-scroll';
-import { createDetailController } from './detail-controller.js?v=20261201-mobile-scroll';
-import { createStreetMapController } from './street-map.js?v=20261201-mobile-scroll';
-import { createJourneyController } from './journey-controller.js?v=20261201-mobile-scroll';
-import { createHouseModelLayer, createHouseCampus } from './house-model.js?v=20261201-mobile-scroll';
+import { mountVietnamMap, MEKONG_PROVINCE_IDS, MAP_VIEW } from "./map-data.js?v=20261201-travel-articles";
+import { validateDetailData } from './detail-data.js?v=20261201-travel-articles';
+import { createDetailController } from './detail-controller.js?v=20261201-travel-articles';
+import { createStreetMapController } from './street-map.js?v=20261201-travel-articles';
+import { createJourneyController } from './journey-controller.js?v=20261201-travel-articles';
+import { createHouseModelLayer, createHouseCampus } from './house-model.js?v=20261201-travel-articles';
 import {
   measureProvince,
   initMapDraw,
@@ -23,7 +23,7 @@ import {
   createExtrusionRig,
   createHudBinder,
   mapJourneyProgress
-} from "./effects.js?v=20261201-mobile-scroll";
+} from "./effects.js?v=20261201-travel-articles";
 
 const BAC_LIEU_ID = "VN-55";
 
@@ -189,7 +189,9 @@ async function bootstrap() {
       if (!detail?.isActive()) detail?.update(progress, 0);
       const chapterVisible = Boolean(refs.chapter && journey.chapterActive && journey.chapterProgress > 0 && detail?.isActive());
       const p = journey.chapterProgress, ease = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
-      const chapterOpacity = chapterVisible ? ease((p - .52) / .18) : 0;
+      const reduced = detail?.diagnostics().reducedMotion;
+      // The house camera finishes first; the remaining scroll opens the story toward the left.
+      const chapterOpacity = chapterVisible ? (reduced ? Number(p >= 1) : ease(journey.chapterRevealProgress || 0)) : 0;
       const chapterReadable = chapterOpacity === 1;
       if (chapterVisible && !hadStreetMap) chapterFurniture = [...refs.detailPanel.querySelectorAll('.detail-toolbar, .detail-credit')]
         .map(el => ({ el, rect: el.getBoundingClientRect(), display: getComputedStyle(el).display }));
@@ -203,7 +205,6 @@ async function bootstrap() {
       } : { display: '', position: '', left: '', top: '', width: '', opacity: '' }));
       // Keep both registered cameras moving until the graphic handoff finishes.
       detail?.update(progress, Math.min(1, p / .52)); hud.update();
-      const reduced = detail?.diagnostics().reducedMotion;
       const handoff = reduced ? Number(p >= .44) : ease((p - .36) / .16);
       const streetReadable = chapterVisible && handoff === 1;
       if (ownedStreetFocus && !streetReadable && detail?.isActive()) {
@@ -233,6 +234,7 @@ async function bootstrap() {
         refs.chapter.inert = !chapterReadable;
         refs.chapter.setAttribute("aria-hidden", String(!chapterReadable));
         refs.chapter.style.opacity = String(chapterOpacity);
+        refs.chapter.style.clipPath = `inset(0 0 0 ${Math.round((1 - chapterOpacity) * 1000000) / 10000}%)`;
         refs.chapter.style.visibility = chapterOpacity === 0 ? 'hidden' : 'visible';
       }
     },

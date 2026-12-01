@@ -10,7 +10,7 @@ button.journey-marker { min-width: 44px; min-height: 44px; padding: 9px 12px; cu
   box-shadow: 0 3px 10px #234d4b24; text-align: center; touch-action: manipulation;
   transition: background-color 150ms ease-out, border-color 150ms ease-out; }
 button.journey-marker:hover { background: #f8e5c9; }
-button.journey-marker:focus-visible { outline: 3px solid #d77845; outline-offset: 4px; }
+button.journey-marker:focus-visible { outline: 2px solid #214e4c; outline-offset: 4px; }
 button.journey-marker--npc, button.journey-marker--cloud { padding: 0; border: 0;
   background: transparent; box-shadow: none; }
 button.journey-marker--npc:hover, button.journey-marker--cloud:hover { background: transparent; }

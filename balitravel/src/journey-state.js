@@ -1,4 +1,4 @@
-import { poseAt, traversedBetween, addVisited } from './journey-geometry.js?v=20261201-mobile-scroll';
+import { poseAt, traversedBetween, addVisited } from './journey-geometry.js?v=20261201-travel-articles';
 
 export const JOURNEY_MOTION = Object.freeze({
   manualSpeedMps: 24, autoSpeedMps: 22, guideSpeedMps: 6,

@@ -1,9 +1,9 @@
-import { createRoute, poseAt } from './journey-geometry.js?v=20261201-mobile-scroll';
-import { createJourneyModel, acceptsArticleMessage } from './journey-state.js?v=20261201-mobile-scroll';
-import { createJourneyMapView } from './journey-map-view.js?v=20261201-mobile-scroll';
-import { JOURNEY_FIXTURE } from './journey-fixture.js?v=20261201-mobile-scroll';
-import { sampleTransitDrive } from './journey-math.js?v=20261201-mobile-scroll';
-import { createCoastalScene } from './coastal-scene.js?v=20261201-mobile-scroll';
+import { createRoute, poseAt } from './journey-geometry.js?v=20261201-travel-articles';
+import { createJourneyModel, acceptsArticleMessage } from './journey-state.js?v=20261201-travel-articles';
+import { createJourneyMapView } from './journey-map-view.js?v=20261201-travel-articles';
+import { JOURNEY_FIXTURE } from './journey-fixture.js?v=20261201-travel-articles';
+import { sampleTransitDrive } from './journey-math.js?v=20261201-travel-articles';
+import { createCoastalScene } from './coastal-scene.js?v=20261201-travel-articles';
 
 const STORAGE_KEY = 'balitravel:journey:fixture:v1';
 const MAP_UNAVAILABLE_NOTICE = 'The map is not ready. Return to the house and try again.';
@@ -31,7 +31,7 @@ export function createJourneyController({ gsap, refs, street, onExit = () => {} 
   let transitRun = null;
   let freeCamera = false, freePose = null;
   let coastalScene = null, coastalReady = false, coastalTarget = 0, coastalProgress = 0, coastalTime = 0;
-  let coastalMapInert = null, coastalFocus = null, coastalDeadline = null;
+  let coastalMapInert = null, coastalFocus = null, coastalDeadline = null, coastalMapPose = null;
   let coastalNeedsRender = true;
   const cameraHandlers = ['dragPan','scrollZoom','dragRotate','keyboard','doubleClickZoom','boxZoom','touchZoomRotate','touchPitch'];
   let motionTick={id:0,dt:0,before:0,after:0,simulationSeconds:0,maxStepOverrunM:0};
@@ -46,10 +46,19 @@ export function createJourneyController({ gsap, refs, street, onExit = () => {} 
   const backArrow = '<button type="button" class="journey-back" data-action="exit" aria-label="Back to the house" title="Back to the house"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
   ui.innerHTML = `<header class="journey-bar">${backArrow}
     <nav class="journey-admin" aria-label="Map controls"><button data-action="camera" aria-pressed="false" hidden>Free camera</button><button data-action="auto" aria-pressed="false">Autopilot</button></nav></header>
-    <section class="journey-coastal" hidden aria-label="Illustrative 3D view of Bạc Liêu Wind Farm"><div class="journey-coastal__canvas"></div><p class="journey-coastal__hint">Scroll to step onto the pier · Scroll back to the map</p></section>
+    <section class="journey-coastal" hidden aria-label="Illustrative 3D view of Bạc Liêu Wind Farm"><div class="journey-coastal__canvas"></div>
+      <section class="journey-coastal__intro" aria-labelledby="coastal-intro-title" tabindex="0">
+        <p class="journey-eyebrow">BẠC LIÊU · THE COAST</p>
+        <h2 id="coastal-intro-title">Bạc Liêu<br> Wind Farm</h2>
+        <p class="journey-coastal__subtitle">Sea air. An open horizon.</p>
+        <p>A long pier, white turbines and an open coastal horizon. Explore the view, then see photographs and the essentials for a visit.</p>
+        <a class="journey-coastal__about" data-wind-about href="./articles/wind-farm/" target="_blank" rel="noopener noreferrer">About the wind farm <span aria-hidden="true">↗</span></a>
+        <small>Illustrative 3D view · See the guide for visitor access.</small>
+      </section>
+      <p class="journey-coastal__hint">Scroll to step onto the pier · Scroll back to the map</p></section>
     <section class="journey-choice" aria-labelledby="journey-choice-title" tabindex="-1">
       <p class="journey-eyebrow">CHOOSE YOUR JOURNEY</p><h2 id="journey-choice-title">From town to sea.</h2>
-      <p>The Prince’s House → Bạc Liêu Wind Farm</p><p>A short transition takes you straight to the wind farm’s coastal viewpoint. No driving route or visitor entrance is implied. The demo article uses placeholder content. Your position is not saved.</p>
+      <p>The Prince’s House → Bạc Liêu Wind Farm</p><p>A short transition takes you straight to the wind farm’s coastal viewpoint. No driving route or visitor entrance is implied. Your position is not saved.</p>
       <button data-action="start">Let’s go</button>
     </section><div class="journey-arrival" hidden></div>
     <footer class="journey-dock"><p class="journey-fixture-label" data-road-position>OSM roads · Placeholder artwork</p>
@@ -104,6 +113,8 @@ export function createJourneyController({ gsap, refs, street, onExit = () => {} 
   const button = name => q(`[data-action="${name}"]`);
   function hideCoast(dispose = false) {
     coastalTarget = coastalProgress = 0; coastalNeedsRender = true;
+    coastalMapPose = null;
+    if (q('.journey-coastal').contains?.(doc.activeElement)) button('exit').focus({preventScroll:true});
     q('.journey-coastal').hidden = true; delete ui.dataset.coastal;
     if (coastalMapInert !== null) refs.streetMap.inert = coastalMapInert;
     coastalMapInert = null;
@@ -138,22 +149,36 @@ export function createJourneyController({ gsap, refs, street, onExit = () => {} 
   }
   function tickCoast(dt) {
     if (!coastalReady) return false;
+    if (coastalScene.diagnostics().errors?.length) {
+      hideCoast(true); notice = 'The 3D view was interrupted. You can still use the map or return to the house.'; draw(); return false;
+    }
     const previous = coastalProgress, still = reduced();
     const error = coastalTarget - coastalProgress;
     coastalProgress = Math.abs(error) < .001 ? coastalTarget : coastalProgress + error * (still ? 1 : -Math.expm1(-dt * 10));
-    if (coastalProgress === 0) { if (coastalMapInert !== null) { hideCoast(); draw(); } return false; }
+    if (coastalProgress === 0) { if (coastalMapPose) { hideCoast(); draw(); } return false; }
+    coastalMapPose ||= {...cameraPose};
+    const mapProgress = Math.min(1, coastalProgress / .45), eased = mapProgress * mapProgress * (3 - 2 * mapProgress);
+    cameraPose = {...coastalMapPose, zoom:coastalMapPose.zoom+(18.2-coastalMapPose.zoom)*eased,
+      pitch:coastalMapPose.pitch+(60-coastalMapPose.pitch)*eased};
+    if (previous !== coastalProgress || coastalNeedsRender) street.setJourneyCamera(cameraPose);
+    const sceneProgress = Math.max(0, (coastalProgress - .45) / .55);
+    if (sceneProgress === 0) {
+      if (q('.journey-coastal').contains?.(doc.activeElement)) button('exit').focus({preventScroll:true});
+      q('.journey-coastal').hidden = true; delete ui.dataset.coastal;
+      if (coastalMapInert !== null) refs.streetMap.inert = coastalMapInert;
+      coastalMapInert = null;
+      coastalNeedsRender = false;
+      return true;
+    }
     q('.journey-coastal').hidden = false; ui.dataset.coastal = 'true';
     if (coastalMapInert === null) {
-      if (refs.streetMap.contains?.(doc.activeElement)) { coastalFocus = doc.activeElement; button('coast').focus({preventScroll:true}); }
+      if (refs.streetMap.contains?.(doc.activeElement)) { coastalFocus = doc.activeElement; button('exit').focus({preventScroll:true}); }
       coastalMapInert = refs.streetMap.inert; refs.streetMap.inert = true; coastalScene.resize();
     }
-    q('.journey-coastal').style.opacity = String(reduced() ? 1 : Math.min(1, coastalProgress * 6));
+    q('.journey-coastal').style.opacity = String(still ? 1 : Math.min(1, sceneProgress * 6));
     coastalTime += dt;
     if (!still || coastalNeedsRender || previous !== coastalProgress) {
-      coastalScene.render({progress:coastalProgress,time:coastalTime,reducedMotion:still}); coastalNeedsRender = false;
-    }
-    if (coastalScene.diagnostics().errors?.length) {
-      hideCoast(true); notice = 'The 3D view was interrupted. You can still use the map or return to the house.'; draw(); return false;
+      coastalScene.render({progress:sceneProgress,time:coastalTime,reducedMotion:still}); coastalNeedsRender = false;
     }
     return true;
   }
@@ -229,7 +254,7 @@ export function createJourneyController({ gsap, refs, street, onExit = () => {} 
         ensureView(); currentMap?.resize(); follow(1, true); gsap.ticker.add(tick);
       }
       notice = returning ? 'The house is taking too long to display. Try returning again.' : MAP_RENDER_TIMEOUT_NOTICE;
-      draw(); button(model.snapshot().arrived ? 'scene' : 'auto').focus({preventScroll:true});
+      draw(); button(model.snapshot().arrived ? 'exit' : 'auto').focus({preventScroll:true});
     });
     transitArtwork.then(results => {
       if (transitRun !== run || !active) return;
@@ -240,7 +265,7 @@ export function createJourneyController({ gsap, refs, street, onExit = () => {} 
       onUpdate: () => { if (transitRun === run && run.artworkReady && !reduced()) paintTransit(run.progress); },
       onComplete: () => {
         if (transitRun !== run || !active) return;
-        if (!ensureView()) { cancelTransit(); notice = MAP_UNAVAILABLE_NOTICE; draw(); button(model.snapshot().arrived ? 'scene' : 'auto').focus({preventScroll:true}); return; }
+        if (!ensureView()) { cancelTransit(); notice = MAP_UNAVAILABLE_NOTICE; draw(); button(model.snapshot().arrived ? 'exit' : 'auto').focus({preventScroll:true}); return; }
         if (run.artworkReady) paintTransit(1);
         q('[data-transit-status]').textContent = returning ? 'Opening the house…' : 'Opening the map…'; run.map = currentMap;
         run.onRender = () => {
@@ -255,7 +280,7 @@ export function createJourneyController({ gsap, refs, street, onExit = () => {} 
           run.fade = gsap.to(transit, { opacity: 0, duration: reduced() ? 0 : .3, ease: 'power2.out', onComplete: () => {
             if (transitRun !== run) return;
             if (returning) exit();
-            else { cancelTransit(); draw(); button('scene').focus({preventScroll:true}); }
+            else { cancelTransit(); draw(); button('exit').focus({preventScroll:true}); }
           } });
         };
         run.map.on('render', run.onRender);
@@ -285,7 +310,9 @@ export function createJourneyController({ gsap, refs, street, onExit = () => {} 
     renderedUI=uiKey;
     ui.classList.toggle('has-notice',Boolean(notice));
     q('.journey-choice').hidden = !choosing;
-    q('.journey-dock').hidden = choosing;
+    const dock=q('.journey-dock'), hideDock=choosing || (state.arrived && !admin && !notice);
+    if (hideDock && dock.contains?.(doc.activeElement)) button('exit').focus({preventScroll:true});
+    dock.hidden = hideDock;
     q('.journey-arrival').hidden = true;
     button('auto').hidden = choosing || (state.arrived && !admin);
     button('auto').setAttribute('aria-pressed', String(state.auto));
@@ -321,13 +348,14 @@ export function createJourneyController({ gsap, refs, street, onExit = () => {} 
       const interruptedTransit = Boolean(transitRun?.map && transitRun.map !== context.map);
       if (interruptedTransit) cancelTransit();
       currentMap?.off('moveend', rememberFreeCamera);
-      view?.dispose(); currentMap = context.map;
+      view?.dispose(); currentMap = context.map; coastalNeedsRender = true;
       view = createJourneyMapView({ ...context, route, onCloud: reveal, onArticle: openArticle,
         onFood: () => { model.pause(); notice = 'Demo food stop; no venue has been selected. This does not count as a discovery.'; draw(); } });
       currentMap.on('moveend', rememberFreeCamera);
       for (const name of cameraHandlers) currentMap[name]?.[freeCamera ? 'enable' : 'disable']();
       if (freeCamera && freePose) currentMap.jumpTo(freePose);
-      if (interruptedTransit) button('scene').focus({preventScroll:true});
+      draw();
+      if (interruptedTransit) button('exit').focus({preventScroll:true});
     }
     return true;
   }
@@ -356,7 +384,7 @@ export function createJourneyController({ gsap, refs, street, onExit = () => {} 
     const top=Math.max(bar.bottom,arrival.hidden?0:arrival.getBoundingClientRect().bottom)-frameRect.top+16;
     const sideDock=dock.height>h*.5 && dock.left-frameRect.left>w*.4;
     const right=sideDock?dock.left-frameRect.left-16:w-16;
-    const bottom=sideDock?h-36:dock.top-frameRect.top-16;
+    const bottom=q('.journey-dock').hidden||sideDock?h-36:dock.top-frameRect.top-16;
     let cy = (top + bottom) / 2, cx = (16+right) / 2;
     let minX=-32, maxX=32, minY=-32, maxY=32;
     const article=refs.streetMap.querySelector('.journey-marker--article');
@@ -401,9 +429,9 @@ export function createJourneyController({ gsap, refs, street, onExit = () => {} 
     if (expireArticle()) draw();
     if (doc.hidden) return;
     const dt = Math.max(0, Math.min(.064, Number.isFinite(deltaMs) ? deltaMs / 1000 : 0));
-    if (!transitRun && tickCoast(dt)) return;
     if (!ensureView()) { model.pause(); if (!notice) notice = MAP_UNAVAILABLE_NOTICE; draw(); return; }
     if (notice === MAP_UNAVAILABLE_NOTICE) notice = '';
+    if (!transitRun && tickCoast(dt)) return;
     const before = model.snapshot().distance;
     model.tick(dt); const after=model.snapshot().distance;
     motionTick={id:motionTick.id+1,dt,before,after,simulationSeconds:motionTick.simulationSeconds+dt,
@@ -427,7 +455,7 @@ export function createJourneyController({ gsap, refs, street, onExit = () => {} 
     refs.detailPanel.classList.add('is-journey'); refs.chapter.inert = true;
     refs.streetMap.setAttribute('data-lenis-prevent','');
     ui.hidden = false; gsap.ticker.add(tick); draw();
-    currentMap?.resize(); q('.journey-choice').focus({preventScroll:true});
+    street.getMapContext()?.map.resize(); q('.journey-choice').focus({preventScroll:true});
   }
   function exit() {
     if (!active) return;
@@ -461,7 +489,7 @@ export function createJourneyController({ gsap, refs, street, onExit = () => {} 
   function openArticle() {
     if (model.snapshot().scene !== 'revealed') return;
     model.pause();
-    const url = new URL('./articles/wind-farm/', win.location.href);
+    const url = new URL('./articles/journey-preview/', win.location.href);
     const token = win.crypto.randomUUID();
     url.searchParams.set('token',token); url.searchParams.set('place','wind');
     const source = win.open(url.href, '_blank');
@@ -494,13 +522,13 @@ export function createJourneyController({ gsap, refs, street, onExit = () => {} 
     }
   }
   function wheel(event) {
-    if (!active || choosing || transitRun || freeCamera || event.target.closest('button,a,.maplibregl-ctrl,.journey-dock')) return;
+    if (!active || choosing || transitRun || freeCamera || event.target.closest('button,a,.maplibregl-ctrl,.journey-dock,.journey-coastal__intro')) return;
     if (event.ctrlKey || !event.deltaY || Math.abs(event.deltaX)>Math.abs(event.deltaY)) return;
     event.preventDefault(); event.stopPropagation();
     const units=event.deltaMode===1?16:event.deltaMode===2?win.innerHeight:1;
     manual(Math.max(-180,Math.min(180,event.deltaY*units))*.12);
   }
-  function touchstart(event) { touchY=null; if (active && !choosing && !transitRun && !freeCamera && !event.target.closest('button,a,.maplibregl-ctrl,.journey-dock')) touchY=event.touches.length===1?event.touches[0].clientY:null; }
+  function touchstart(event) { touchY=null; if (active && !choosing && !transitRun && !freeCamera && !event.target.closest('button,a,.maplibregl-ctrl,.journey-dock,.journey-coastal__intro')) touchY=event.touches.length===1?event.touches[0].clientY:null; }
   function touchmove(event) {
     if (touchY===null || !active || choosing || transitRun || freeCamera || event.touches.length!==1) return;
     event.preventDefault();event.stopPropagation();
@@ -511,7 +539,7 @@ export function createJourneyController({ gsap, refs, street, onExit = () => {} 
     if (!active) return;
     if (event.key==='Escape') {event.preventDefault();if(transitRun)exit();else requestExit();return;}
     if (choosing || transitRun || freeCamera || event.ctrlKey || event.altKey || event.metaKey ||
-      event.target.closest('input,select,textarea,[contenteditable]:not([contenteditable="false"]),.maplibregl-ctrl')) return;
+      event.target.closest('input,select,textarea,[contenteditable]:not([contenteditable="false"]),.maplibregl-ctrl,.journey-coastal__intro')) return;
     if (['ArrowDown','ArrowUp','PageDown','PageUp'].includes(event.key)) {
       event.preventDefault();manual((['ArrowUp','PageUp'].includes(event.key)?-1:1)*12);
     }
@@ -521,7 +549,7 @@ export function createJourneyController({ gsap, refs, street, onExit = () => {} 
     if (!acceptsArticleMessage(event,pending)) return;
     pending=null;model.discover();notice='The demo page loaded successfully. Discovery recorded for this visit.';draw();
   }
-  function suspend() { touchY=null; const wasTransit=Boolean(transitRun);if(transitRun?.handoff){exit();return;}cancelTransit();model.pause();draw();if(wasTransit&&active)button(model.snapshot().arrived ? 'scene' : 'auto').focus({preventScroll:true}); }
+  function suspend() { touchY=null; const wasTransit=Boolean(transitRun);if(transitRun?.handoff){exit();return;}cancelTransit();model.pause();draw();if(wasTransit&&active)button(model.snapshot().arrived ? 'exit' : 'auto').focus({preventScroll:true}); }
   function hidden() { if (doc.hidden) suspend(); else if (expireArticle()) draw(); }
   entry.addEventListener('click',enter);ui.addEventListener('click',click);
   refs.streetMap.addEventListener('wheel',wheel,{passive:false,capture:true});

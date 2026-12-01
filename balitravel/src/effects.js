@@ -10,7 +10,7 @@
  *  - Hover và extrusion chia sẻ một renderer để cap, wall và điểm neo luôn khớp.
  */
 
-import { parseRings, solidGeometry, interiorAnchor } from "./svg-geometry.js?v=20261201-mobile-scroll";
+import { parseRings, solidGeometry, interiorAnchor } from "./svg-geometry.js?v=20261201-travel-articles";
 
 const CAP_FILL = "#E5B08B";        // Cam đất nhạt, hài hòa với nền kem
 const CAP_STROKE = "#CB916B";      // Viền cam đất ấm
@@ -264,7 +264,7 @@ export function stageWindow(stageEl, from, to) {
   };
 }
 
-/** Keep the first 162vh, spread fitting over 42vh, then 24vh overview, 282vh flight and 70vh house dwell. */
+/** Keep the first 162vh, 42vh fit, 24vh overview, 282vh flight, then reveal within the 70vh house dwell. */
 export function mapJourneyProgress(masterProgress, stageEl, viewportHeight) {
   const master = Math.max(0, Math.min(1, masterProgress));
   const cssVh = stageEl ? stageEl.offsetHeight / 680 : 1;
@@ -277,7 +277,8 @@ export function mapJourneyProgress(masterProgress, stageEl, viewportHeight) {
     chapterProgress: 0, chapterActive: false
   };
   if (master < overviewEnd) return { phaseProgress: 1, chapterProgress: 0, chapterActive: false };
-  return { phaseProgress: 1, chapterProgress: Math.min(1, (master - overviewEnd) * totalDistance / (cssVh * 282)), chapterActive: true };
+  return { phaseProgress: 1, chapterProgress: Math.min(1, (master - overviewEnd) * totalDistance / (cssVh * 282)),
+    chapterRevealProgress: Math.max(0, Math.min(1, (master * totalDistance / cssVh - 510) / 28)), chapterActive: true };
 }
 
 /**

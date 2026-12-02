@@ -1,6 +1,6 @@
 // Illustrative metre-scale geometry, guided by the supplied image; not a site survey.
 const clamp = value => Number.isFinite(value) ? Math.max(0, Math.min(1, value)) : 0;
-const loadLocalRuntime = () => import('../vendor/three/runtime.js?v=20261201-travel-articles');
+const loadLocalRuntime = () => import('../vendor/three/runtime.js?v=20261203-performance');
 
 export function sampleCoastalCamera(progress) {
   const p = clamp(progress), t = p * p * (3 - 2 * p);
@@ -133,6 +133,7 @@ export function createCoastalScene({ host, win = globalThis.window, loadRuntime 
   let disposed = false, isReady = false, renderer, canvas, camera, world, settle;
   let status = 'loading', current = { progress: 0, time: 0, reducedMotion: false };
   let width = 1, height = 1, drawCalls = 0, triangles = 0, waveTime = 0, renderedFrames = 0;
+  let paintedProgress, viewportDirty = true;
   const errors = [], resources = new Set();
   const ready = new Promise(resolve => { settle = resolve; });
   function release() {
@@ -159,22 +160,29 @@ export function createCoastalScene({ host, win = globalThis.window, loadRuntime 
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
+    viewportDirty = true;
   }
   function paint() {
     if (disposed || !renderer || !world) return false;
     try {
-      const pose = sampleCoastalCamera(current.progress);
-      camera.position.set(...pose.position); camera.lookAt(...pose.target);
-      camera.setViewOffset(width, height, -width * (pose.vanishingX - .5), -height * (pose.horizon - .5), width, height);
+      if (viewportDirty || paintedProgress !== current.progress) {
+        const pose = sampleCoastalCamera(current.progress);
+        camera.position.set(...pose.position); camera.lookAt(...pose.target);
+        camera.setViewOffset(width, height, -width * (pose.vanishingX - .5), -height * (pose.horizon - .5), width, height);
+        paintedProgress = current.progress;
+      }
       waveTime = current.reducedMotion ? 0 : current.time;
       world.waterMaterial.uniforms.time.value = waveTime * .3;
-      const skyViewHeight = 5000 * 2 * Math.tan(pose.fov * Math.PI / 360);
-      // Cover tall horizons and the tilted camera's wider upper corners without stretching clouds.
-      const skyOverscan = Math.max(1.16, 1 + camera.aspect * .06);
-      const skyHeight = skyViewHeight * Math.max(.82, camera.aspect * skyOverscan / world.sky.geometry.parameters.width);
-      world.sky.scale.setScalar(skyHeight);
-      // Anchor the supplied cloud's peak while allowing ordinary viewport cropping.
-      world.sky.position.y = 1.65 + (.595 - (.025 + (.5 - 144 / 864) * skyHeight / skyViewHeight)) * skyViewHeight;
+      if (viewportDirty) {
+        const skyViewHeight = 5000 * 2 * Math.tan(camera.fov * Math.PI / 360);
+        // Cover tall horizons and the tilted camera's wider upper corners without stretching clouds.
+        const skyOverscan = Math.max(1.16, 1 + camera.aspect * .06);
+        const skyHeight = skyViewHeight * Math.max(.82, camera.aspect * skyOverscan / world.sky.geometry.parameters.width);
+        world.sky.scale.setScalar(skyHeight);
+        // Anchor the supplied cloud's peak while allowing ordinary viewport cropping.
+        world.sky.position.y = 1.65 + (.595 - (.025 + (.5 - 144 / 864) * skyHeight / skyViewHeight)) * skyViewHeight;
+        viewportDirty = false;
+      }
       world.rotors.forEach(rotor => { rotor.rotation.z = rotor.userData.phase + waveTime * .19; });
       renderer.info.reset?.();
       renderer.render(world.scene, camera);
@@ -229,5 +237,5 @@ export function createCoastalScene({ host, win = globalThis.window, loadRuntime 
     if (!drawCalls || !triangles) throw new Error('Coastal renderer produced no geometry');
     host.appendChild(canvas); isReady = true; status = 'ready'; settle(true);
   }).catch(fail);
-  return { ready, render, resize, diagnostics, dispose };
+  return { ready, render, resize, diagnostics, hasError: () => errors.length > 0, dispose };
 }

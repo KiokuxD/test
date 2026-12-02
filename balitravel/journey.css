@@ -124,11 +124,11 @@
 .journey-coastal { position: absolute; inset: 0; z-index: 0; pointer-events: auto; touch-action: pan-y; background: #8db6cd; }
 .journey-coastal__canvas, .journey-coastal__canvas canvas { display: block; width: 100%; height: 100%; }
 .journey-coastal__canvas { position: absolute; inset: 0; z-index: 0; touch-action: none; }
-.journey-coastal::after { content: ''; position: absolute; inset: 0 0 0 auto; width: min(62%,880px); z-index: 1; pointer-events: none;
-  background: linear-gradient(270deg,rgba(244,241,234,.82),rgba(244,241,234,.64) 52%,rgba(244,241,234,0));
+.journey-coastal::after { content: ''; position: absolute; inset: 0 auto 0 0; width: min(62%,880px); z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg,rgba(244,241,234,.82),rgba(244,241,234,.64) 52%,rgba(244,241,234,0));
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-  -webkit-mask-image: linear-gradient(270deg,#000 48%,transparent); mask-image: linear-gradient(270deg,#000 48%,transparent); }
-.journey-coastal__intro { position: absolute; z-index: 2; top: max(90px,18%); bottom: 84px; right: clamp(28px,4vw,76px);
+  -webkit-mask-image: linear-gradient(90deg,#000 48%,transparent); mask-image: linear-gradient(90deg,#000 48%,transparent); }
+.journey-coastal__intro { position: absolute; z-index: 2; top: max(90px,18%); bottom: 84px; left: clamp(28px,4vw,76px);
   width: min(370px,35%); overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 4px 8px 12px 2px; box-sizing: border-box; color: #183f3d; }
 .journey-coastal__intro:focus-visible { outline: 2px solid #214e4c; outline-offset: 5px; }
 .journey-coastal__intro h2 { font: italic 400 clamp(32px,3.2vw,52px)/1.12 var(--font-display); letter-spacing: -.025em; margin: 16px 0 20px; }
@@ -151,7 +151,7 @@
 @media(max-width:640px) {
   .journey-coastal::after { inset: auto 0 0; width: 100%; height: 62%; background: linear-gradient(0deg,rgba(244,241,234,.9),rgba(244,241,234,.72) 60%,rgba(244,241,234,0));
     -webkit-mask-image: linear-gradient(0deg,#000 60%,transparent); mask-image: linear-gradient(0deg,#000 60%,transparent); }
-  .journey-coastal__intro { top: auto; bottom: 56px; right: 24px; width: calc(100% - 48px); max-height: 47%; padding: 4px 4px 8px 2px; }
+  .journey-coastal__intro { top: auto; bottom: 56px; left: 24px; width: calc(100% - 48px); max-height: 47%; padding: 4px 4px 8px 2px; }
   .journey-coastal__intro h2 { font-size: 30px; margin-block: 10px 14px; }
   .journey-coastal__intro h2 br { display: none; }
   .journey-coastal__intro>p { font-size: 14px; line-height: 1.6; margin-bottom: 16px; }

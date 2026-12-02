@@ -8,12 +8,12 @@
  * riêng) để tránh 2 vòng lặp giành nhau gây giật khi cuộn bằng con lăn chuột.
  */
 
-import { mountVietnamMap, MEKONG_PROVINCE_IDS, MAP_VIEW } from "./map-data.js?v=20261201-travel-articles";
-import { validateDetailData } from './detail-data.js?v=20261201-travel-articles';
-import { createDetailController } from './detail-controller.js?v=20261201-travel-articles';
-import { createStreetMapController } from './street-map.js?v=20261201-travel-articles';
-import { createJourneyController } from './journey-controller.js?v=20261201-travel-articles';
-import { createHouseModelLayer, createHouseCampus } from './house-model.js?v=20261201-travel-articles';
+import { mountVietnamMap, MEKONG_PROVINCE_IDS, MAP_VIEW } from "./map-data.js?v=20261203-performance";
+import { validateDetailData } from './detail-data.js?v=20261203-performance';
+import { createDetailController } from './detail-controller.js?v=20261203-performance';
+import { createStreetMapController } from './street-map.js?v=20261203-performance';
+import { createJourneyController } from './journey-controller.js?v=20261203-performance';
+import { createHouseModelLayer, createHouseCampus } from './house-model.js?v=20261203-performance';
 import {
   measureProvince,
   initMapDraw,
@@ -23,7 +23,7 @@ import {
   createExtrusionRig,
   createHudBinder,
   mapJourneyProgress
-} from "./effects.js?v=20261201-travel-articles";
+} from "./effects.js?v=20261203-performance";
 
 const BAC_LIEU_ID = "VN-55";
 
@@ -54,6 +54,8 @@ function collectRefs() {
     phaseBanner: q("phase-status-banner"),
     headingIntro: q("heading-intro"),
     headingQuestion: q("heading-question"),
+    homeReturn: q('home-return'),
+    homeAction: q('home-journey'),
     bacLieuId: BAC_LIEU_ID,
     bacLieuName: "Bạc Liêu"
   };
@@ -88,13 +90,20 @@ function initSmoothScroll(gsap, LenisCtor, chapter) {
   };
   syncMotion();
   motion?.addEventListener?.('change', syncMotion);
-  return { scrollTo(top) {
-    if (lenis) { lenis.resize(); lenis.scrollTo(top, { immediate: true, force: true }); }
-    else window.scrollTo({ top, behavior: 'instant' });
+  return { scrollTo(top, { animate = false, onComplete } = {}) {
+    if (lenis) {
+      lenis.resize();
+      lenis.scrollTo(top, { immediate: !animate, duration: 1.8, force: true, onComplete });
+    } else {
+      window.scrollTo({ top, behavior: 'instant' });
+      onComplete?.();
+    }
   } };
 }
 
 async function bootstrap() {
+  // Mobile landing uses the native journey link and does not initialize a hidden map.
+  if (document.documentElement?.dataset?.homeView === 'landing') return;
   const { gsap } = window;
   const { Lenis } = window;
   if (!gsap || !window.ScrollTrigger) {
@@ -185,6 +194,11 @@ async function bootstrap() {
       heading.progress(Math.max(0, Math.min(1, (progress - 0.45) / 0.2)));
       refs.headingIntro.setAttribute("aria-hidden", String(progress >= 0.65));
       refs.headingQuestion.setAttribute("aria-hidden", String(progress <= 0.45));
+      if (progress >= 0.35 && ((refs.homeReturn && document.activeElement === refs.homeReturn) || (refs.homeAction && document.activeElement === refs.homeAction))) {
+        refs.svg.focus({ preventScroll: true });
+      }
+      if (refs.homeReturn) refs.homeReturn.hidden = progress >= 0.35;
+      if (refs.homeAction) refs.homeAction.hidden = !refs.chapter || progress >= 0.35;
       if (!detail?.isActive()) extrusion.update(progress);
       if (!detail?.isActive()) detail?.update(progress, 0);
       const chapterVisible = Boolean(refs.chapter && journey.chapterActive && journey.chapterProgress > 0 && detail?.isActive());
@@ -274,6 +288,51 @@ async function bootstrap() {
   }
   // Start wheel smoothing only after the curtain releases native input.
   if (Lenis) smoothScroll = initSmoothScroll(gsap, Lenis, refs.chapter);
+  const homeShell = document.getElementById('home-shell');
+  if (homeShell) {
+    const journeyPage = document.documentElement?.dataset?.homeView === 'journey';
+    if (journeyPage) {
+      refs.headingIntro.querySelector('.heading-title').setAttribute('role', 'heading');
+      refs.headingIntro.querySelector('.heading-title').setAttribute('aria-level', '1');
+      document.querySelector('.skip-link').setAttribute('href', '#narrative');
+    }
+    // Keep the same map and camera mounted while the travel homepage opens into it.
+    const travelTo = (top, target) => {
+      const onComplete = () => {
+        window.ScrollTrigger.update(); camera.update();
+        target?.focus({ preventScroll: true });
+      };
+      if (smoothScroll) smoothScroll.scrollTo(top, { animate: true, onComplete });
+      else { window.scrollTo({ top, behavior: 'instant' }); window.ScrollTrigger.update(); onComplete(); }
+    };
+    refs.svg.setAttribute('tabindex', '-1');
+    document.querySelectorAll('a[data-home-map], a.home-return').forEach(link => {
+      link.addEventListener('click', event => {
+        if (journeyPage) return;
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const entering = link.hasAttribute('data-home-map');
+        const top = entering ? refs.stageEl.getBoundingClientRect().top + window.scrollY : 0;
+        travelTo(top, entering ? refs.svg : document.getElementById('home-title'));
+      });
+    });
+    const enterJourney = document.querySelector('[data-home-journey]');
+    if (enterJourney && refs.chapter) {
+      enterJourney.hidden = false;
+      refs.chapter.setAttribute('tabindex', '-1');
+      enterJourney.addEventListener('click', () => {
+        window.ScrollTrigger.refresh();
+        travelTo(camera.panTween.scrollTrigger.end, refs.chapter);
+      });
+    }
+    if (!journeyPage) gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.fromTo(refs.stageEl.querySelector('.sticky-viewport'),
+        { clipPath: 'inset(3% 3% 0% 3%)' },
+        { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none',
+          scrollTrigger: { trigger: refs.stageEl, start: 'top bottom', end: 'top top', scrub: true, invalidateOnRefresh: true } });
+    });
+    window.ScrollTrigger.refresh();
+  }
   if (journeyController?.isAdmin?.()) {
     window.scrollTo(0, document.documentElement.scrollHeight);
     window.ScrollTrigger.update();

@@ -1,5 +1,5 @@
 DFVN Desirable Calligraphy
-Source archive supplied by user: D:\DFVNDesirableCalligraphy.zip
+Source archive supplied by user: DFVNDesirableCalligraphy.zip
 Installed file: OTF/DFVN Desirable Calligraphy.otf (renamed desirable-calligraphy.otf)
 Source page: https://dafont.vn/desirable-calligraphy/
 Source page states personal use only; commercial use requires author license.

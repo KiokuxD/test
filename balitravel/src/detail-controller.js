@@ -1,6 +1,6 @@
-import { parseRings } from './svg-geometry.js?v=20261201-travel-articles';
-import { createDetailState, reduceDetailState, registerSilhouettes } from './detail-state.js?v=20261201-travel-articles';
-import { mountDetailMap } from './detail-map.js?v=20261201-travel-articles';
+import { parseRings } from './svg-geometry.js?v=20261203-performance';
+import { createDetailState, reduceDetailState, registerSilhouettes } from './detail-state.js?v=20261203-performance';
+import { mountDetailMap } from './detail-map.js?v=20261203-performance';
 
 /** Derives detail UI from the existing journey progress; owns no camera tween. */
 export function createDetailController({ gsap, refs, data, extrusion }) {
@@ -21,6 +21,7 @@ export function createDetailController({ gsap, refs, data, extrusion }) {
   const points = parseRings(data.silhouette.d).flat();
   const bounds = { x: Math.min(...points.map(p => p[0])), y: Math.min(...points.map(p => p[1])),
     right: Math.max(...points.map(p => p[0])), bottom: Math.max(...points.map(p => p[1])) };
+  let registrationCache;
   let registration, houseMarker, layoutProgress = 0, chapterProgress = 0, announced = false;
   let regionalScreen, chapterCamera;
   let sourceTabindexAdded = false, hostTabindexAdded = false, overviewAccess = null, parkedSourceFocus = null, overviewObserver;
@@ -97,6 +98,7 @@ export function createDetailController({ gsap, refs, data, extrusion }) {
         refs.svg.contains(focus) && visibleFocusTarget(focus)) focus.focus({ preventScroll: true });
   }
   function clearRenderer() {
+    registrationCache = null;
     const old = renderer; renderer = null; houseMarker = null; old?.dispose(); svg.replaceChildren();
   }
   function align() {
@@ -111,9 +113,13 @@ export function createDetailController({ gsap, refs, data, extrusion }) {
       c: sourceCTM.c * scale, d: sourceCTM.d * scale,
       e: sourceCTM.a * tx + sourceCTM.c * ty + sourceCTM.e,
       f: sourceCTM.b * tx + sourceCTM.d * ty + sourceCTM.f };
-    const registration = registerSilhouettes({ sourceCTM, detailCTM, sourcePoints: points, detailPoints: points });
+    const coefficients = ['a', 'b', 'c', 'd', 'e', 'f'].flatMap(key => [sourceCTM[key], detailCTM[key]]);
+    if (!registrationCache || !coefficients.every((value, i) => Object.is(value, registrationCache.coefficients[i]))) {
+      registrationCache = { coefficients, result: registerSilhouettes({ sourceCTM, detailCTM, sourcePoints: points, detailPoints: points }) };
+    }
+    const registration = registrationCache.result;
     if (!registration.aligned) throw new Error(`Silhouette registration error: ${registration.maxError.toFixed(2)}px`);
-    const screen = svg.getScreenCTM();
+    const screen = detailCTM;
     const width = bounds.right - bounds.x, height = bounds.bottom - bounds.y;
     const sx = Math.hypot(screen.a, screen.b), sy = Math.hypot(screen.c, screen.d);
     const availableWidth = svg.clientWidth ? svg.clientWidth / sx * 0.9 : 840;
@@ -144,9 +150,10 @@ export function createDetailController({ gsap, refs, data, extrusion }) {
     chapterCamera = { zoom: Math.log2(2 * Math.PI * projection.scale * cameraScale / 512), pitch: 0,
       lng: 105.72370 + (frame.left + frameWidth / 2 - anchorX) / cameraScale / projection.scale * 180 / Math.PI,
       lat: (2 * Math.atan(Math.exp(mercatorY - (frame.top + frameHeight / 2 - anchorY) / cameraScale / projection.scale)) - Math.PI / 2) * 180 / Math.PI };
+    const transform = `matrix(${m.a} ${m.b} ${m.c} ${m.d} ${m.e} ${m.f})`;
     svg.querySelectorAll(':scope > g').forEach(group => {
       if (state.reducedMotion) group.style.transitionProperty = 'none';
-      group.setAttribute('transform', `matrix(${m.a} ${m.b} ${m.c} ${m.d} ${m.e} ${m.f})`);
+      if (group.getAttribute('transform') !== transform) group.setAttribute('transform', transform);
     });
     const screenScale = Math.hypot(screen.a * m.a + screen.c * m.b, screen.b * m.a + screen.d * m.b);
     renderer?.setScreenScale?.(screenScale);
@@ -160,7 +167,9 @@ export function createDetailController({ gsap, refs, data, extrusion }) {
       houseMarker.appendChild(dot); pins.appendChild(houseMarker);
     }
     const dot = houseMarker?.children[0];
-    if (dot) { dot.setAttribute('cx', poi.x); dot.setAttribute('cy', poi.y); dot.setAttribute('r', String(6 / screenScale)); dot.setAttribute('stroke-width', String(2 / screenScale)); }
+    if (dot) for (const [key, value] of Object.entries({ cx: poi.x, cy: poi.y, r: 6 / screenScale, 'stroke-width': 2 / screenScale })) {
+      if (dot.getAttribute(key) !== String(value)) dot.setAttribute(key, String(value));
+    }
     return registration;
   }
   function finishOut(hadFocus = panel.contains(document.activeElement)) {

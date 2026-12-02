@@ -1,4 +1,4 @@
-import { parseRings, solidGeometry, interiorAnchor } from './svg-geometry.js?v=20261201-travel-articles';
+import { parseRings, solidGeometry, interiorAnchor } from './svg-geometry.js?v=20261203-performance';
 
 /** Scoped SVG 2.5D renderer; data/provenance validation belongs to the caller. */
 export function mountDetailMap({ svg, data, gsap, reducedMotion = false }) {
@@ -82,7 +82,8 @@ export function mountDetailMap({ svg, data, gsap, reducedMotion = false }) {
   };
   function setScreenScale(scale) {
     if (disposed || !Number.isFinite(scale) || scale <= 0) return;
-    for (const label of layers[4].children) label.setAttribute('font-size', 11.5 / scale);
+    const size = String(11.5 / scale);
+    for (const label of layers[4].children) if (label.getAttribute('font-size') !== size) label.setAttribute('font-size', size);
   }
   for (const district of cache.values()) {
     const path = node('path', layers[2], { d: district.d, 'data-district-id': district.id, class: 'detail-district',

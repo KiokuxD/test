@@ -1,6 +1,6 @@
 // A static georeferenced model shares MapLibre's WebGL context and render schedule.
 async function loadRuntime() {
-  const { GLTFLoader, MeshoptDecoder, ...THREE } = await import('../vendor/three/runtime.js?v=20261201-travel-articles');
+  const { GLTFLoader, MeshoptDecoder, ...THREE } = await import('../vendor/three/runtime.js?v=20261203-performance');
   return { THREE, GLTFLoader, MeshoptDecoder };
 }
 
@@ -11,6 +11,37 @@ export function createHouseModelLayer({ library, isVisible = () => true,
   let removed = false, lost = false, announced = false, failed = false;
   let status = 'loading', error = null, drawCalls = 0, triangles = 0;
   const maskedBuildings = [];
+  let maskDirty = true, masking = false, buildingStyle = '', tileCoverage;
+  const buildingSources = new Set();
+  const buildingLayers = () => (map.getStyle?.()?.layers || [])
+    .filter(layer => layer.type === 'fill-extrusion' && !layer.id.startsWith('house-model-mask-'));
+  function styleKey() {
+    return JSON.stringify(buildingLayers().map(layer => {
+      const mask = maskedBuildings.find(item => item.id === layer.id);
+      return mask && JSON.stringify(layer.filter) === mask.appliedFilter ? {...layer,filter:mask.filter} : layer;
+    }));
+  }
+  function sourceChanged(event) {
+    if (buildingSources.has(event.sourceId)) maskDirty = true;
+  }
+  function styleChanged() {
+    if (!masking && styleKey() !== buildingStyle) maskDirty = true;
+  }
+  function coverageKey() {
+    // MapLibre 5.6 querySourceFeatures reads these same renderable tile IDs.
+    // Cached tile reuse can change this set without emitting sourcedata.
+    try {
+      const sources = [];
+      for (const id of [...buildingSources].sort()) {
+        const cache = map.style?.sourceCaches?.[id];
+        if (typeof cache?.getRenderableIds !== 'function') return null;
+        const ids = cache.getRenderableIds();
+        if (!Array.isArray(ids)) return null;
+        sources.push([id, ids.slice().sort()]);
+      }
+      return JSON.stringify(sources);
+    } catch { return null; } // Optional internal API: fall back to scanning every frame.
+  }
   function restoreBuildings() {
     for (const {id,filter,replacementId} of maskedBuildings.splice(0)) {
       try {
@@ -41,10 +72,16 @@ export function createHouseModelLayer({ library, isVisible = () => true,
   }
   function maskBuildings() {
     if (!root?.userData?.footprint || !map.getStyle) return;
-    const layers=map.getStyle().layers.filter(layer=>layer.type==='fill-extrusion' && !layer.id.startsWith('house-model-mask-'));
+    const layers = buildingLayers();
+    buildingSources.clear();
+    for (const layer of layers) buildingSources.add(layer.source);
     for(const layer of layers) {
       let mask=maskedBuildings.find(item=>item.id===layer.id);
-      const original=mask ? mask.filter : map.getFilter(layer.id), groups=new Map();
+      const currentFilter = map.getFilter(layer.id);
+      if (mask && JSON.stringify(currentFilter) !== mask.appliedFilter) {
+        mask.filter = currentFilter; mask.key = undefined;
+      }
+      const original=mask ? mask.filter : currentFilter, groups=new Map();
       // Liberty merges many unrelated buildings into one MultiPolygon ID. Screen
       // picks can miss raised roofs; neither ID exclusion nor `within` clips it.
       for(const feature of map.querySourceFeatures(layer.source,{sourceLayer:layer['source-layer'],filter:original})) {
@@ -72,8 +109,10 @@ export function createHouseModelLayer({ library, isVisible = () => true,
       } else {
         map.getSource(mask.replacementId).setData(data);
       }
-      map.setFilter(layer.id,['all',...(original?[original]:[]),['!',['within',root.userData.footprint]],
-        ['!',['in',['id'],['literal',ids]]]]);
+      const filter = ['all',...(original?[original]:[]),['!',['within',root.userData.footprint]],
+        ['!',['in',['id'],['literal',ids]]]];
+      mask.appliedFilter = JSON.stringify(filter);
+      map.setFilter(layer.id,filter);
       mask.key=key;
     }
   }
@@ -103,7 +142,7 @@ export function createHouseModelLayer({ library, isVisible = () => true,
     onError(reason);
   }
   function contextLost() {
-    lost = true;
+    lost = true; maskDirty = true;
     fallback(new Error('3D context lost'));
   }
   function contextRestored() {
@@ -119,6 +158,8 @@ export function createHouseModelLayer({ library, isVisible = () => true,
       map = owner;
       map.on('webglcontextlost', contextLost);
       map.on('webglcontextrestored', contextRestored);
+      map.on('sourcedata', sourceChanged);
+      map.on('styledata', styleChanged);
       Promise.resolve().then(load).then(async runtime => {
         if (removed) return;
         THREE = runtime.THREE;
@@ -158,7 +199,12 @@ export function createHouseModelLayer({ library, isVisible = () => true,
         renderer.resetState();
         renderer.render(scene, camera);
         drawCalls = renderer.info.render.calls; triangles = renderer.info.render.triangles;
-        if (drawCalls > 0 && triangles > 0) maskBuildings();
+        const coverage = coverageKey();
+        if (drawCalls > 0 && triangles > 0 && (maskDirty || coverage === null || coverage !== tileCoverage)) {
+          maskDirty = false; masking = true;
+          try { maskBuildings(); buildingStyle = styleKey(); tileCoverage = coverageKey(); }
+          finally { masking = false; }
+        }
         if (!announced && drawCalls > 0 && triangles > 0) {
           announced = true; status = 'ready'; error = null;
           onReady();
@@ -171,6 +217,9 @@ export function createHouseModelLayer({ library, isVisible = () => true,
       restoreBuildings();
       map?.off('webglcontextlost', contextLost);
       map?.off('webglcontextrestored', contextRestored);
+      map?.off('sourcedata', sourceChanged);
+      map?.off('styledata', styleChanged);
+      buildingSources.clear();
       release();
     },
     diagnostics() { return { status, error, drawCalls, triangles, architecture: root?.userData?.architecture || null }; }

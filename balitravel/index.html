@@ -3,15 +3,27 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="balitravel-build" content="20261201-travel-articles" />
+<script id="home-routing">
+(() => {
+  const journey = new URLSearchParams(location.search).get('view') === 'journey';
+  const mobile = matchMedia('(max-width: 760px), (max-width: 900px) and (max-height: 500px)');
+  document.documentElement.dataset.homeView = journey ? 'journey' : mobile.matches ? 'landing' : 'integrated';
+  // A landing/map mode change rebuilds the existing driver with valid stage dimensions.
+  if (!journey) mobile.addEventListener('change', () => location.reload());
+})();
+</script>
+  <meta name="balitravel-build" content="20261203-performance" />
 <title>Bạc Liêu — Where music meets the sea</title>
 <meta name="description" content="Explore Vietnam’s 34 provinces on a journey south, from Hà Giang to Cà Mau. Discover the landscapes and musical heritage of Bạc Liêu, now part of Cà Mau." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23134E5E'/%3E%3Cpath d='M16 7l6 9-6 9-6-9z' fill='%23E2B86B'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./styles.css?v=20261201-travel-articles" />
-  <link rel="stylesheet" href="./journey-map.css?v=20261201-travel-articles" />
-  <link rel="stylesheet" href="./journey.css?v=20261201-travel-articles" />
+  <link rel="stylesheet" href="./styles.css?v=20261203-performance" />
+  <link rel="stylesheet" href="./journey-map.css?v=20261203-performance" />
+  <link rel="stylesheet" href="./journey.css?v=20261203-performance" />
+  <link rel="preload" as="image" href="./assets/wind-farm-article/coastal-fishing-phan-thanh-cuong.webp" />
+  <link rel="stylesheet" href="./home.css?v=20261203-performance" />
+  <noscript><style>#scroll-stage{height:auto!important}#scroll-stage .sticky-viewport{position:relative;height:auto;min-height:540px;display:block}.destination-home #scroll-stage .map-stage,.destination-home .home-return,.destination-home .hud-row{display:none}.destination-home #scroll-stage .narrative-column{min-height:540px}</style></noscript>
 </head>
-<body>
+<body class="destination-home">
 <section id="loading-screen" class="loading-screen" role="status" aria-live="polite" aria-atomic="true" hidden>
   <div class="loading-screen__content">
     <span class="loading-screen__eyebrow">VIETNAM</span>
@@ -20,20 +32,59 @@
     <p class="loading-screen__caption">Preparing your journey</p>
   </div>
 </section>
-<a class="skip-link" href="#narrative">Skip to the story</a>
+<a class="skip-link" href="./?view=journey" data-home-map>Skip to the interactive map</a>
 
+<div id="home-shell">
+<header class="home-header" id="home" data-depth="4">
+  <a class="home-place" href="#home" aria-label="Bạc Liêu, Vietnam — homepage">
+    <span class="home-place__country">VIETNAM</span>
+    <span class="home-place__divider" aria-hidden="true"></span>
+    <span class="home-place__name">BẠC LIÊU</span>
+  </a>
+  <nav class="home-nav" aria-label="Main navigation">
+    <a href="./?view=journey" data-home-map>Interactive journey</a>
+    <a href="./explore/">Destinations</a>
+
+  </nav>
+</header>
+<main id="home-content">
+<section class="home-hero" aria-labelledby="home-title" data-depth="0">
+  <div class="home-hero__layout">
+    <div class="home-hero__copy" data-depth="3">
+      <p class="home-kicker">Discover southern Vietnam</p>
+      <h1 id="home-title" tabindex="-1">Bạc Liêu</h1>
+      <p class="home-hero__standfirst">A different rhythm<br>by the sea.</p>
+      <p class="home-hero__description">Coastal landscapes, musical heritage and stories from the Mekong Delta. Find your way to Bạc Liêu.</p>
+      <div class="home-hero__actions">
+        <a class="home-cta" href="./?view=journey" data-home-map>Explore the interactive journey <span class="home-cta__arrow" aria-hidden="true">↗</span></a>
+        <a class="home-text-link" href="./explore/">Discover the places</a>
+      </div>
+    </div>
+    <figure class="home-hero__figure" data-depth="1">
+      <img class="home-hero__image" src="./assets/wind-farm-article/coastal-fishing-phan-thanh-cuong.webp" width="2488" height="1437" alt="Fishers working across Bạc Liêu’s tidal flats beneath a sunset, with wind turbines on the horizon." fetchpriority="high" decoding="async">
+      <figcaption class="home-hero__caption"><span>BẠC LIÊU COAST · VIETNAM</span><span>PHOTO: PHAN THANH CUONG</span></figcaption>
+    </figure>
+  </div>
+  <div class="home-hero__footer">
+    <span>COAST · CULTURE · LOCAL STORIES</span>
+    <a href="./?view=journey" data-home-map>Vietnam, then Bạc Liêu <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+<noscript><p class="home-offline-note">The interactive journey requires JavaScript. <a href="./explore/">Read the destination guides</a>.</p></noscript>
 <div id="scroll-stage">
   <div class="sticky-viewport">
+
+    <a class="home-return" id="home-return" href="./">Back to the homepage <span aria-hidden="true">↗</span></a>
 
     <aside class="narrative-column" id="narrative">
       <div class="heading-stage">
 
         <div class="heading-group" id="heading-intro">
-          <h1 class="heading-title">
+          <h2 class="heading-title">
             <span class="line-mask calligraphy-mask calligraphy-line"><span class="line-inner hero-accent calligraphy-accent">Where music</span></span>
             <span class="line-mask calligraphy-mask calligraphy-line calligraphy-line--offset"><span class="line-inner hero-accent calligraphy-accent">meets the sea.</span></span>
             <span class="eyebrow destination-signature">BAC LIEU,<br />VIETNAM</span>
-          </h1>
+          </h2>
           <p class="heading-lede">
             <span class="line-mask"><span class="line-inner">Follow Vietnam’s coast south</span></span>
             <span class="line-mask"><span class="line-inner">to Bạc Liêu, home of Dạ cổ hoài lang.</span></span>
@@ -52,6 +103,8 @@
 
       </div>
 
+      <button class="home-map-action" id="home-journey" type="button" data-home-journey hidden>Enter the interactive journey <span aria-hidden="true">↗</span></button>
+      <noscript><p class="home-map-fallback">The interactive map requires JavaScript. <a href="./explore/">Read the destination guides</a> to explore Bạc Liêu.</p></noscript>
       <div class="hud-row">
         <span id="scroll-progress-pill" class="hud-pill" hidden aria-hidden="true">00%</span>
         <span id="interaction-mode-badge" class="hud-pill">Scroll to explore</span>
@@ -120,20 +173,27 @@
 </div>
 
 <!-- Không có tooltip tên đối tượng: rê/chọn vào bản đồ chỉ phản hồi bằng hình khối. -->
+</main>
+</div>
 
 <script id="loading-boot">
 (() => {
   const root = document.documentElement, screen = document.getElementById('loading-screen');
+  if (root.dataset?.homeView === 'landing') return;
   const stage = document.getElementById('scroll-stage'), wasInert = stage.inert;
+  const home = document.getElementById('home-shell'), homeWasInert = home?.inert;
   const bar = document.getElementById('loading-bar'), animations = [];
   let released = false, revealing = false, minimumReady = false, workReady = false, resolveFinished;
   const finished = new Promise(resolve => { resolveFinished = resolve; });
   root.classList.add('is-loading'); screen.hidden = false; stage.inert = true;
+  if (home) home.inert = true;
   const finish = () => {
     if (released) return;
     released = true; clearTimeout(minimumTimer); clearTimeout(deadline);
     animations.forEach(animation => animation.cancel());
-    screen.hidden = true; stage.inert = wasInert; root.classList.remove('is-loading'); resolveFinished();
+    screen.hidden = true; stage.inert = wasInert;
+    if (home) home.inert = homeWasInert;
+    root.classList.remove('is-loading'); resolveFinished();
   };
   const reveal = async () => {
     if (released || revealing) return;
@@ -169,11 +229,11 @@
   } };
 })();
 </script>
-<script src="./vendor/gsap.min.js?v=20261201-travel-articles"></script>
-<script src="./vendor/ScrollTrigger.min.js?v=20261201-travel-articles"></script>
-<script src="./vendor/lenis.min.js?v=20261201-travel-articles"></script>
-  <script type="module" src="./src/main.js?v=20261201-travel-articles"></script>
-  <script type="module" src="./src/debug-panel.js?v=20261201-travel-articles"></script>
-  <script type="module" src="./src/layout-editor.js?v=20261201-travel-articles"></script>
+<script src="./vendor/gsap.min.js?v=20261203-performance"></script>
+<script src="./vendor/ScrollTrigger.min.js?v=20261203-performance"></script>
+<script src="./vendor/lenis.min.js?v=20261203-performance"></script>
+  <script type="module" src="./src/main.js?v=20261203-performance"></script>
+  <script type="module" src="./src/debug-panel.js?v=20261203-performance"></script>
+  <script type="module" src="./src/layout-editor.js?v=20261203-performance"></script>
 </body>
 </html>

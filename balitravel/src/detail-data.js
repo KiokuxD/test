@@ -1,4 +1,4 @@
-import { parseRings } from './svg-geometry.js?v=20261201-travel-articles';
+import { parseRings } from './svg-geometry.js?v=20261203-performance';
 
 /** Reject incomplete Phase 2 provenance before creating interactive map nodes. */
 export function validateDetailData(data) {

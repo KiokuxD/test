@@ -10,7 +10,7 @@
  *  - Hover và extrusion chia sẻ một renderer để cap, wall và điểm neo luôn khớp.
  */
 
-import { parseRings, solidGeometry, interiorAnchor } from "./svg-geometry.js?v=20261201-travel-articles";
+import { parseRings, solidGeometry, interiorAnchor } from "./svg-geometry.js?v=20261203-performance";
 
 const CAP_FILL = "#E5B08B";        // Cam đất nhạt, hài hòa với nền kem
 const CAP_STROKE = "#CB916B";      // Viền cam đất ấm
@@ -138,7 +138,7 @@ function solidRenderer(refs) {
     }
     const ax = (anchor.x - cx) * state.scale + cx, ay = (anchor.y - cy) * state.scale + cy - lift;
     refs.rings.forEach((ring) => { ring.setAttribute("cx", ax); ring.setAttribute("cy", ay); });
-    if (!state.label) return;
+    if (!state.label || refs.svg.getAttribute('aria-hidden') === 'true' || refs.svg.style.opacity === '0') return;
     const box = refs.svg.viewBox.baseVal, matrix = refs.svg.getScreenCTM();
     const unit = matrix ? 1 / Math.hypot(matrix.a, matrix.b) : box.width / Math.max(1, refs.svg.clientWidth);
     let left = box.x, right = box.x + box.width, top = box.y, bottom = box.y + box.height;
@@ -311,7 +311,7 @@ export function createCameraRig({
 
   const writeViewBox = () => {
     const value = `${view.x} ${view.y} ${view.w} ${view.h}`;
-    if (!motion?.matches || svg.getAttribute?.("viewBox") !== value) svg.setAttribute("viewBox", value);
+    if (svg.getAttribute?.("viewBox") !== value) svg.setAttribute("viewBox", value);
   };
 
   setTarget(bacLieuBox);
@@ -329,7 +329,10 @@ export function createCameraRig({
     for (const key of ["x", "y"]) view[key] = baseView[key] + (target[key] - baseView[key]) * panProgress;
     writeViewBox();
     const dim = motion?.matches ? Number(p >= 0.45) : Math.max(0, Math.min(1, (p - 0.2) / 0.35));
-    provinceEls.forEach(path => { path.style.fillOpacity = String(1 - dim * (path.id === "VN-55" ? 0 : mekongIds.has(path.id) ? 0.1 : 0.78)); });
+    provinceEls.forEach(path => {
+      const opacity = String(1 - dim * (path.id === "VN-55" ? 0 : mekongIds.has(path.id) ? 0.1 : 0.78));
+      if (path.style.fillOpacity !== opacity) path.style.fillOpacity = opacity;
+    });
     onJourney(p, journey, master);
   };
   const panWindow = stageWindow(stageEl, 0, 1);
@@ -494,10 +497,13 @@ export function createHudBinder({ gsap, stageEl, refs, lockThreshold = 0.45 }) {
     const selected = refs.solid?.state;
     state.locked = Boolean(selected?.selectedId);
     const percent = Math.round((selected?.journeyProgress || 0) * 100);
-    refs.progressPill.textContent = `${percent < 10 ? "0" : ""}${percent}%`;
+    const progressText = `${percent < 10 ? "0" : ""}${percent}%`;
+    if (refs.progressPill.textContent !== progressText) refs.progressPill.textContent = progressText;
     const name = selected?.path?.dataset.name;
-    refs.modeBadge.textContent = state.locked ? "Bạc Liêu in focus" : "Scroll to explore";
-    refs.phaseBanner.textContent = state.locked ? name : "Vietnam · 34 provinces";
+    const modeText = state.locked ? "Bạc Liêu in focus" : "Scroll to explore";
+    const phaseText = state.locked ? name : "Vietnam · 34 provinces";
+    if (refs.modeBadge.textContent !== modeText) refs.modeBadge.textContent = modeText;
+    if (refs.phaseBanner.textContent !== phaseText) refs.phaseBanner.textContent = phaseText;
   }
 
   ScrollTrigger.create({

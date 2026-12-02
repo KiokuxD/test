@@ -223,7 +223,7 @@ body {
 }
 
 /* Script ink is measured independently of the font's unusually tall em metrics. */
-#heading-intro h1 {
+#heading-intro .heading-title {
   position: relative;
   height: 60cqw;
   max-width: none;
@@ -529,7 +529,7 @@ body {
   outline-offset: 4px;
 }
 
-.detail-panel:focus, .map-stage:focus, .detail-svg:focus { outline: none; }
+.detail-panel:focus, .map-stage:focus, .detail-svg:focus, #vietnam-map:focus, .detail-story:focus { outline: none; }
 
 @media (max-width: 1024px) {
   .sticky-viewport {
@@ -562,7 +562,7 @@ body {
     min-height: 0;
   }
 
-  #heading-intro h1 {
+  #heading-intro .heading-title {
     max-width: none;
     font-size: 14.2cqw;
   }
@@ -614,7 +614,7 @@ body {
     min-height: 0;
   }
 
-  #heading-intro h1 {
+  #heading-intro .heading-title {
     height: 66cqw;
     max-width: none;
     font-size: 14.2cqw;

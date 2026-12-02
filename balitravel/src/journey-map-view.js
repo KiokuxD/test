@@ -1,5 +1,5 @@
-import { chooseSprite, mergeVisited } from './journey-math.js?v=20261201-travel-articles';
-import { poseAt, routeGeoJSON, visitedGeoJSON } from './journey-geometry.js?v=20261201-travel-articles';
+import { chooseSprite, mergeVisited } from './journey-math.js?v=20261203-performance';
+import { poseAt, routeGeoJSON, visitedGeoJSON } from './journey-geometry.js?v=20261203-performance';
 
 // Temporary top-view fixture, not the final perspective sprite artwork.
 // Every direction shares the same design, 64px canvas and center pivot.

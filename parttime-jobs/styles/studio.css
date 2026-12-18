@@ -1,0 +1,464 @@
+/* ============================================================
+   Voice Studio & Audio Controls
+   Matches explainer.css design system (#FAF8F4, #14161A, #FFD43B, #FF5A36)
+   ============================================================ */
+
+/* ---------- Topbar additions: Audio & Voice Studio ---------- */
+#btn-audio {
+  padding: 0 12px;
+  gap: 6px;
+}
+#btn-audio.active,
+#btn-audio[aria-pressed="true"] {
+  background: var(--ink, #14161A);
+  color: var(--white, #FFFFFF);
+}
+#btn-audio.muted,
+#btn-audio.is-muted {
+  color: var(--muted, #5C6470);
+}
+
+#btn-studio {
+  padding: 0 15px;
+  gap: 7px;
+  background: var(--yellow, #FFD43B);
+  color: var(--ink, #14161A);
+  border: 2px solid var(--ink, #14161A);
+  box-shadow: 2px 2px 0 var(--ink, #14161A);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+}
+#btn-studio:hover {
+  background: #FFE066;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink, #14161A);
+}
+#btn-studio:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--ink, #14161A);
+}
+#btn-studio.active,
+#btn-studio[aria-expanded="true"] {
+  background: var(--coral, #FF5A36);
+  color: var(--white, #FFFFFF);
+}
+#btn-studio .ico {
+  width: 17px;
+  height: 17px;
+}
+
+/* ---------- Voice Studio Overlay ---------- */
+#studio {
+  pointer-events: auto;
+}
+html.render #studio {
+  display: none !important;
+}
+
+/* Docked side panel so stage preview remains visible */
+.studio-panel,
+.vs-panel {
+  pointer-events: auto;
+}
+.studio-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(460px, 38vw);
+  min-width: 340px;
+  margin-top: 68px;
+  max-height: calc(100% - 68px);
+  background: var(--paper, #FAF8F4);
+  border: 2px solid var(--ink, #14161A);
+  border-radius: 20px;
+  box-shadow: 6px 7px 0 var(--ink, #14161A);
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+/* ---------- Header ---------- */
+.studio-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: none;
+  padding: 14px 18px;
+  background: var(--white, #FFFFFF);
+  border-bottom: 2px solid var(--ink, #14161A);
+}
+.studio-head h2,
+.studio-head strong {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--ink, #14161A);
+}
+.studio-head p,
+.studio-head span {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--muted, #5C6470);
+}
+
+.studio-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  background: var(--paper, #FAF8F4);
+  border: 2px solid var(--ink, #14161A);
+  border-radius: 999px;
+  box-shadow: 2px 2px 0 var(--ink, #14161A);
+  color: var(--ink, #14161A);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
+}
+.studio-close:hover {
+  background: var(--yellow, #FFD43B);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink, #14161A);
+}
+.studio-close:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--ink, #14161A);
+}
+.studio-close:focus-visible {
+  outline: 2px solid var(--coral, #FF5A36);
+  outline-offset: 2px;
+}
+
+/* ---------- Speaker Tabs ---------- */
+.studio-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  padding: 10px 16px;
+  background: var(--paper, #FAF8F4);
+  border-bottom: 2px solid var(--ink, #14161A);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.studio-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  padding: 7px 12px;
+  background: var(--white, #FFFFFF);
+  border: 2px solid var(--ink, #14161A);
+  border-radius: 999px;
+  color: var(--ink, #14161A);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.12s ease, transform 0.12s ease, box-shadow 0.12s ease;
+}
+.studio-tab:hover {
+  background: #F1EFEA;
+}
+.studio-tab.active {
+  background: var(--hc, var(--ink, #14161A));
+  color: var(--white, #FFFFFF);
+  box-shadow: 2px 2px 0 var(--ink, #14161A);
+}
+.studio-tab:focus-visible {
+  outline: 2px solid var(--coral, #FF5A36);
+  outline-offset: 2px;
+}
+
+/* ---------- Toolbar (Mode toggle + Download All) ---------- */
+.studio-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: none;
+  padding: 10px 16px;
+  background: var(--white, #FFFFFF);
+  border-bottom: 2px solid var(--ink, #14161A);
+}
+.studio-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 12px;
+  background: var(--paper, #FAF8F4);
+  border: 2px solid var(--ink, #14161A);
+  border-radius: 999px;
+  box-shadow: 2px 2px 0 var(--ink, #14161A);
+  color: var(--ink, #14161A);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
+}
+.studio-toolbar button:hover:not(:disabled) {
+  background: var(--yellow, #FFD43B);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink, #14161A);
+}
+.studio-toolbar button:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--ink, #14161A);
+}
+.studio-toolbar button.active,
+.studio-toolbar button[aria-pressed="true"] {
+  background: var(--ink, #14161A);
+  color: var(--white, #FFFFFF);
+}
+.studio-toolbar button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ---------- Cue List ---------- */
+.studio-cues {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scrollbar-width: thin;
+}
+
+.cue-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 15px;
+  background: var(--white, #FFFFFF);
+  border: 2px solid var(--ink, #14161A);
+  border-radius: 16px;
+  box-shadow: 4px 4px 0 var(--ink, #14161A);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+.cue-card.recording {
+  border-color: var(--coral, #FF5A36);
+  box-shadow: 4px 4px 0 var(--coral, #FF5A36);
+  background: #FFF9F7;
+}
+.cue-card.done {
+  border-left: 6px solid var(--hc, #0F8B8D);
+}
+
+.cue-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted, #5C6470);
+}
+.cue-card.recording .cue-meta {
+  color: var(--coral, #FF5A36);
+}
+.cue-text {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.42;
+  color: var(--ink, #14161A);
+}
+
+/* ---------- Live Pace Progress Bar ---------- */
+.cue-pace {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  background: var(--line, #E4E0D8);
+  border: 1.5px solid var(--ink, #14161A);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.cue-pace i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--coral, #FF5A36);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.08s linear;
+}
+.cue-card.done .cue-pace i {
+  background: var(--ink, #14161A);
+}
+
+/* ---------- Cue Action Buttons ---------- */
+.cue-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cue-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 12px;
+  background: var(--paper, #FAF8F4);
+  border: 2px solid var(--ink, #14161A);
+  border-radius: 999px;
+  box-shadow: 2px 2px 0 var(--ink, #14161A);
+  color: var(--ink, #14161A);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.1;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
+}
+.cue-actions button:hover:not(:disabled) {
+  background: var(--yellow, #FFD43B);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink, #14161A);
+}
+.cue-actions button:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--ink, #14161A);
+}
+.cue-actions button.primary,
+.cue-actions button[data-act="rec"] {
+  background: var(--coral, #FF5A36);
+  color: var(--white, #FFFFFF);
+}
+.cue-actions button.primary:hover:not(:disabled),
+.cue-actions button[data-act="rec"]:hover:not(:disabled) {
+  background: #FF6F4F;
+}
+.cue-card.recording .cue-actions button[data-act="rec"] {
+  background: var(--ink, #14161A);
+  color: var(--white, #FFFFFF);
+}
+.cue-actions button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ---------- 3-2-1 Countdown Badge ---------- */
+.studio-countdown {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 260;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 132px;
+  height: 132px;
+  padding: 0 28px;
+  background: var(--yellow, #FFD43B);
+  border: 3px solid var(--ink, #14161A);
+  border-radius: 28px;
+  box-shadow: 8px 9px 0 var(--ink, #14161A);
+  color: var(--ink, #14161A);
+  font-size: 68px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.studio-countdown[hidden] {
+  display: none;
+}
+
+/* ---------- Status Footer ---------- */
+.studio-status {
+  flex: none;
+  padding: 10px 16px;
+  background: var(--ink, #14161A);
+  color: var(--white, #FFFFFF);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  border-top: 2px solid var(--ink, #14161A);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.studio-status.error {
+  background: var(--coral, #FF5A36);
+  color: var(--white, #FFFFFF);
+}
+
+/* ---------- Responsive (bottom-docked on smaller screens) ---------- */
+@media (max-width: 1080px) {
+  #btn-audio,
+  #btn-studio {
+    padding: 0 10px;
+    font-size: 12.5px;
+  }
+  .studio-panel {
+    width: min(420px, 44vw);
+    min-width: 300px;
+  }
+}
+
+@media (max-width: 960px) {
+  #studio {
+    justify-content: center;
+    align-items: flex-end;
+    padding: 12px;
+  }
+  .studio-panel {
+    width: 100%;
+    max-width: 720px;
+    min-width: 0;
+    height: min(56vh, 520px);
+    border-radius: 20px;
+  }
+  .studio-countdown {
+    top: 28%;
+    min-width: 104px;
+    height: 104px;
+    font-size: 54px;
+    border-radius: 22px;
+  }
+}
+
+@media (max-width: 600px) {
+  .studio-panel {
+    height: min(62vh, 500px);
+  }
+  .studio-head {
+    padding: 12px 14px;
+  }
+  .studio-tabs,
+  .studio-toolbar {
+    padding: 8px 12px;
+  }
+  .studio-cues {
+    padding: 12px;
+  }
+  .cue-card {
+    padding: 12px;
+  }
+}

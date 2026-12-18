@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Part-Time Jobs — Group Presentation</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles/explainer.css">
+<link rel="stylesheet" href="styles/studio.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5l10.5 6.5L8 18.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-restart" viewBox="0 0 24 24"><path d="M4 4v6h6M4.5 10a8 8 0 1 1 2 7.5"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7M5 5v14"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7M19 5v14"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></symbol>
+  <symbol id="i-hold" viewBox="0 0 24 24"><path d="M5 4h14v16l-7-4-7 4z"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-hide" viewBox="0 0 24 24"><path d="M3 3l18 18M10.5 5.2A10 10 0 0 1 21 12a14 14 0 0 1-3.2 3.9M6.5 6.7A14 14 0 0 0 3 12a10 10 0 0 0 13.4 5.6"/></symbol>
+  <symbol id="i-audio" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+  <symbol id="i-muted" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5zM22 9l-6 6M16 9l6 6"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3zM19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></symbol>
+</svg>
+
+<div id="stage">
+  <main id="scenes">
+
+    <!-- ============ INTRO ============ -->
+    <section class="scene scene-intro" id="sc-intro" data-scene="intro">
+      <div class="intro-head">
+        <div class="kicker" data-r="0.02">GROUP PRESENTATION · ENGLISH SPEAKING</div>
+        <h1 class="display" data-r="0.08">Student<br><span class="mark">Part-Time</span> Jobs</h1>
+        <p class="lede" data-r="0.2">Four speakers. Four real part-time jobs.</p>
+      </div>
+      <div class="intro-meta" data-pop="0.26">
+        <div class="intro-meta-lbl">EVERY SPEAKER COVERS</div>
+        <div class="intro-pills">
+          <span class="chip">01 · What it is</span>
+          <span class="chip">02 · Main duties</span>
+          <span class="chip">03 · Skills needed</span>
+          <span class="chip">04 · Benefits</span>
+        </div>
+      </div>
+      <div class="hosts">
+        <article class="host-card" data-host="tri" data-pop="0.34" style="--hc:#2563EB">
+          <div class="host-top"><span class="host-num">SPEAKER 01</span><span class="host-q">Dog Walker</span></div>
+          <div class="char host-char" data-char="tri" data-pose="holdLeash" data-expr="happy"></div>
+          <div class="host-info"><strong>Nguyễn Minh Trí</strong><span>Morning &amp; afternoon neighborhood walks</span></div>
+        </article>
+        <article class="host-card" data-host="khang" data-pop="0.42" style="--hc:#F0642D">
+          <div class="host-top"><span class="host-num">SPEAKER 02</span><span class="host-q">Teaching Assistant</span></div>
+          <div class="char host-char" data-char="khang" data-pose="holdBook" data-expr="happy"></div>
+          <div class="host-info"><strong>Nguyễn Phúc Khang</strong><span>Evening &amp; weekend classroom support</span></div>
+        </article>
+        <article class="host-card" data-host="phuong" data-pop="0.5" style="--hc:#C2255C">
+          <div class="host-top"><span class="host-num">SPEAKER 03</span><span class="host-q">Product Consultant</span></div>
+          <div class="char host-char" data-char="phuong" data-pose="holdProduct" data-expr="happy"></div>
+          <div class="host-info"><strong>Trịnh Trúc Phương</strong><span>Guiding shoppers in retail stores</span></div>
+        </article>
+        <article class="host-card" data-host="anh" data-pop="0.58" style="--hc:#0F8B8D">
+          <div class="host-top"><span class="host-num">SPEAKER 04</span><span class="host-q">Waitress</span></div>
+          <div class="char host-char" data-char="anh" data-pose="holdTray" data-expr="happy"></div>
+          <div class="host-info"><strong>Huỳnh Trần Thùy Anh</strong><span>Fast &amp; friendly restaurant service</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 4 SPEAKER SCENES (hydrated by app.js) ============ -->
+    <section class="scene job-scene" id="sc-tri" data-scene="tri" style="--hc:#2563EB"></section>
+    <section class="scene job-scene" id="sc-khang" data-scene="khang" style="--hc:#F0642D"></section>
+    <section class="scene job-scene" id="sc-phuong" data-scene="phuong" style="--hc:#C2255C"></section>
+    <section class="scene job-scene" id="sc-anh" data-scene="anh" style="--hc:#0F8B8D"></section>
+
+    <!-- ============ OUTRO ============ -->
+    <section class="scene scene-outro" id="sc-outro" data-scene="outro">
+      <div class="outro-head">
+        <div class="kicker" data-r="0.02">THANK YOU · GROUP CREDITS</div>
+        <h2 class="display" data-r="0.08">Thanks for<br><span class="mark">listening!</span></h2>
+      </div>
+      <div class="outro-summary" data-pop="0.14">
+        <div class="outro-summary-lbl">PRESENTATION RECAP</div>
+        <div class="outro-summary-pills">
+          <span class="chip">4 Speakers</span>
+          <span class="chip">4 Real Jobs</span>
+          <span class="chip">Duties · Skills · Benefits</span>
+        </div>
+      </div>
+      <div class="outro-hosts">
+        <div class="outro-host" data-host="tri" data-pop="0.16" style="--hc:#2563EB">
+          <div class="host-top"><span class="host-num">SPEAKER 01</span><span class="host-q">Dog Walker</span></div>
+          <div class="char" data-char="tri" data-pose="wave" data-expr="happy"></div>
+          <strong>Nguyễn Minh Trí</strong>
+          <small class="outro-credit">Video · Voiceover · Script</small>
+          <p class="outro-detail">Edited video, narrated &amp; wrote Dog Walker</p>
+        </div>
+        <div class="outro-host" data-host="khang" data-pop="0.22" style="--hc:#F0642D">
+          <div class="host-top"><span class="host-num">SPEAKER 02</span><span class="host-q">Teaching Assistant</span></div>
+          <div class="char" data-char="khang" data-pose="point" data-expr="happy"></div>
+          <strong>Nguyễn Phúc Khang</strong>
+          <small class="outro-credit">Script · Voiceover</small>
+          <p class="outro-detail">Wrote &amp; narrated Teaching Assistant</p>
+        </div>
+        <div class="outro-host" data-host="phuong" data-pop="0.28" style="--hc:#C2255C">
+          <div class="host-top"><span class="host-num">SPEAKER 03</span><span class="host-q">Product Consultant</span></div>
+          <div class="char" data-char="phuong" data-pose="wave" data-expr="happy"></div>
+          <strong>Trịnh Trúc Phương</strong>
+          <small class="outro-credit">Script · Voiceover</small>
+          <p class="outro-detail">Wrote &amp; narrated Product Consultant</p>
+        </div>
+        <div class="outro-host" data-host="anh" data-pop="0.34" style="--hc:#0F8B8D">
+          <div class="host-top"><span class="host-num">SPEAKER 04</span><span class="host-q">Waitress</span></div>
+          <div class="char" data-char="anh" data-pose="thumbsUp" data-expr="happy"></div>
+          <strong>Huỳnh Trần Thùy Anh</strong>
+          <small class="outro-credit">Script · Voiceover</small>
+          <p class="outro-detail">Wrote &amp; narrated Waitress</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="curtain" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <footer id="subs" style="--hc:#FF5A36" aria-live="polite">
+    <div class="sub-meta">
+      <span class="sub-dot"></span>
+      <strong id="sub-speaker">Group Presentation</strong>
+      <span id="sub-role">4 speakers</span>
+      <span id="sub-line">Cue 1 of 1</span>
+    </div>
+    <div class="sub-main"><span id="sub-active">Student Part-Time Jobs — Four speakers, four real part-time jobs.</span></div>
+    <div class="sub-side">
+      <span class="sub-side-lbl" id="sub-next-label">NEXT SCENE</span>
+      <span id="sub-next">Nguyễn Minh Trí — Dog walker</span>
+    </div>
+  </footer>
+</div>
+
+<header id="topbar" aria-label="Preview controls">
+  <button class="tb-btn" id="btn-restart" type="button" title="Restart (R)" aria-label="Restart"><svg class="ico" viewBox="0 0 24 24"><use href="#i-restart"/></svg></button>
+  <button class="tb-btn" id="btn-prev" type="button" title="Previous scene (←)" aria-label="Previous scene"><svg class="ico" viewBox="0 0 24 24"><use href="#i-prev"/></svg></button>
+  <button class="tb-btn tb-play" id="btn-play" type="button" title="Play / Pause (Space)" aria-label="Play or pause">
+    <svg class="ico" viewBox="0 0 24 24"><use id="ico-play" href="#i-play"/></svg><span id="lbl-play">Play</span>
+  </button>
+  <button class="tb-btn" id="btn-next" type="button" title="Next scene (→)" aria-label="Next scene"><svg class="ico" viewBox="0 0 24 24"><use href="#i-next"/></svg></button>
+  <div id="tb-progress" aria-label="Scenes"></div>
+  <span id="tc-now">00:00</span>
+  <button class="tb-btn tb-toggle" id="btn-loop" type="button" title="Loop (L)">Loop</button>
+  <button class="tb-btn tb-toggle" id="btn-hold" type="button" title="Hold at scene end for live speaking (E)">Hold</button>
+  <button class="tb-btn" id="btn-audio" type="button" title="Toggle music &amp; SFX (M)" aria-label="Toggle audio" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24"><use id="ico-audio" href="#i-audio"/></svg></button>
+  <button class="tb-btn" id="btn-studio" type="button" title="Voice Studio — record cue by cue (V)" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24"><use href="#i-mic"/></svg><span>Record</span></button>
+  <button class="tb-btn" id="btn-full" type="button" title="Fullscreen (F)" aria-label="Fullscreen"><svg class="ico" viewBox="0 0 24 24"><use href="#i-full"/></svg></button>
+  <button class="tb-btn" id="btn-hide" type="button" title="Hide controls (H)" aria-label="Hide controls"><svg class="ico" viewBox="0 0 24 24"><use href="#i-hide"/></svg></button>
+</header>
+
+<script src="chars.js"></script>
+<script src="audio.js"></script>
+<script src="recorder.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

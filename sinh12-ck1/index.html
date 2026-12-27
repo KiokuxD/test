@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Sinh Học 12 – Cuối Kì I | Chuẩn Ma Trận Chuyên Bạc Liêu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0">
+        <div class="brand-icon" aria-hidden="true">DNA</div>
+        <div class="brand-text">
+          <h1>Ôn Tập Sinh Học 12</h1>
+          <p>Cuối kì I • Chuẩn ma trận THPT Chuyên Bạc Liêu</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Điều hướng chính">
+        <button class="nav-tab active" data-view="dashboard">Tổng quan & Ma trận</button>
+        <button class="nav-tab" data-view="practice">Luyện theo chuyên đề</button>
+        <button class="nav-tab" data-view="exam">Thi thử 50 phút</button>
+        <button class="nav-tab" data-view="review">Câu sai & Đánh dấu <span class="badge-count" id="navReviewBadge">0</span></button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="themeToggle" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- DASHBOARD VIEW -->
+    <section id="view-dashboard" class="view active">
+      <div class="hero-card">
+        <div class="hero-content">
+          <span class="pill pill-accent">Khớp 100% Ma trận 2026 – 2027</span>
+          <h2>Kho câu hỏi lọc chuẩn, sẵn sàng làm bài & xem giải thích</h2>
+          <p class="hero-desc">
+            Đã lọc sạch toàn bộ nội dung <strong>không ra thi</strong> (Bài 18–34). Toàn bộ câu hỏi tập trung vào
+            Di truyền phân tử (Bài 1–6), Di truyền NST (Bài 7–14) và Mở rộng học thuyết di truyền NST (Bài 15–16),
+            kèm giải thích chi tiết từng đáp án.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" id="btnQuickExam">Bắt đầu thi thử chuẩn ma trận</button>
+            <button class="btn btn-secondary btn-lg" id="btnQuickPractice">Luyện tập theo chuyên đề</button>
+            <button class="btn btn-ghost btn-lg" id="btnQuickReview">Ôn lại câu sai</button>
+          </div>
+        </div>
+        <div class="hero-stats" id="heroStats">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="stats-grid" id="progressCards">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h3>A. Ma trận đề kiểm tra cuối kì I</h3>
+            <p class="muted">Bấm vào từng dòng hoặc nút bên cạnh để luyện ngay phần kiến thức đó.</p>
+          </div>
+          <div class="scoring-summary">
+            <span><strong>I. Nhiều lựa chọn:</strong> 18 câu (4,5đ)</span>
+            <span><strong>II. Đúng/Sai:</strong> 4 câu / 16 ý (4,0đ)</span>
+            <span><strong>III. Trả lời ngắn:</strong> 6 câu (1,5đ)</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="matrix-table" id="matrixTable">
+            <thead>
+              <tr>
+                <th rowspan="2">TT</th>
+                <th rowspan="2">Nội dung / Đơn vị kiến thức</th>
+                <th colspan="3">Phần I (TN)</th>
+                <th colspan="3">Phần II (Đ/S - ý)</th>
+                <th colspan="3">Phần III (TLN)</th>
+                <th rowspan="2">% điểm</th>
+                <th rowspan="2">Luyện nhanh</th>
+              </tr>
+              <tr>
+                <th>B</th><th>H</th><th>VD</th>
+                <th>B</th><th>H</th><th>VD</th>
+                <th>B</th><th>H</th><th>VD</th>
+              </tr>
+            </thead>
+            <tbody id="matrixBody"></tbody>
+            <tfoot>
+              <tr>
+                <td colspan="2"><strong>Tổng câu / ý</strong></td>
+                <td>10</td><td>4</td><td>4</td>
+                <td>4</td><td>8</td><td>4</td>
+                <td>2</td><td>0</td><td>4</td>
+                <td><strong>100%</strong></td>
+                <td><strong>10,0 đ</strong></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>B. Trọng tâm hướng dẫn ôn tập</h3>
+          </div>
+          <div class="guide-list" id="guideList"></div>
+        </div>
+
+        <div class="panel excluded-panel">
+          <div class="panel-header">
+            <h3>Nội dung đã loại bỏ (không ra thi)</h3>
+          </div>
+          <p class="muted">Để tiết kiệm thời gian ôn tập, các phần dưới đây từ bộ ngân hàng gốc KHÔNG được đưa vào kho câu hỏi:</p>
+          <ul class="excluded-list" id="excludedList"></ul>
+          <div class="history-box">
+            <h4>Lịch sử thi thử gần đây</h4>
+            <div id="examHistoryList" class="history-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRACTICE VIEW -->
+    <section id="view-practice" class="view">
+      <div class="panel lesson-picker-panel">
+        <div class="lesson-picker-header">
+          <div>
+            <h3>Chọn nhanh từng bài để luyện</h3>
+            <p class="muted">Bấm vào một bài học bên dưới để chỉ hiện câu hỏi của bài đó.</p>
+          </div>
+          <button class="btn btn-sm btn-ghost" id="btnAllLessons">Hiện tất cả bài</button>
+        </div>
+        <div class="lesson-pills" id="lessonPills"></div>
+      </div>
+
+      <div class="panel filter-panel">
+        <div class="filter-row">
+          <div class="filter-group">
+            <label for="filterLesson">Bài học</label>
+            <select id="filterLesson">
+              <option value="all">Tất cả bài (1–16)</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filterPart">Dạng câu hỏi</label>
+            <select id="filterPart">
+              <option value="all">Tất cả các phần</option>
+              <option value="mcq">Phần I: Nhiều lựa chọn</option>
+              <option value="tf">Phần II: Đúng / Sai</option>
+              <option value="sa">Phần III: Trả lời ngắn</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filterTopic">Chuyên đề ma trận</label>
+            <select id="filterTopic">
+              <option value="all">Tất cả chuyên đề</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filterLevel">Mức độ</label>
+            <select id="filterLevel">
+              <option value="all">Tất cả mức độ</option>
+              <option value="B">Biết (B)</option>
+              <option value="H">Hiểu (H)</option>
+              <option value="VD">Vận dụng (VD)</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filterStatus">Trạng thái</label>
+            <select id="filterStatus">
+              <option value="all">Tất cả</option>
+              <option value="unanswered">Chưa làm</option>
+              <option value="wrong">Đã làm sai</option>
+              <option value="bookmarked">Đã đánh dấu</option>
+            </select>
+          </div>
+
+          <div class="filter-group search-group">
+            <label for="filterSearch">Tìm từ khoá</label>
+            <input type="text" id="filterSearch" placeholder="VD: operon lac, hoán vị, 5-BU..." />
+          </div>
+        </div>
+        <div class="filter-meta">
+          <span id="practiceCount">0 câu phù hợp</span>
+          <div class="filter-actions">
+            <button class="btn btn-sm btn-ghost" id="btnShufflePractice">Xáo trộn thứ tự</button>
+            <button class="btn btn-sm btn-ghost" id="btnResetFilters">Đặt lại bộ lọc</button>
+            <button class="btn btn-sm btn-secondary" id="btnShowAllExp">Hiện tất cả giải thích</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="practiceList" class="question-stack"></div>
+    </section>
+
+    <!-- EXAM VIEW -->
+    <section id="view-exam" class="view">
+      <div id="examIntro" class="panel exam-intro">
+        <div class="exam-intro-body">
+          <span class="pill pill-accent">Đề chuẩn Ma trận 2026 – 2027</span>
+          <h2>Thi thử Cuối kì I — Sinh học 12</h2>
+          <p>Mỗi lần tạo đề mới, hệ thống tự động bốc ngẫu nhiên câu hỏi từ kho đã lọc sao cho <strong>khớp chính xác 100% số câu, bài học và mức độ B/H/VD</strong> theo ma trận trường THPT Chuyên Bạc Liêu.</p>
+          <div class="exam-blueprint-cards">
+            <div class="bp-card">
+              <strong>Phần I</strong>
+              <span>18 câu Nhiều lựa chọn</span>
+              <small>10 B • 4 H • 4 VD = 4,5 điểm</small>
+            </div>
+            <div class="bp-card">
+              <strong>Phần II</strong>
+              <span>4 câu Đúng / Sai (16 ý)</span>
+              <small>4 B • 8 H • 4 VD = 4,0 điểm (lũy tiến)</small>
+            </div>
+            <div class="bp-card">
+              <strong>Phần III</strong>
+              <span>6 câu Trả lời ngắn</span>
+              <small>2 B • 0 H • 4 VD = 1,5 điểm</small>
+            </div>
+          </div>
+          <p class="scoring-note">
+            <strong>Cách tính điểm Phần II (Đúng/Sai):</strong> Mỗi câu 4 ý — đúng 1 ý: 0,1đ | đúng 2 ý: 0,25đ | đúng 3 ý: 0,5đ | đúng 4 ý: 1,0đ.
+          </p>
+          <div class="exam-intro-actions">
+            <button class="btn btn-primary btn-lg" id="btnStartNewExam">Tạo đề & Bắt đầu làm bài (50 phút)</button>
+            <button class="btn btn-secondary btn-lg" id="btnStartUntimedExam">Làm đề không giới hạn thời gian</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="examActive" class="exam-layout hidden">
+        <div class="exam-main">
+          <div id="examResultBanner" class="result-banner hidden"></div>
+
+          <div class="exam-section-header">
+            <h3>PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn (18 câu – 4,5 điểm)</h3>
+            <p class="muted">Mỗi câu chọn một phương án đúng nhất.</p>
+          </div>
+          <div id="examMcqList" class="question-stack"></div>
+
+          <div class="exam-section-header">
+            <h3>PHẦN II. Câu trắc nghiệm Đúng / Sai (4 câu – 4,0 điểm)</h3>
+            <p class="muted">Trong mỗi ý a), b), c), d) ở mỗi câu, chọn Đúng hoặc Sai.</p>
+          </div>
+          <div id="examTfList" class="question-stack"></div>
+
+          <div class="exam-section-header">
+            <h3>PHẦN III. Câu trắc nghiệm trả lời ngắn (6 câu – 1,5 điểm)</h3>
+            <p class="muted">Nhập số hoặc dãy số thứ tự liền nhau (hỗ trợ cả dấu phẩy và dấu chấm).</p>
+          </div>
+          <div id="examSaList" class="question-stack"></div>
+
+          <div class="exam-bottom-actions">
+            <button class="btn btn-primary btn-lg" id="btnSubmitExamBottom">Nộp bài & Xem giải thích</button>
+            <button class="btn btn-secondary btn-lg" id="btnNewExamBottom">Tạo đề mới</button>
+          </div>
+        </div>
+
+        <aside class="exam-sidebar">
+          <div class="sticky-box">
+            <div class="timer-card" id="timerCard">
+              <div class="timer-label">Thời gian còn lại</div>
+              <div class="timer-display" id="timerDisplay">50:00</div>
+              <div class="timer-controls">
+                <button class="btn btn-sm btn-ghost" id="btnToggleTimer">Tạm dừng</button>
+                <span class="answered-counter" id="examAnsweredCount">0/28 câu</span>
+              </div>
+            </div>
+
+            <div class="nav-card">
+              <div class="nav-group-title">Phần I — Nhiều lựa chọn</div>
+              <div class="q-grid" id="navGridMcq"></div>
+
+              <div class="nav-group-title">Phần II — Đúng / Sai</div>
+              <div class="q-grid" id="navGridTf"></div>
+
+              <div class="nav-group-title">Phần III — Trả lời ngắn</div>
+              <div class="q-grid" id="navGridSa"></div>
+
+              <div class="sidebar-actions">
+                <button class="btn btn-primary btn-block" id="btnSubmitExam">Nộp bài & Chấm điểm</button>
+                <button class="btn btn-secondary btn-block" id="btnNewExam">Đổi đề mới</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- REVIEW VIEW -->
+    <section id="view-review" class="view">
+      <div class="panel review-toolbar">
+        <div class="review-tabs">
+          <button class="chip active" data-review-tab="wrong">Câu làm sai (<span id="wrongCountTab">0</span>)</button>
+          <button class="chip" data-review-tab="bookmarked">Đã đánh dấu (<span id="bookmarkCountTab">0</span>)</button>
+        </div>
+        <div class="review-actions">
+          <button class="btn btn-sm btn-ghost danger" id="btnClearReview">Xoá danh sách hiện tại</button>
+          <button class="btn btn-sm btn-ghost" id="btnResetAllData">Đặt lại toàn bộ tiến độ</button>
+        </div>
+      </div>
+      <div id="reviewList" class="question-stack"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Web ôn tập Sinh học 12 — Bám sát ma trận Kiểm tra Cuối kì I (2026 – 2027). Dữ liệu lưu trực tiếp trên trình duyệt của bạn.</p>
+  </footer>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Data scripts (works seamlessly on file:// without CORS) -->
+  <script src="data/matrix.js"></script>
+  <script src="data/mcq.js"></script>
+  <script src="data/tf.js"></script>
+  <script src="data/sa.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
